@@ -109,6 +109,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/reports/reports.component').then(m => m.ReportsComponent)
   },
   {
+    path: 'audit-logs',
+    canActivate: [AuthGuard, PermissionGuard],
+    data: {permission: 'AUDIT_LOG_VIEW'},
+    loadComponent: () => import('./pages/audit-logs/audit-logs.component').then(m => m.AuditLogsComponent)
+  },
+  {
     path: 'profile',
     canActivate: [AuthGuard, PermissionGuard],
     data: {permission: 'PROFILE_VIEW'},

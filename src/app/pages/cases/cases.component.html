@@ -145,6 +145,9 @@
                             {{ caseDto()!.patient.name }} &mdash; MRN: {{ caseDto()!.patient.mrn }}
                         </div>
                     </div>
+                    @if (canCorrect()) {
+                        <button class="btn btn-ghost" style="margin-left:auto;margin-right:8px" (click)="showCorrection.set(true)">Correct case</button>
+                    }
                     <button class="modal-close" (click)="showViewModal.set(false)">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#64748B"
                              stroke-width="2.5" stroke-linecap="round">
@@ -175,8 +178,43 @@
                             <div class="cd-meta-item">
                                 <b>Status:</b> {{ getStatusLabel(caseDto()!.meta.status) }}
                             </div>
+                            <div class="cd-meta-item">
+                                <b>Submitted up to step:</b> {{ caseDto()!.meta.submittedStep || '—' }}
+                            </div>
                         </div>
                     </div>
+
+                    <!-- ── People and history (names read live) ────────── -->
+                    @if (casePeople().length || caseHistory().length) {
+                        <div class="cd-section">
+                            <div class="cd-section-label">People on the case</div>
+                            <div class="cd-grid cd-grid--3">
+                                @for (p of casePeople(); track p._id) {
+                                    <div class="cd-cell">
+                                        <div class="cd-key">{{ p.roles?.join(', ') }}</div>
+                                        <div class="cd-val">{{ p.name || '—' }}</div>
+                                    </div>
+                                }
+                            </div>
+                            @if (caseHistory().length) {
+                                <div class="cd-section-label" style="margin-top:14px">History</div>
+                                <table class="registry-table">
+                                    <thead><tr><th>When</th><th>Who</th><th>Role</th><th>What</th><th>Steps</th></tr></thead>
+                                    <tbody>
+                                        @for (h of caseHistory(); track h._id) {
+                                            <tr>
+                                                <td>{{ h.at | date:'d MMM y, HH:mm' }}</td>
+                                                <td>{{ h.user?.name || '—' }}</td>
+                                                <td>{{ h.roleLabel || '—' }}</td>
+                                                <td>{{ h.type === 'correction' ? 'Correction (web)' : (h.step === 16 ? 'Final review' : 'Submitted at step ' + h.step) }}</td>
+                                                <td>{{ h.steps?.length ? h.steps.join(', ') : '—' }}</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                        </div>
+                    }
 
                     <!-- ══════════════════════════════════════════════════ -->
                     <!-- 1. Patient Information                             -->
@@ -2118,4 +2156,8 @@
             </div>
         </div>
     </div>
+}
+
+@if (showCorrection() && rawCase()) {
+    <app-case-correction [rawCase]="rawCase()" (closed)="showCorrection.set(false)" (saved)="onCorrected($event)"></app-case-correction>
 }

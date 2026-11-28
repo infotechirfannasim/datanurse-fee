@@ -55,3 +55,7 @@ export const CASES_API_URL = 'cases';
 
 // Follow-Up
 export const ADD_FOLLOW_UP_API_URL = 'followups'
+
+// Audit log
+export const AUDIT_LOGS_API_URL = 'audit-logs';
+export const AUDIT_LOG_FACETS_API_URL = 'audit-logs/facets';

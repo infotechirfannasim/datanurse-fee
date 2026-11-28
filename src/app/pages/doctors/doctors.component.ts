@@ -25,7 +25,7 @@ import {RegexConstants} from "../../utils/regex-constants";
 
 interface Team {
     _id: string;
-    leadDoctorId: string;
+    primarySurgeonId: string;
     hospitalId: {
         _id: string;
         code: string;

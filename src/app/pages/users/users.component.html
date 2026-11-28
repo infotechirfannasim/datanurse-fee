@@ -612,7 +612,7 @@
                                             </svg>
 
                                             <span class="text-ellipsis text-muted">
-                                                Dr. {{ m.leadDoctor?.firstName }} {{ m.leadDoctor?.lastName }}
+                                                Dr. {{ m.primarySurgeon?.firstName }} {{ m.primarySurgeon?.lastName }}
                                             </span>
                                         </div>
 
@@ -620,8 +620,8 @@
 
                                     <div class="flex-right">
                                         <span class="badge"
-                                              [class.badge-amber]="m.teamRole === 'kpo'"
-                                              [class.badge-blue]="m.teamRole !== 'kpo'">
+                                              [class.badge-amber]="m.teamRole === 'discharge_officer'"
+                                              [class.badge-blue]="m.teamRole !== 'discharge_officer'">
                                             {{ getRoleLabel(m.teamRole) }}
                                         </span>
                                     </div>

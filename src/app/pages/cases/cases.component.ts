@@ -23,13 +23,15 @@ import {RawCase} from '../../core/models/case-raw-type.model';
 import {LovStore} from '../../core/models/lov.types.model';
 import {CaseDetailDto, CaseListItemDto} from '../../core/models/case.model';
 import {mapToCaseDetailDto, mapToCaseListItemDto} from '../../core/mapper/case-detail.mapper'; // same file
+import {AuthService} from '../../core/services/auth.service';
+import {CaseCorrectionComponent} from './case-correction/case-correction.component';
 
 const LIST_LOV_TYPES  = ['gender', 'bloodGroup', 'status'];
 
 @Component({
     selector: 'app-cases',
     standalone: true,
-    imports: [FormsModule, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule],
+    imports: [FormsModule, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule, CaseCorrectionComponent],
     templateUrl: './cases.component.html',
     styleUrl: './cases.component.scss',
 })
@@ -38,6 +40,21 @@ export class CasesComponent implements OnInit, OnDestroy {
     // ── services ────────────────────────────────────────────────
     private readonly toastService   = inject(ToastService);
     private readonly requestService = inject(RequestService);
+    private readonly authService    = inject(AuthService);
+
+    // ── admin correction (CASE_EDIT) ────────────────────────────
+    showCorrection = signal(false);
+    readonly canCorrect = computed(() => this.authService.hasPermission('CASE_EDIT'));
+    rawCase(): RawCase | null { return this._rawCase(); }
+    /** People who worked on the case (names read live by the server) and the history of submissions. */
+    readonly caseHistory = computed<any[]>(() => ((this._rawCase() as any)?.history || []).slice().reverse());
+    readonly casePeople  = computed<any[]>(() => (this._rawCase() as any)?.people || []);
+
+    onCorrected(updated: any): void {
+        if (updated) this._rawCase.set(updated as RawCase);
+        this.showCorrection.set(false);
+        this.loadCases();
+    }
     private readonly fb             = inject(FormBuilder);
 
     // ── UI state ────────────────────────────────────────────────
@@ -246,7 +263,7 @@ export class CasesComponent implements OnInit, OnDestroy {
         // Capture raw IDs for the payload — DTO only has display values
         this._followupCaseId    = raw._id;
         this._followupPatientId = raw.patientId?._id ?? '';
-        this._followupDoctorId  = raw.ownerDoctorId?._id ?? '';
+        this._followupDoctorId  = raw.primarySurgeonId?._id ?? '';
 
         this.followupForm.reset({
             followupDate:        new Date().toISOString().split('T')[0],

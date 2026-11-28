@@ -3,9 +3,20 @@ export const lovLabel = 'label';
 
 export const ROLES = {
   SUPER_ADMIN: 'superadmin',
-  DOCTOR: 'doctor',
+  ADMIN: 'admin',
+  DOCTOR: 'primary_surgeon',          // Primary Surgeon
+  PRIMARY_SURGEON: 'primary_surgeon',
   ASSISTANT_DOCTOR: 'assistantdoctor',
-  KPO: 'kpo',
+  KPO: 'discharge_officer',           // Discharge Officer
+  DISCHARGE_OFFICER: 'discharge_officer',
+};
+
+export const ROLE_LABELS: Record<string, string> = {
+  superadmin: 'Super Admin',
+  admin: 'Admin',
+  primary_surgeon: 'Primary Surgeon',
+  assistantdoctor: 'Assistant',
+  discharge_officer: 'Discharge Officer',
 };
 
 export const STATUSES = {
@@ -25,9 +36,9 @@ export const PATIENT_STATUS = {
 
 export const CASE_STAUSES = {
   DRAFT: {value: 'draft', label: 'Draft'},
-  PRE_OPT_SUBMITTED: {value: 'pre_opt_data_submitted', label: 'Pre Opt Submitted'},
-  OPT_DATA_SUBMITTED: {value: 'opt_data_submitted', label: 'OPT Data Submitted'},
-  POST_OPT_SUBMITTED: {value: 'post_opt_submitted', label: 'POST Opt Submitted'},
+  PRE_OPT_SUBMITTED: {value: 'pre_opt_data_submitted', label: 'Pre-op submitted'},
+  OPT_DATA_SUBMITTED: {value: 'opt_data_submitted', label: 'Operative submitted'},
+  POST_OPT_SUBMITTED: {value: 'post_opt_submitted', label: 'Post-op submitted'},
   REVIEWED: {value: 'reviewed', label: 'Reviewed'}
 }
 

@@ -1,0 +1,91 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Audit log</h1>
+      <p class="page-sub">Every action in every module, with old and new values. Kept for one year.</p>
+    </div>
+  </div>
+
+  <div class="al-filters registry-card">
+    <select class="form-input" [(ngModel)]="filters.userId">
+      <option value="">All users</option>
+      @for (u of users(); track u._id) { <option [value]="u._id">{{ u.name }}</option> }
+    </select>
+    <select class="form-input" [(ngModel)]="filters.module">
+      <option value="">All modules</option>
+      @for (m of modules(); track m) { <option [value]="m">{{ m }}</option> }
+    </select>
+    <select class="form-input" [(ngModel)]="filters.action">
+      <option value="">All actions</option>
+      @for (a of actions(); track a) { <option [value]="a">{{ a }}</option> }
+    </select>
+    <select class="form-input" [(ngModel)]="filters.status">
+      <option value="">Any result</option>
+      <option value="success">Success</option>
+      <option value="warning">Warning</option>
+      <option value="failure">Failure</option>
+    </select>
+    <input class="form-input" placeholder="Record id" [(ngModel)]="filters.resourceId">
+    <input class="form-input" type="date" [(ngModel)]="filters.from" title="From">
+    <input class="form-input" type="date" [(ngModel)]="filters.to" title="To">
+    <button class="btn btn-primary" (click)="load(1)">Search</button>
+    <button class="btn btn-ghost" (click)="reset()">Reset</button>
+  </div>
+
+  <div class="registry-card">
+    <div class="registry-table-wrap">
+      <table class="registry-table">
+        <thead>
+          <tr><th>When</th><th>Who</th><th>Module</th><th>Action</th><th>Record</th><th>Result</th><th>Changes</th></tr>
+        </thead>
+        <tbody>
+          @if (loading()) {
+            <tr><td colspan="7">Loading…</td></tr>
+          } @else if (!rows().length) {
+            <tr><td colspan="7">No entries match these filters.</td></tr>
+          }
+          @for (r of rows(); track r._id) {
+            <tr class="al-row" (click)="toggle(r._id)">
+              <td>{{ r.createdAt | date:'d MMM y, HH:mm:ss' }}</td>
+              <td>{{ actorName(r) }}<div class="al-sub">{{ roleLabels[r.actor?.role] || r.actor?.role }}</div></td>
+              <td>{{ r.module || '—' }}</td>
+              <td>{{ r.action }}</td>
+              <td>{{ r.resource?.type }} {{ r.resource?.label || '' }}<div class="al-sub">{{ r.resource?.id }}</div></td>
+              <td><span class="al-status" [class]="'al-status ' + r.status">{{ r.status }}</span></td>
+              <td>{{ r.changes?.length || 0 }}</td>
+            </tr>
+            @if (expanded() === r._id) {
+              <tr class="al-detail">
+                <td colspan="7">
+                  @if (r.changes?.length) {
+                    <table class="al-changes">
+                      <thead><tr><th>Field</th><th>Old value</th><th>New value</th></tr></thead>
+                      <tbody>
+                        @for (c of r.changes; track c.field) {
+                          <tr><td>{{ c.field }}</td><td>{{ show(c.from) }}</td><td>{{ show(c.to) }}</td></tr>
+                        }
+                      </tbody>
+                    </table>
+                  }
+                  <div class="al-meta">
+                    @if (r.errorMessage) { <div><b>Error:</b> {{ r.errorMessage }}</div> }
+                    <div><b>Request:</b> {{ r.method }} {{ r.path }} · {{ r.requestId }}</div>
+                    <div><b>From:</b> {{ r.actor?.ip || '—' }} · {{ r.actor?.platform || '' }} {{ r.actor?.deviceId || '' }}</div>
+                    @if (r.metadata) { <div><b>Details:</b> <code>{{ show(r.metadata) }}</code></div> }
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (pagination(); as p) {
+      <div class="al-pager">
+        <span>{{ p.total }} entries · page {{ p.currentPage }} of {{ p.totalPages }}</span>
+        <button class="btn btn-ghost" [disabled]="!p.hasPrevPage" (click)="load(p.currentPage - 1)">Previous</button>
+        <button class="btn btn-ghost" [disabled]="!p.hasNextPage" (click)="load(p.currentPage + 1)">Next</button>
+      </div>
+    }
+  </div>
+</div>

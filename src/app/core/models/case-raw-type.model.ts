@@ -290,7 +290,7 @@ export interface RawFollowup {
 
 export interface RawCase {
     _id: string;
-    ownerDoctorId?: RawUserRef;
+    primarySurgeonId?: RawUserRef;
     createdByUserId?: RawUserRef;
     updatedByUserId?: RawUserRef;
     hospitalId?: RawHospitalRef;
@@ -303,7 +303,14 @@ export interface RawCase {
     patientMrn?: string;
     localId?: string;
     caseId?: string;
+    /** last submitted step (12, 14, 15, 16) — set by the server */
+    submittedStep?: number;
+    /** submissions and corrections, names read live */
+    history?: { _id: string; type: string; step: number; status: string; steps: number[]; user: { _id: string; name: string }; role: string; roleLabel: string; at: string }[];
+    people?: { _id: string; name: string; roles: string[] }[];
+    /** @deprecated removed Dec 2026 */
     stage?: string;
+    /** @deprecated removed Dec 2026 */
     isSoloSubmission?: boolean;
     step3Abnormalities?: {
         selectedAbnormalities?: RawAbnormality[];

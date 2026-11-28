@@ -1,0 +1,97 @@
+<div class="new-modals">
+  <div class="modal-overlay open" (click)="closed.emit()">
+    <div class="modal modal-xl" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Correct case</div>
+          <div class="modal-sub">MRN {{ rawCase?.patientMrn }} · CNIC, primary surgeon and hospital cannot be changed</div>
+        </div>
+        <button class="modal-close" (click)="closed.emit()" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="cc-tabs">
+          <button [class.active]="tab() === 'patient'" (click)="tab.set('patient')">Patient (steps 1–2)</button>
+          <button [class.active]="tab() === 'steps'" (click)="tab.set('steps')">Case steps (3–15)</button>
+        </div>
+
+        @if (tab() === 'patient') {
+          <div class="cc-locked">
+            <span class="cc-lock">CNIC</span> {{ rawCase?.patientId?.citizenNumber || rawCase?.patientCitizenNo }}
+            <span class="cc-note">— locked</span>
+          </div>
+          @for (g of groups; track g.key) {
+            <div class="cc-group">
+              <div class="cc-group-title">{{ g.title }} @if (g.confirm) { <span class="cc-tag">needs confirmation</span> }</div>
+              <div class="cc-grid">
+                @for (f of g.fields; track f.key) {
+                  <label class="cc-field">
+                    <span>{{ f.label }}</span>
+                    <input class="form-input" [type]="f.type || 'text'" [(ngModel)]="patient[f.key]" [name]="f.key">
+                  </label>
+                }
+              </div>
+            </div>
+          }
+          <p class="cc-hint">Patient status (alive / deceased) changes only through the discharge step or a follow-up.</p>
+        }
+
+        @if (tab() === 'steps') {
+          <div class="cc-step-bar">
+            <select class="form-input" [ngModel]="stepKey()" (ngModelChange)="stepKey.set($event)">
+              @for (s of steps; track s.key) {
+                <option [value]="s.key">Step {{ s.n }} · {{ s.label }}</option>
+              }
+            </select>
+            @if (changedSteps().length) { <span class="cc-tag">{{ changedSteps().length }} step(s) changed</span> }
+          </div>
+          @if (!currentRows.length) {
+            <div class="cc-empty">No data recorded for {{ stepLabel }}.</div>
+          }
+          <div class="cc-rows">
+            @for (r of currentRows; track r.key) {
+              <label class="cc-row" [class.changed]="r.value !== r.original">
+                <span class="cc-key">{{ r.key }}</span>
+                @if (r.kind === 'bool') {
+                  <select class="form-input" [(ngModel)]="r.value" [name]="r.key">
+                    <option [ngValue]="true">true</option>
+                    <option [ngValue]="false">false</option>
+                  </select>
+                } @else if (r.kind === 'json') {
+                  <textarea class="form-input cc-json" rows="4" [(ngModel)]="r.value" [name]="r.key"></textarea>
+                  @if (jsonErrors[stepKey() + '.' + r.key]) { <small class="error">{{ jsonErrors[stepKey() + '.' + r.key] }}</small> }
+                } @else {
+                  <input class="form-input" [(ngModel)]="r.value" [name]="r.key">
+                }
+              </label>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" (click)="closed.emit()">Cancel</button>
+        <button class="btn btn-primary" [disabled]="!hasChanges() || saving()" (click)="save()">
+          {{ saving() ? 'Saving…' : 'Save correction' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (confirmFields(); as fields) {
+    <div class="modal-overlay open cc-confirm-overlay">
+      <div class="modal cc-confirm" (click)="$event.stopPropagation()">
+        <div class="modal-header"><div class="modal-title">Change the patient's details?</div></div>
+        <div class="modal-body">
+          <p>These details belong to the patient record and are shared by all of the patient's cases:</p>
+          <ul>@for (f of fields; track f) { <li>{{ fieldLabel(f) }}</li> }</ul>
+          <p>Change them only to correct a mistake. The old values are kept in the audit log.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" (click)="confirmFields.set(null)">Cancel</button>
+          <button class="btn btn-primary" (click)="save(true)">Yes, change</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

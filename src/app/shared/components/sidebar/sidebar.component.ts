@@ -88,7 +88,7 @@ export class SidebarComponent {
       ]
     },
     {
-      label: 'Surgoen Registry',
+      label: 'Surgeon Registry',
       route: '/doctors',
       permission: 'DOCTOR_VIEW',
       icon: `<svg width="17" height="17" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -127,6 +127,16 @@ export class SidebarComponent {
         <line x1="16" y1="13" x2="8" y2="13" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
         <line x1="16" y1="17" x2="8" y2="17" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
         <polyline points="10 9 9 9 8 9" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      label: 'Audit Log',
+      route: '/audit-logs',
+      permission: 'AUDIT_LOG_VIEW',
+      icon: `<svg fill="none" height="17" viewBox="0 0 24 24" width="17">
+        <path d="M12 8v4l3 2" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3.05 11a9 9 0 1 1 .5 4" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
+        <polyline points="3 4 3 11 10 11" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`
     },
     {

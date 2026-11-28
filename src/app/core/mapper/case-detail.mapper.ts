@@ -93,12 +93,11 @@ function mapMeta(raw: RawCase): CaseMetaDto {
         id:              raw._id ?? '',
         localId:         str(raw.localId ?? raw.caseId),
         status:          str(raw.status),
-        stage:           str(raw.stage),
-        isSoloSubmission: bool(raw.isSoloSubmission),
+        submittedStep:   Number((raw as any).submittedStep) || 0,
         hospitalName:    raw.hospitalId?.name ?? DASH,
         hospitalCode:    raw.hospitalId?.code ?? raw.hospitalCode ?? DASH,
-        ownerDoctor:     doctorName(raw.ownerDoctorId),
-        ownerDoctorId:   raw.ownerDoctorId?._id ?? '',
+        primarySurgeon:  doctorName(raw.primarySurgeonId),
+        primarySurgeonId:   raw.primarySurgeonId?._id ?? '',
         createdBy:       doctorName(raw.createdByUserId),
         createdAt:       date(raw.createdAt),
     };
@@ -558,7 +557,7 @@ export function mapToCaseDetailDto(raw: RawCase, lovs: LovStore = {}): CaseDetai
 // ─────────────────────────────────────────────────────────────
 // CaseListItemDto mapper
 // Matches the actual list API: only identity, patientId (partial),
-// hospitalId, ownerDoctorId, stage, status, step7, step8, timestamps.
+// hospitalId, primarySurgeonId, stage, status, step7, step8, timestamps.
 // ─────────────────────────────────────────────────────────────
 
 /** Age label computed from dob to an optional reference date (e.g. today). */
@@ -611,7 +610,8 @@ export function mapToCaseListItemDto(raw: RawCase, lovs: LovStore = {}): CaseLis
     const p     = raw.patientId;
     const operativeData = raw.step10OperativeData;
     const hospitalAdmission = raw.step5HospitalAdmission;
-    const stage = str(raw.stage);
+    // Workflow is the status plus the last submitted step (no separate stage any more).
+    const stage = (raw as any).submittedStep ? `Step ${(raw as any).submittedStep}` : DASH;
 
     const base = {
         id:                   raw._id,
@@ -628,11 +628,11 @@ export function mapToCaseListItemDto(raw: RawCase, lovs: LovStore = {}): CaseLis
         hospitalName:         str(raw.hospitalId?.name),
         hospitalCode:         str(raw.hospitalId?.code ?? raw.hospitalCode),
         stage,
-        stageLabel:           stage === DASH ? DASH : stage.charAt(0).toUpperCase() + stage.slice(1).replace(/_/g, ' '),
+        stageLabel:           stage,
         status:               chip(lovs, 'status', raw.status),
         isSoloSubmission:     raw.isSoloSubmission === true,
         teamId:               raw.teamId ?? null,
-        ownerDoctor:          doctorName(raw.ownerDoctorId),
+        ownerDoctor:          doctorName(raw.primarySurgeonId),
         updatedByUserId:      doctorName(raw.updatedByUserId),
         followups:            (raw.followups?.length ?? 0) > 0,
         surgeryDate:          str(hospitalAdmission?.surgeryDate),
@@ -783,9 +783,9 @@ export function mapToPatientDetailDto(
 ): PatientDetailDto {
     const core = mapPatientCore(raw, lovs);
 
-    // Doctor comes from the first case's ownerDoctorId when not on root
+    // Doctor comes from the first case's primarySurgeonId when not on root
     const firstCase = raw.cases?.[0];
-    const doctorRef = firstCase?.ownerDoctorId;
+    const doctorRef = firstCase?.primarySurgeonId;
     const doctorName = doctorName_from(doctorRef);
 
     // Map each embedded case using the existing case-list mapper

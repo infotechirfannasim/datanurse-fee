@@ -258,12 +258,11 @@ export interface CaseMetaDto {
   id: string;
   localId: string;
   status: string;
-  stage: string;
-  isSoloSubmission: boolean;
+  submittedStep: number;       // last submitted step (12, 14, 15, 16)
   hospitalName: string;
   hospitalCode: string;
-  ownerDoctor: string;
-  ownerDoctorId: string;   // raw _id — needed for followup payload
+  primarySurgeon: string;
+  primarySurgeonId: string;   // raw _id — needed for followup payload
   createdBy: string;
   createdAt: DisplayDate;
 }
@@ -290,7 +289,7 @@ export interface CaseDetailDto {
 // CaseListItemDto — lean shape for table rows.
 //
 // Matches the actual list API response which only includes:
-// identity, ownerDoctorId, hospitalId, patientId (partial),
+// identity, primarySurgeonId, hospitalId, patientId (partial),
 // stage, status, step7Diagnosis, step8Procedures, timestamps.
 //
 // Rule: { code, label } chips for every status so the template

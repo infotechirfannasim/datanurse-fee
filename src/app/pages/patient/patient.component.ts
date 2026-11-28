@@ -338,9 +338,9 @@ export class PatientComponent implements OnInit, OnDestroy {
     }
 
     getProfileImageUrl(dto: PatientDetailDto | null): string | null {
-        // Profile image lives on the raw doctor object inside cases[].ownerDoctorId
+        // Profile image lives on the raw doctor object inside cases[].primarySurgeonId
         const raw = this._rawDetail();
-        const doc = raw?.cases?.[0]?.ownerDoctorId as any;
+        const doc = raw?.cases?.[0]?.primarySurgeonId as any;
         if (!doc?.profileImage?.data || !doc?.profileImage?.contentType) return null;
         return `data:${doc.profileImage.contentType};base64,${doc.profileImage.data}`;
     }
