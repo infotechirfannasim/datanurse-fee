@@ -145,7 +145,7 @@ export class DoctorsComponent implements OnInit {
                 Validators.required,
                 Validators.pattern(RegexConstants.PHONE_REGEX)
             ]],
-            role: [this.roles.find((r: Role) => r.name === ROLES.DOCTOR)?._id, Validators.required],
+            role: [this.roles.find((r: Role) => r.name === ROLES.PRIMARY_SURGEON)?._id, Validators.required],
             pmdcNumber: ['', [
                 Validators.maxLength(12),
                 Validators.pattern(RegexConstants.ALPHANUMERIC_WITH_SOME_SPECIAL_REGEX)
@@ -206,7 +206,7 @@ export class DoctorsComponent implements OnInit {
             next: (response: HttpResponse<any>) => {
                 if (response.status == 200 && response.body.data) {
                     this.roles = response.body.data;
-                    const dctRole = this.roles.find((r: Role) => r.name === ROLES.DOCTOR);
+                    const dctRole = this.roles.find((r: Role) => r.name === ROLES.PRIMARY_SURGEON);
                     this.doctorForm.get('role')?.setValue(dctRole?._id);
                 } else {
                     this.roles = [];

@@ -163,18 +163,11 @@ export class AuthService {
         }
     }
 
+    /** Permission keys come from the server (role + extra permissions); nothing is decided by role name. */
     hasPermission(permission: string): boolean {
         const user = this.currentUserSubject.value;
-        if (!user?.role?.permissions) {
-            return false;
-        }
-
-        // Superadmin usually has '*' → full access
-        if (user.role.permissions.includes('*')) {
-            return true;
-        }
-
-        return user.role.permissions.includes(permission);
+        const keys: readonly string[] = user?.permissions ?? user?.role?.permissions ?? [];
+        return keys.includes(permission);
     }
 
     hasAnyPermission(permissions: string[]): boolean {
@@ -205,8 +198,9 @@ export class AuthService {
             role: {
                 ...current?.role,
                 ...user?.role,
-                permissions: user?.role?.permissions || current?.role?.permissions || ['']
-            }
+                permissions: user?.role?.permissions || current?.role?.permissions || []
+            },
+            permissions: user?.permissions || current?.permissions || []
         };
         this.currentUserSubject.next(mergedUser);
         localStorage.setItem(window.btoa(AppConstants.USER_INFO), JSON.stringify(mergedUser));
@@ -216,7 +210,13 @@ export class AuthService {
         const userStr = localStorage.getItem(window.btoa(AppConstants.USER_INFO));
         if (userStr) {
             try {
-                const user = JSON.parse(userStr);
+                const user = JSON.parse(userStr) as User;
+                // Saved before the permission keys (e.g. USER_VIEW): sign in again to get the new ones.
+                const keys = user.permissions ?? user.role?.permissions ?? [];
+                if (keys.length && !keys.some((k) => k.includes(':'))) {
+                    this.clearAuth();
+                    return;
+                }
                 this.currentUserSubject.next(user);
             } catch (e) {
                 this.clearAuth();

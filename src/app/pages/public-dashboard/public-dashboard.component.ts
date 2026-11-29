@@ -20,12 +20,14 @@ interface ExplorerRow {
     code: string; name: string; context: string; count: number; explorable: boolean;
 }
 
+/** Payer filter value for cases without a payer (same as the API). */
+export const NOT_RECORDED = 'not-recorded';
 const SAFE_VALUE = /^[\w .\-/&()+,:]{1,130}$/;
 const ENUMS: Partial<Record<keyof PublicFilters, string[]>> = {
-    ageGroup: ['NEONATE', 'INFANT', 'TODDLER', 'CHILD', 'ADOLESCENT'],
-    birthWeight: ['VLBW', 'LBW', 'NBW', 'HBW'],
-    opWeight: ['W0', 'W1', 'W2', 'W3', 'W4', 'W5'],
-    induction: ['IV', 'INH', 'IM'],
+    ageGroup: ['neonate', 'infant', 'toddler', 'child', 'adolescent'],
+    birthWeight: ['vlbw', 'lbw', 'nbw', 'hbw'],
+    opWeight: ['w0', 'w1', 'w2', 'w3', 'w4', 'w5'],
+    induction: ['iv', 'inh', 'im'],
 };
 const SPLASH_MS = 2000;
 /** Story line: how long the registry has been collecting data ("… in 4 months"). Display only — no date filter is applied. */
@@ -42,6 +44,7 @@ const MOVE_MS = 1100;
     styleUrl: './public-dashboard.component.scss',
 })
 export class PublicDashboardComponent implements AfterViewInit {
+    readonly NOT_RECORDED = NOT_RECORDED;
     private api = inject(PublicDashboardService);
     private route = inject(ActivatedRoute);
     private router = inject(Router);
@@ -70,7 +73,7 @@ export class PublicDashboardComponent implements AfterViewInit {
         {key: 'totalSurgeons', label: 'Surgeons', icon: 'pi pi-user', bg: '#F5F3FF', fg: '#5B4FCF'},
         {key: 'totalHospitals', label: 'Hospitals', icon: 'pi pi-building', bg: '#FFFBEB', fg: '#F59E0B'},
         {key: 'assistantSurgeons', label: 'Assistant Surgeons', icon: 'pi pi-user-plus', bg: '#FEF2F2', fg: '#E8344A'},
-        {key: 'kpos', label: 'KPOs', icon: 'pi pi-id-card', bg: '#EFF6FF', fg: '#0656C5'},
+        {key: 'dischargeOfficers', label: 'Discharge Officers', icon: 'pi pi-id-card', bg: '#EFF6FF', fg: '#0656C5'},
     ] as const;
     /** Distinct colour per payer category. */
     readonly PAYER_COLORS = ['#2251CC', '#0EA5A0', '#F59E0B', '#E8344A', '#5B4FCF', '#10B981', '#C919FE', '#0656C5', '#D2683F', '#64748B'];
@@ -193,8 +196,10 @@ export class PublicDashboardComponent implements AfterViewInit {
     private parse(pm: ParamMap): PublicFilters {
         const f: PublicFilters = {scope: pm.get('scope') === 'personal' ? 'personal' : 'national'};
         FILTER_KEYS.forEach((k) => {
-            const v = pm.get(k);
-            if (!v || !SAFE_VALUE.test(v)) return;
+            const raw = pm.get(k);
+            if (!raw || !SAFE_VALUE.test(raw)) return;
+            // Links shared before Dec 2026 used upper-case codes (INFANT, NOT_RECORDED).
+            const v = ENUMS[k] ? raw.toLowerCase() : k === 'payer' && raw === 'NOT_RECORDED' ? NOT_RECORDED : raw;
             if (ENUMS[k] && !ENUMS[k]!.includes(v)) return;
             if (k === 'surgeon' && !/^[A-F0-9]{6}$/.test(v)) return;
             (f as any)[k] = v;
@@ -286,7 +291,7 @@ export class PublicDashboardComponent implements AfterViewInit {
         d.anaesthesia?.techniques.forEach((t) => put('induction', t.code, t.name));
         d.weights?.birth.bands.forEach((b) => put('birthWeight', b.code, b.label));
         d.weights?.operation.bands.forEach((b) => put('opWeight', b.code, b.label));
-        this.labels.set('payer:NOT_RECORDED', 'Not recorded');
+        this.labels.set(`payer:${NOT_RECORDED}`, 'Not recorded');
     }
 
     // ── story line ───────────────────────────────────────────────────────────

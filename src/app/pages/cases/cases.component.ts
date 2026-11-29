@@ -25,6 +25,7 @@ import {CaseDetailDto, CaseListItemDto} from '../../core/models/case.model';
 import {mapToCaseDetailDto, mapToCaseListItemDto} from '../../core/mapper/case-detail.mapper'; // same file
 import {AuthService} from '../../core/services/auth.service';
 import {CaseCorrectionComponent} from './case-correction/case-correction.component';
+import {Permission} from '../../core/constants/permissions';
 
 const LIST_LOV_TYPES  = ['gender', 'bloodGroup', 'status'];
 
@@ -44,7 +45,7 @@ export class CasesComponent implements OnInit, OnDestroy {
 
     // ── admin correction (CASE_EDIT) ────────────────────────────
     showCorrection = signal(false);
-    readonly canCorrect = computed(() => this.authService.hasPermission('CASE_EDIT'));
+    readonly canCorrect = computed(() => this.authService.hasPermission(Permission.CasesCorrect));
     rawCase(): RawCase | null { return this._rawCase(); }
     /** People who worked on the case (names read live by the server) and the history of submissions. */
     readonly caseHistory = computed<any[]>(() => ((this._rawCase() as any)?.history || []).slice().reverse());

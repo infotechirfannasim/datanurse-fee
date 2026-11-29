@@ -4,13 +4,14 @@ import {FormsModule} from '@angular/forms';
 import {HttpErrorResponse, HttpResponse} from '@angular/common/http';
 import {RequestService} from '../../core/services/request.service';
 import {ToastService} from '../../core/services/toast.service';
-import {AUDIT_LOGS_API_URL, AUDIT_LOG_FACETS_API_URL, USERS_API_URL} from '../../utils/api.url.constants';
+import {AUDIT_LOGS_API_URL, AUDIT_LOG_FACETS_API_URL, DOCTORS_API_URL, USERS_API_URL} from '../../utils/api.url.constants';
 import {ROLE_LABELS} from '../../utils/app-constants';
 
 /**
- * Audit log (permission AUDIT_LOG_VIEW): what people did, in every module, with the
+ * Audit log (permission audit-logs:view): what people did, in every module, with the
  * old and new value of each changed field. Names are read live from the user record.
- * Entries are kept for one year.
+ * Entries stay here for one year; older months are moved to archive files on the server
+ * (listed under the title) and can be restored by an administrator.
  */
 @Component({
   selector: 'app-audit-logs',
@@ -29,6 +30,7 @@ export class AuditLogsComponent implements OnInit {
   pagination = signal<any>(null);
   modules = signal<string[]>([]);
   actions = signal<string[]>([]);
+  archives = signal<{ month: string; entries: number }[]>([]);
   users = signal<{ _id: string; name: string }[]>([]);
   expanded = signal<string | null>(null);
 
@@ -38,11 +40,20 @@ export class AuditLogsComponent implements OnInit {
 
   ngOnInit(): void {
     this.request.getRequest(AUDIT_LOG_FACETS_API_URL).subscribe({
-      next: (r: HttpResponse<any>) => { this.modules.set(r.body?.data?.modules || []); this.actions.set(r.body?.data?.actions || []); },
+      next: (r: HttpResponse<any>) => {
+        this.modules.set(r.body?.data?.modules || []);
+        this.actions.set(r.body?.data?.actions || []);
+        this.archives.set(r.body?.data?.archives || []);
+      },
     });
-    this.request.getRequest(USERS_API_URL, { limit: 100 }).subscribe({
-      next: (r: HttpResponse<any>) => this.users.set((r.body?.data || []).map((u: any) => ({ _id: u._id, name: `${u.firstName || ''} ${u.lastName || ''}`.trim() }))),
-    });
+    // Staff and surgeons, for the "who" filter.
+    const addUsers = (list: any[]): void => {
+      const known = new Map(this.users().map((u) => [u._id, u]));
+      for (const u of list) known.set(u._id, { _id: u._id, name: `${u.firstName || ''} ${u.lastName || ''}`.trim() });
+      this.users.set([...known.values()].sort((a, b) => a.name.localeCompare(b.name)));
+    };
+    this.request.getRequest(USERS_API_URL, { limit: 100 }).subscribe({ next: (r: HttpResponse<any>) => addUsers(r.body?.data || []) });
+    this.request.getRequest(DOCTORS_API_URL).subscribe({ next: (r: HttpResponse<any>) => addUsers(r.body?.data || []) });
     this.load();
   }
 

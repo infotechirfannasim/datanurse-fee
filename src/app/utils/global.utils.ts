@@ -1,4 +1,5 @@
 import {AbstractControl, FormArray, FormGroup, ValidationErrors, ValidatorFn} from "@angular/forms";
+import {Permission} from '../core/constants/permissions';
 
 export function getUserInitials(user: any): string {
 
@@ -164,7 +165,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         title: 'Dashboard',
         route: '/dashboard',
         icon: 'dashboard',
-        permission: 'DASHBOARD_VIEW',
+        permission: Permission.DashboardView,
         type: 'item'
     },
     {
@@ -174,8 +175,8 @@ export const SIDEBAR_MENU: MenuItem[] = [
         permission: null,
         type: 'parent',
         children: [
-            {id: 3, title: 'Users', route: '/users', icon: 'users', permission: 'USER_VIEW', type: 'item'},
-            {id: 4, title: 'Roles', route: '/roles', icon: 'roles', permission: 'ROLE_VIEW', type: 'item'}
+            {id: 3, title: 'Users', route: '/users', icon: 'users', permission: Permission.UsersView, type: 'item'},
+            {id: 4, title: 'Roles', route: '/roles', icon: 'roles', permission: Permission.RolesView, type: 'item'}
         ]
     },
     {
@@ -183,7 +184,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         title: 'Surgeon Registry',
         route: '/doctors',
         icon: 'doctors',
-        permission: 'DOCTOR_VIEW',
+        permission: Permission.SurgeonsView,
         type: 'item'
     },
     {
@@ -191,7 +192,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         title: 'Patients',
         route: '/patients',
         icon: 'patients',
-        permission: 'PATIENT_VIEW',
+        permission: Permission.PatientsView,
         type: 'item'
     },
     {
@@ -199,7 +200,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         title: 'Cases',
         route: '/cases',
         icon: 'cases',
-        permission: 'CASE_VIEW',
+        permission: Permission.CasesView,
         type: 'item'
     },
     {
@@ -207,7 +208,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         title: 'Reference Data Listing',
         route: '/lovs',
         icon: 'lovs',
-        permission: 'LOV_VIEW',
+        permission: Permission.LovsView,
         type: 'item'
     },
     {
@@ -215,7 +216,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         title: 'Reports',
         route: '/reports',
         icon: 'reports',
-        permission: 'REPORT_VIEW',
+        permission: Permission.ReportsView,
         type: 'item'
     },
     {
@@ -223,7 +224,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         title: 'My Profile',
         route: '/profile',
         icon: 'profile',
-        permission: 'PROFILE_VIEW',
+        permission: Permission.ProfileView,
         type: 'item',
         section: 'Account'
     }

@@ -2,7 +2,15 @@
   <div class="page-head">
     <div>
       <h1 class="page-title">Audit log</h1>
-      <p class="page-sub">Every action in every module, with old and new values. Kept for one year.</p>
+      @if (archives().length) {
+        <p class="al-archived">
+          Archived months:
+          @for (a of archives(); track a.month; let last = $last) {
+            <span>{{ a.month }} ({{ a.entries }})</span>@if (!last) {<span>, </span>}
+          }
+        </p>
+      }
+      <p class="page-sub">Every action in every module, with old and new values. Kept here for one year, then archived.</p>
     </div>
   </div>
 

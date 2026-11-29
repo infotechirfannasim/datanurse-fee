@@ -230,7 +230,7 @@
                                 <button type="button" class="gender-seg" [style.flex-grow]="g.count"
                                         [class.active]="filters().gender === g.code"
                                         [style.background]="['#2251CC', '#E8344A', '#5B4FCF', '#94A3B8'][i % 4]"
-                                        [disabled]="g.code === 'NOT_RECORDED'"
+                                        [disabled]="g.code === NOT_RECORDED"
                                         (click)="toggle('gender', g.code, g.label)"
                                         (mouseenter)="showTip($event, g.label, fmt(g.count) + ' cases (' + g.percentage + '%)')"
                                         (mouseleave)="hideTip()">
@@ -863,8 +863,8 @@
                         </button>
                     }
                     @if (py?.notRecorded) {
-                        <button type="button" class="bar-row stacked muted" [class.active]="filters().payer === 'NOT_RECORDED'"
-                                (click)="toggle('payer', 'NOT_RECORDED', 'Not recorded')">
+                        <button type="button" class="bar-row stacked muted" [class.active]="filters().payer === NOT_RECORDED"
+                                (click)="toggle('payer', NOT_RECORDED, 'Not recorded')">
                             <span class="bar-lbl"><i class="dot" style="background:#94A3B8"></i>Not recorded</span>
                             <span class="bar-val">{{ py?.notRecorded | number }}</span>
                             <span class="track"><span class="fill grey" [style.width.%]="((py?.notRecorded ?? 0) / maxOf(payerItems())) * 100"></span></span>

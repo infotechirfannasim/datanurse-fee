@@ -11,7 +11,8 @@ export interface User {
     initials?: string;
     role: Role;
     phone: string;
-    permissions?: [string];
+    /** Effective permission keys (role + extra permissions). */
+    permissions?: string[];
     lastActiveAt?: string;
     badge?: string;
     cases: number;
@@ -40,11 +41,15 @@ export interface FilterParams {
 }
 
 export interface Role {
-    _id: number;
+    _id: string;
     name: string;
     label: string;
     description?: string;
-    permissions?: [string];
+    /** Permission ids (Roles screen) or keys (signed-in user's role). */
+    permissions?: string[];
+    /** Permission keys of the role (Roles screen). */
+    permissionKeys?: string[];
+    userCount?: number;
     isSystem?: boolean;
     status: string;
     createdAt: Date;

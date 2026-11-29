@@ -157,20 +157,9 @@ export class RolesComponent implements OnInit {
 
         this.isEditMode = true;
         this.selectedRoleId.set(String(role._id));
-        if (role.permissions && Array.isArray(role.permissions)) {
-            this.selectedPermissions.clear();
-            (role.permissions as any[]).forEach(perm => {
-                if (typeof perm === 'string') {
-                    this.selectedPermissions.add(perm);
-                }
-                else {
-                    const permValue = perm.slug || perm.name || perm.code;
-                    if (permValue) {
-                        this.selectedPermissions.add(permValue);
-                    }
-                }
-            });
-        }
+        // The role holds permission ids; the checkboxes use the same ids.
+        this.selectedPermissions.clear();
+        (role.permissions ?? []).forEach((id) => this.selectedPermissions.add(String(id)));
         this.form.patchValue({
             name: role.name,
             label: role.label,
@@ -227,13 +216,13 @@ export class RolesComponent implements OnInit {
 
     selectAllModulePermissions(module: any, checked: boolean) {
         // Main module actions
-        if (module.actions?.length) {
-            module.actions.forEach((action: any) => {
-                if (action?.slug) {
+        if (module.permissions?.length) {
+            module.permissions.forEach((action: any) => {
+                if (action?._id) {
                     if (checked) {
-                        this.selectedPermissions.add(action.slug);
+                        this.selectedPermissions.add(action._id);
                     } else {
-                        this.selectedPermissions.delete(action.slug);
+                        this.selectedPermissions.delete(action._id);
                     }
                 }
             });
@@ -242,13 +231,13 @@ export class RolesComponent implements OnInit {
         // Children modules actions
         if (module.children?.length) {
             module.children.forEach((child: any) => {
-                if (child.actions?.length) {
-                    child.actions.forEach((action: any) => {
-                        if (action?.slug) {
+                if (child.permissions?.length) {
+                    child.permissions.forEach((action: any) => {
+                        if (action?._id) {
                             if (checked) {
-                                this.selectedPermissions.add(action.slug);
+                                this.selectedPermissions.add(action._id);
                             } else {
-                                this.selectedPermissions.delete(action.slug);
+                                this.selectedPermissions.delete(action._id);
                             }
                         }
                     });
@@ -265,18 +254,18 @@ export class RolesComponent implements OnInit {
         const allSlugs: string[] = [];
 
         // Collect all actions from main module
-        if (module.actions?.length) {
-            module.actions.forEach((action: any) => {
-                if (action?.slug) allSlugs.push(action.slug);
+        if (module.permissions?.length) {
+            module.permissions.forEach((action: any) => {
+                if (action?._id) allSlugs.push(action._id);
             });
         }
 
         // Collect all actions from children
         if (module.children?.length) {
             module.children.forEach((child: any) => {
-                if (child.actions?.length) {
-                    child.actions.forEach((action: any) => {
-                        if (action?.slug) allSlugs.push(action.slug);
+                if (child.permissions?.length) {
+                    child.permissions.forEach((action: any) => {
+                        if (action?._id) allSlugs.push(action._id);
                     });
                 }
             });

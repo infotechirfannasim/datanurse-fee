@@ -218,7 +218,7 @@
                                     Permissions
                                 </div>
                                 <div class="permissions-container">
-                                    @for (module of modules; track module.moduleId) {
+                                    @for (module of modules; track module._id) {
                                         <div class="module-card">
                                             <div class="module-header">
                                                 <div class="module-title">
@@ -309,13 +309,13 @@
                                                 </label>
                                             </div>
 
-                                            @if (module.actions?.length) {
+                                            @if (module.permissions?.length) {
                                                 <div class="permission-grid">
-                                                    @for (action of module.actions; track action.slug) {
+                                                    @for (action of module.permissions; track action._id) {
                                                         <label class="permission-item">
                                                             <input type="checkbox"
-                                                                   [checked]="isChecked(action.slug)"
-                                                                   (change)="togglePermission(action.slug, $event.target.checked)">
+                                                                   [checked]="isChecked(action._id)"
+                                                                   (change)="togglePermission(action._id, $event.target.checked)">
                                                             <span class="permission-icon">
                                 @switch (action.title.toLowerCase()) {
                                     @case ('create') {
@@ -428,7 +428,7 @@
 
                                             @if (module.children?.length) {
                                                 <div class="child-modules">
-                                                    @for (child of module.children; track child.moduleId) {
+                                                    @for (child of module.children; track child._id) {
                                                         <div class="child-module">
                                                             <div class="child-title">
                                 <span class="child-icon">
@@ -442,11 +442,11 @@
                                                                 {{ child.name }}
                                                             </div>
                                                             <div class="permission-grid">
-                                                                @for (action of child.actions; track action.slug) {
+                                                                @for (action of child.permissions; track action._id) {
                                                                     <label class="permission-item">
                                                                         <input type="checkbox"
-                                                                               [checked]="isChecked(action.slug)"
-                                                                               (change)="togglePermission(action.slug, $event.target.checked)">
+                                                                               [checked]="isChecked(action._id)"
+                                                                               (change)="togglePermission(action._id, $event.target.checked)">
                                                                         <span class="permission-icon">
                                       @switch (action.title.toLowerCase()) {
                                           @case ('create') {
@@ -576,8 +576,8 @@
                         <div class="view-field">
                             <span class="view-label">Permissions</span>
                             <div class="permissions-list">
-                                @if (selectedRole()!.permissions?.length) {
-                                    @for (perm of selectedRole()!.permissions; track perm) {
+                                @if (selectedRole()!.permissionKeys?.length) {
+                                    @for (perm of selectedRole()!.permissionKeys; track perm) {
                                         <span class="permission-tag">{{ perm }}</span>
                                     }
                                 } @else {

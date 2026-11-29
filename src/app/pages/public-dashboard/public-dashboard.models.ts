@@ -60,7 +60,7 @@ export interface PublicDashboardData {
     expiresAt: string | null;
     kpis: {
         totalCases: number; firstRecordedAt?: string | null; totalPatients: number; totalSurgeons: number; totalHospitals: number;
-        assistantSurgeons: number; kpos: number;
+        assistantSurgeons: number; dischargeOfficers: number;
     };
     geography: { provinces: GeoRow[]; districts: GeoRow[]; cities: GeoRow[]; notRecorded: number; unmatched: number; };
     demographics?: {

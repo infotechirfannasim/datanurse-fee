@@ -1,30 +1,29 @@
 export const lovCode = 'code';
 export const lovLabel = 'label';
 
+/** System role names (stored values). Screens decide by permission; names are for labels and defaults. */
 export const ROLES = {
-  SUPER_ADMIN: 'superadmin',
+  SUPER_ADMIN: 'super-admin',
   ADMIN: 'admin',
-  DOCTOR: 'primary_surgeon',          // Primary Surgeon
-  PRIMARY_SURGEON: 'primary_surgeon',
-  ASSISTANT_DOCTOR: 'assistantdoctor',
-  KPO: 'discharge_officer',           // Discharge Officer
-  DISCHARGE_OFFICER: 'discharge_officer',
-};
+  PRIMARY_SURGEON: 'primary-surgeon',
+  ASSISTANT: 'assistant',
+  DISCHARGE_OFFICER: 'discharge-officer',
+} as const;
 
 export const ROLE_LABELS: Record<string, string> = {
-  superadmin: 'Super Admin',
+  'super-admin': 'Super Admin',
   admin: 'Admin',
-  primary_surgeon: 'Primary Surgeon',
-  assistantdoctor: 'Assistant',
-  discharge_officer: 'Discharge Officer',
+  'primary-surgeon': 'Primary Surgeon',
+  assistant: 'Assistant',
+  'discharge-officer': 'Discharge Officer',
 };
 
 export const STATUSES = {
   ACTIVE:               'active',
   INACTIVE:             'inactive',
   SUSPENDED:            'suspended',
-  PENDING_VERIFICATION: 'pending_verification',
-  PENDING_PASSWORD:     'pending_password',
+  PENDING_VERIFICATION: 'pending-verification',
+  PENDING_PASSWORD:     'pending-password',
   DELETED:              'deleted',
 };
 
@@ -36,9 +35,9 @@ export const PATIENT_STATUS = {
 
 export const CASE_STAUSES = {
   DRAFT: {value: 'draft', label: 'Draft'},
-  PRE_OPT_SUBMITTED: {value: 'pre_opt_data_submitted', label: 'Pre-op submitted'},
-  OPT_DATA_SUBMITTED: {value: 'opt_data_submitted', label: 'Operative submitted'},
-  POST_OPT_SUBMITTED: {value: 'post_opt_submitted', label: 'Post-op submitted'},
+  PRE_OP_SUBMITTED: {value: 'pre-op-submitted', label: 'Pre-op submitted'},
+  OP_SUBMITTED: {value: 'op-submitted', label: 'Operative submitted'},
+  POST_OP_SUBMITTED: {value: 'post-op-submitted', label: 'Post-op submitted'},
   REVIEWED: {value: 'reviewed', label: 'Reviewed'}
 }
 

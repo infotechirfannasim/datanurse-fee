@@ -62,7 +62,7 @@
                         <td style="font-size:12.5px; color: var(--muted);">
                             @if (doc.specialities.length) {
                                 @for (spec of doc.specialities; track $index; let last = $last) {
-                                    {{ spec | findObjByKey : 'code' : specialtyOptions : 'name' }}
+                                    {{ spec | findObjByKey : '_id' : specialtyOptions : 'name' }}
                                     @if (!last) {
                                         ,
                                     }
@@ -73,8 +73,8 @@
                         </td>
                         <td style="font-size:12.5px; color: var(--muted);">
                             @if ((doc.hospitalAffiliations.length || [])) {
-                                @for (hospital of (doc.hospitalAffiliations || []); track hospital.name; let last = $last) {
-                                    {{ hospital | findObjByKey : 'code' : hospitalOptions : 'name' }}
+                                @for (hospital of (doc.hospitalAffiliations || []); track hospital; let last = $last) {
+                                    {{ hospital | findObjByKey : '_id' : hospitalOptions : 'name' }}
 
                                     @if (!last) {
                                         ,
@@ -271,7 +271,7 @@
                                     [options]="specialtyOptions"
                                     formControlName="specialities"
                                     optionLabel="name"
-                                    optionValue="code"
+                                    optionValue="_id"
                                     placeholder="Select specializations"
                                     display="chip"
                                     [showToggleAll]="true"
@@ -285,7 +285,7 @@
                                     [options]="hospitalOptions"
                                     formControlName="hospitalAffiliations"
                                     optionLabel="name"
-                                    optionValue="code"
+                                    optionValue="_id"
                                     placeholder="Select hospitals"
                                     display="chip"
                                     [showToggleAll]="true"
@@ -367,7 +367,7 @@
                         <span class="view-label">Specializations</span>
                         <div style="margin-top:8px;">
                             @for (s of selectedDoctor()!.specialities; track s) {
-                                <span class="spec-tag">{{ s | findObjByKey : 'code' : specialtyOptions : 'name' }}</span>
+                                <span class="spec-tag">{{ s | findObjByKey : '_id' : specialtyOptions : 'name' }}</span>
                             }
                         </div>
                     </div>
@@ -375,8 +375,8 @@
                         <span class="view-label">Affiliated Hospitals</span>
                         <div style="margin-top:8px;font-size:13px;color:var(--text);">
                             @if (selectedDoctor()?.hospitalAffiliations?.length) {
-                                @for (hospital of selectedDoctor()?.hospitalAffiliations; track hospital.name; let last = $last) {
-                                    {{ hospital | findObjByKey : 'code' : hospitalOptions : 'name' }}
+                                @for (hospital of selectedDoctor()?.hospitalAffiliations; track hospital; let last = $last) {
+                                    {{ hospital | findObjByKey : '_id' : hospitalOptions : 'name' }}
 
                                     @if (!last) {
                                         ,
@@ -588,8 +588,8 @@
                                                         <div class="flex-left">
 
                                                             <div class="mem-av"
-                                                                 [class.mem-av--kpo]="member.teamRole === 'discharge_officer'"
-                                                                 [class.mem-av--asst]="member.teamRole !== 'discharge_officer'">
+                                                                 [class.mem-av--kpo]="member.teamRole === 'discharge-officer'"
+                                                                 [class.mem-av--asst]="member.teamRole !== 'discharge-officer'">
                                                                 {{ getUserInitials(member) }}
                                                             </div>
 
@@ -607,8 +607,8 @@
 
                                                         <div class="flex-right">
                                                             <span class="badge"
-                                                                  [class.badge-amber]="member.teamRole === 'discharge_officer'"
-                                                                  [class.badge-blue]="member.teamRole !== 'discharge_officer'">
+                                                                  [class.badge-amber]="member.teamRole === 'discharge-officer'"
+                                                                  [class.badge-blue]="member.teamRole !== 'discharge-officer'">
                                                                 {{ getRoleLabel(member.teamRole) }}
                                                             </span>
                                                         </div>
