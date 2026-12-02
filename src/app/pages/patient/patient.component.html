@@ -1,4 +1,4 @@
-<!-- ═══ FILTER ROW ═══ -->
+<!-- FILTER ROW -->
 <div class="filter-row">
     <div class="filter-bar">
         <div class="filter-search">
@@ -14,7 +14,7 @@
     </div>
 </div>
 
-<!-- ═══ PATIENTS TABLE ═══ -->
+<!-- PATIENTS TABLE -->
 <div class="registry-card">
     <div class="registry-table-wrap">
         <table class="registry-table">
@@ -40,6 +40,7 @@
                                     <circle cx="12" cy="12" r="3" stroke="var(--muted)" stroke-width="2"/>
                                 </svg>
                             </button>
+                            <app-record-history resourceType="Patient" [resourceId]="p.id" [label]="p.name + ' · ' + p.mrn" />
                         </td>
                         <td>{{ p.name }}</td>
                         <td>{{ p.citizenNumber }}</td>
@@ -116,15 +117,13 @@
 </div>
 
 
-<!-- ═══════════════════════════════════════════════
-     PATIENT VIEW MODAL
-════════════════════════════════════════════════ -->
+<!-- PATIENT VIEW MODAL -->
 @if (showViewModal() && patientDto()) {
     <div class="new-modals">
         <div class="modal-overlay open" (click)="closeViewModal()">
             <div class="modal modal-xl" (click)="$event.stopPropagation()">
 
-                <!-- ── Header ── -->
+                <!-- Header -->
                 <div class="modal-header">
                     <div class="modal-header-left">
                         <div>
@@ -144,7 +143,7 @@
                     </div>
                 </div>
 
-                <!-- ── Tabs ── -->
+                <!-- Tabs -->
                 <div class="modal-tabs">
                     <button class="modal-tab" [class.active]="activeTab() === 'overview'" (click)="activeTab.set('overview')">
                         Overview
@@ -249,7 +248,7 @@
                         </div>
 
                         <!-- Assigned Doctor -->
-                        @if (patientDto()!.doctorName !== '—') {
+                        @if (patientDto()!.doctorName !== '-') {
                             <div class="cd-section">
                                 <div class="cd-section-label">Assigned Doctor</div>
                                 <div class="cd-surgeon-row">
@@ -284,7 +283,7 @@
                                         <div class="case-num">{{ i + 1 }}</div>
                                         <div>
                                             <div class="case-title">
-                                                {{ c.procedure.primaryName !== '—' ? c.procedure.primaryName : (c.diagnosis.primaryName !== '—' ? c.diagnosis.primaryName : 'Case') }}
+                                                {{ c.procedure.primaryName !== '-' ? c.procedure.primaryName : (c.diagnosis.primaryName !== '-' ? c.diagnosis.primaryName : 'Case') }}
                                             </div>
                                             <div class="case-id">{{ c.patientMrn }}</div>
                                         </div>
@@ -311,7 +310,7 @@
                                             <line x1="3" y1="10" x2="21" y2="10"/>
                                         </svg>
                                         <span class="meta-label">Surgery</span>
-                                        <span class="meta-val">{{ (c.surgeryDate | date:'MMM d, y') || '—' }}</span>
+                                        <span class="meta-val">{{ (c.surgeryDate | date:'MMM d, y') || '-' }}</span>
                                     </div>
                                     <div class="meta-item">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -345,13 +344,13 @@
                                             <div class="progress-track">
                                                 <div class="progress-fill" [style.width.%]="getCasePercentage(c.status.code, c.followups)"></div>
                                             </div>
-                                            <span class="meta-val">{{ getStatusLabel(c.status.code) }} — {{ getCasePercentage(c.status.code, c.followups) }}%</span>
+                                            <span class="meta-val">{{ getStatusLabel(c.status.code) }} - {{ getCasePercentage(c.status.code, c.followups) }}%</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- Diagnosis preview -->
-                                @if (c.diagnosis.primaryName !== '—') {
+                                @if (c.diagnosis.primaryName !== '-') {
                                     <div class="case-list-tags">
                                         <span class="cd-tag cd-tag--diag cd-tag--sm">
                                             {{ c.diagnosis.primaryName }}
@@ -408,13 +407,13 @@
                                     <div class="cd-cell">
                                         <div class="cd-key">Admission Date</div>
                                         <div class="cd-val">
-                                            {{ (caseDto()!.hospitalAdmission.admissionDate | date:'MMM d, y') ?? '—' }}
+                                            {{ (caseDto()!.hospitalAdmission.admissionDate | date:'MMM d, y') ?? '-' }}
                                         </div>
                                     </div>
                                     <div class="cd-cell">
                                         <div class="cd-key">Surgery Date</div>
                                         <div class="cd-val">
-                                            {{ (caseDto()!.hospitalAdmission.surgeryDate | date:'MMM d, y') ?? '—' }}
+                                            {{ (caseDto()!.hospitalAdmission.surgeryDate | date:'MMM d, y') ?? '-' }}
                                         </div>
                                     </div>
                                     <div class="cd-cell">
@@ -507,7 +506,7 @@
                                 <div class="cd-empty-note">Diagnoses not recorded</div>
                             } @else {
                                 <div class="cd-tags">
-                                    @for (d of caseDto()!.diagnoses.items; track d.id) {
+                                    @for (d of caseDto()!.diagnoses.items; track d.code) {
                                         <span class="cd-tag cd-tag--diag">
                                             {{ d.name }}
                                             @if (d.isPrimary) {
@@ -525,7 +524,7 @@
                                 <div class="cd-empty-note">Procedures not recorded</div>
                             } @else {
                                 <div class="cd-tags">
-                                    @for (p of caseDto()!.procedures.items; track p.id) {
+                                    @for (p of caseDto()!.procedures.items; track p.code) {
                                         <span class="cd-tag cd-tag--proc">
                                             {{ p.name }}
                                         </span>
@@ -540,7 +539,7 @@
                                 <div class="cd-empty-note">Pro Specific Factors not recorded</div>
                             } @else {
                                 <div class="cd-tags">
-                                    @for (p of caseDto()!.proSpecificFactor.items; track p.id) {
+                                    @for (p of caseDto()!.proSpecificFactor.items; track p.code) {
                                         <span class="cd-tag cd-tag--proc">
                                         {{ p.name }}
                                     </span>
@@ -581,7 +580,7 @@
                                         <div class="cd-key">Primary Surgeon</div>
                                         <div class="cd-val">{{ caseDto()!.operativeData.primarySurgeon }}</div>
                                     </div>
-                                    @if (caseDto()!.operativeData.secondarySurgeon !== '—') {
+                                    @if (caseDto()!.operativeData.secondarySurgeon !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Secondary Surgeon</div>
                                             <div class="cd-val">{{ caseDto()!.operativeData.secondarySurgeon }}</div>
@@ -595,19 +594,19 @@
                                         <div class="cd-key">Prior CPB Operations</div>
                                         <div class="cd-val">{{ caseDto()!.operativeData.priorCpbOps }}</div>
                                     </div>
-                                    @if (caseDto()!.operativeData.cpbTime !== '—') {
+                                    @if (caseDto()!.operativeData.cpbTime !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">CPB Time</div>
                                             <div class="cd-val">{{ caseDto()!.operativeData.cpbTime }}</div>
                                         </div>
                                     }
-                                    @if (caseDto()!.operativeData.crossClampTime !== '—') {
+                                    @if (caseDto()!.operativeData.crossClampTime !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Cross-Clamp Time</div>
                                             <div class="cd-val">{{ caseDto()!.operativeData.crossClampTime }}</div>
                                         </div>
                                     }
-                                    @if (caseDto()!.operativeData.circulatoryArrestTime !== '—') {
+                                    @if (caseDto()!.operativeData.circulatoryArrestTime !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Circulatory Arrest Time</div>
                                             <div class="cd-val">{{ caseDto()!.operativeData.circulatoryArrestTime }}</div>
@@ -666,13 +665,13 @@
                                         <div class="cd-key">Transfusion Usage</div>
                                         <div class="cd-val">{{ caseDto()!.bloodProducts.transfusionUsage }}</div>
                                     </div>
-                                    @if (caseDto()!.bloodProducts.hematocritFirst !== '—') {
+                                    @if (caseDto()!.bloodProducts.hematocritFirst !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Hematocrit (First)</div>
                                             <div class="cd-val">{{ caseDto()!.bloodProducts.hematocritFirst }}</div>
                                         </div>
                                     }
-                                    @if (caseDto()!.bloodProducts.hematocritLast !== '—') {
+                                    @if (caseDto()!.bloodProducts.hematocritLast !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Hematocrit (Last)</div>
                                             <div class="cd-val">{{ caseDto()!.bloodProducts.hematocritLast }}</div>
@@ -726,7 +725,7 @@
                                 <div class="cd-empty-note">Anesthesia section not filled</div>
                             } @else {
                                 <div class="cd-grid">
-                                    @if (caseDto()!.anesthesia.primaryAnesthesiologist !== '—') {
+                                    @if (caseDto()!.anesthesia.primaryAnesthesiologist !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Primary Anesthesiologist</div>
                                             <div class="cd-val">{{ caseDto()!.anesthesia.primaryAnesthesiologist }}</div>
@@ -760,7 +759,7 @@
                                         <div class="cd-key">Central Pressure Line</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.centralPressureLine ? 'Yes' : 'No' }}</div>
                                     </div>
-                                    @if (caseDto()!.anesthesia.ultrasoundGuidance !== '—') {
+                                    @if (caseDto()!.anesthesia.ultrasoundGuidance !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Ultrasound Guidance</div>
                                             <div class="cd-val">{{ caseDto()!.anesthesia.ultrasoundGuidance }}</div>
@@ -774,7 +773,7 @@
                                         <div class="cd-key">TEE</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.tee ? 'Yes' : 'No' }}</div>
                                     </div>
-                                    @if (caseDto()!.anesthesia.lowIntraopTemp !== '—') {
+                                    @if (caseDto()!.anesthesia.lowIntraopTemp !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Lowest Intraop Temp</div>
                                             <div class="cd-val">{{ caseDto()!.anesthesia.lowIntraopTemp }}</div>
@@ -805,13 +804,13 @@
                                         <div class="cd-key">Airway Site</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.airwaySite }}</div>
                                     </div>
-                                    @if (caseDto()!.anesthesia.airwaySizeLma !== '—') {
+                                    @if (caseDto()!.anesthesia.airwaySizeLma !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Airway Size (LMA)</div>
                                             <div class="cd-val">{{ caseDto()!.anesthesia.airwaySizeLma }}</div>
                                         </div>
                                     }
-                                    @if (caseDto()!.anesthesia.airwaySizeIntub !== '—') {
+                                    @if (caseDto()!.anesthesia.airwaySizeIntub !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">Airway Size (Intub)</div>
                                             <div class="cd-val">{{ caseDto()!.anesthesia.airwaySizeIntub }}</div>
@@ -831,7 +830,7 @@
                                             <div class="cd-val">{{ caseDto()!.anesthesia.pacuArrivalDateTime | date:'MMM d, y h:mm a' }}</div>
                                         </div>
                                     }
-                                    @if (caseDto()!.anesthesia.pacuFiO2 !== '—') {
+                                    @if (caseDto()!.anesthesia.pacuFiO2 !== '-') {
                                         <div class="cd-cell">
                                             <div class="cd-key">FiO2</div>
                                             <div class="cd-val">{{ caseDto()!.anesthesia.pacuFiO2 }}</div>
@@ -917,12 +916,12 @@
                                 </div>
                                 <div class="cd-grid cd-grid--mt">
                                     @for (c of caseDto()!.complications.items; track c.key) {
-                                        @if (c.date || c.notes !== '—') {
+                                        @if (c.date || c.notes !== '-') {
                                             <div class="cd-cell cd-cell--full">
                                                 <div class="cd-key">{{ c.label }}</div>
                                                 <div class="cd-val">
                                                     @if (c.date) { {{ c.date | date:'MMM d, y' }} }
-                                                    @if (c.notes !== '—') { &mdash; {{ c.notes }} }
+                                                    @if (c.notes !== '-') { &mdash; {{ c.notes }} }
                                                 </div>
                                             </div>
                                         }
@@ -979,7 +978,7 @@
                                                     <div class="cd-val">{{ f.followupDate | date:'MMM d, y' }}</div>
                                                 </div>
                                             }
-                                            @if (f.conductedByName !== '—') {
+                                            @if (f.conductedByName !== '-') {
                                                 <div class="cd-cell">
                                                     <div class="cd-key">Conducted By</div>
                                                     <div class="cd-val">{{ f.conductedByName }}</div>
@@ -989,13 +988,13 @@
                                                 <div class="cd-key">Readmission Requested</div>
                                                 <div class="cd-val">{{ f.readmissionRequested ? 'Yes' : 'No' }}</div>
                                             </div>
-                                            @if (f.causeOfDeath !== '—') {
+                                            @if (f.causeOfDeath !== '-') {
                                                 <div class="cd-cell cd-cell--full">
                                                     <div class="cd-key">Cause of Death</div>
                                                     <div class="cd-val">{{ f.causeOfDeath }}</div>
                                                 </div>
                                             }
-                                            @if (f.notes !== '—') {
+                                            @if (f.notes !== '-') {
                                                 <div class="cd-cell cd-cell--full">
                                                     <div class="cd-key">Notes</div>
                                                     <div class="cd-val">{{ f.notes }}</div>

@@ -48,6 +48,7 @@
                                     <circle cx="12" cy="12" r="3" stroke="var(--muted)" stroke-width="2"/>
                                 </svg>
                             </button>
+                            <app-record-history resourceType="Case" [resourceId]="c.id" [label]="c.patientName + ' · ' + c.patientMrn" />
                         </td>
                         <td>
                             {{ c.patientName }}
@@ -137,7 +138,7 @@
         <div class="modal-overlay open" (click)="showViewModal.set(false)">
             <div class="modal modal-xl" (click)="$event.stopPropagation()">
 
-                <!-- ── Header ──────────────────────────────────────────── -->
+                <!-- Header -->
                 <div class="modal-header">
                     <div>
                         <div class="modal-title">Case Detail</div>
@@ -159,7 +160,7 @@
 
                 <div class="modal-body">
 
-                    <!-- ── Status Bar ─────────────────────────────────── -->
+                    <!-- Status Bar -->
                     <div class="cd-top">
                         @if (caseDto()!.operativeData.operationStatusCode) {
                             <span class="cd-status-badge"
@@ -179,12 +180,12 @@
                                 <b>Status:</b> {{ getStatusLabel(caseDto()!.meta.status) }}
                             </div>
                             <div class="cd-meta-item">
-                                <b>Submitted up to step:</b> {{ caseDto()!.meta.submittedStep || '—' }}
+                                <b>Submitted up to step:</b> {{ caseDto()!.meta.submittedStep || '-' }}
                             </div>
                         </div>
                     </div>
 
-                    <!-- ── People and history (names read live) ────────── -->
+                    <!-- People and history (names read live) -->
                     @if (casePeople().length || caseHistory().length) {
                         <div class="cd-section">
                             <div class="cd-section-label">People on the case</div>
@@ -192,7 +193,7 @@
                                 @for (p of casePeople(); track p._id) {
                                     <div class="cd-cell">
                                         <div class="cd-key">{{ p.roles?.join(', ') }}</div>
-                                        <div class="cd-val">{{ p.name || '—' }}</div>
+                                        <div class="cd-val">{{ p.name || '-' }}</div>
                                     </div>
                                 }
                             </div>
@@ -204,10 +205,10 @@
                                         @for (h of caseHistory(); track h._id) {
                                             <tr>
                                                 <td>{{ h.at | date:'d MMM y, HH:mm' }}</td>
-                                                <td>{{ h.user?.name || '—' }}</td>
-                                                <td>{{ h.roleLabel || '—' }}</td>
+                                                <td>{{ h.user?.name || '-' }}</td>
+                                                <td>{{ h.roleLabel || '-' }}</td>
                                                 <td>{{ h.type === 'correction' ? 'Correction (web)' : (h.step === 16 ? 'Final review' : 'Submitted at step ' + h.step) }}</td>
-                                                <td>{{ h.steps?.length ? h.steps.join(', ') : '—' }}</td>
+                                                <td>{{ h.steps?.length ? h.steps.join(', ') : '-' }}</td>
                                             </tr>
                                         }
                                     </tbody>
@@ -216,9 +217,7 @@
                         </div>
                     }
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 1. Patient Information                             -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Patient Information</div>
 
@@ -270,7 +269,7 @@
                                     <div class="cd-key">Primary Payor</div>
                                     <div class="cd-val">{{ caseDto()!.patient.primaryPayor }}</div>
                                 </div>
-                                @if (caseDto()!.patient.secondaryPayor !== '—') {
+                                @if (caseDto()!.patient.secondaryPayor !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Secondary Payor</div>
                                         <div class="cd-val">{{ caseDto()!.patient.secondaryPayor }}</div>
@@ -300,9 +299,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 2. Hospital & Admission                           -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Hospital &amp; Admission</div>
 
@@ -323,13 +320,13 @@
                                 <div class="cd-cell">
                                     <div class="cd-key">Admission Date</div>
                                     <div class="cd-val">
-                                        {{ (caseDto()!.hospitalAdmission.admissionDate | date:'MMM d, y') ?? '—' }}
+                                        {{ (caseDto()!.hospitalAdmission.admissionDate | date:'MMM d, y') ?? '-' }}
                                     </div>
                                 </div>
                                 <div class="cd-cell">
                                     <div class="cd-key">Surgery Date</div>
                                     <div class="cd-val">
-                                        {{ (caseDto()!.hospitalAdmission.surgeryDate | date:'MMM d, y') ?? '—' }}
+                                        {{ (caseDto()!.hospitalAdmission.surgeryDate | date:'MMM d, y') ?? '-' }}
                                     </div>
                                 </div>
                                 <div class="cd-cell">
@@ -352,9 +349,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 3. Congenital Abnormalities                        -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Congenital Abnormalities</div>
                         @if (!caseDto()!.abnormalities.filled) {
@@ -372,9 +367,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 4. Chromosomal & Syndromes                        -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Chromosomal Abnormalities &amp; Syndromes</div>
                         @if (!caseDto()!.chromosomal.filled) {
@@ -406,9 +399,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 5. Pre-operative Factors                          -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Pre-operative Factors</div>
                         @if (!caseDto()!.preOpFactors.filled) {
@@ -422,16 +413,14 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 6. Diagnoses                                       -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Diagnoses</div>
                         @if (!caseDto()!.diagnoses.filled) {
                             <div class="cd-empty-note">Diagnoses not recorded</div>
                         } @else {
                             <div class="cd-tags">
-                                @for (d of caseDto()!.diagnoses.items; track d.id) {
+                                @for (d of caseDto()!.diagnoses.items; track d.code) {
                                     <span class="cd-tag cd-tag--diag">
                                         {{ d.name }}
                                         @if (d.isPrimary) {
@@ -443,16 +432,14 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 7. Procedures                                      -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Procedures</div>
                         @if (!caseDto()!.procedures.filled) {
                             <div class="cd-empty-note">Procedures not recorded</div>
                         } @else {
                             <div class="cd-tags">
-                                @for (p of caseDto()!.procedures.items; track p.id) {
+                                @for (p of caseDto()!.procedures.items; track p.code) {
                                     <span class="cd-tag cd-tag--proc">
                                         {{ p.name }}
                                     </span>
@@ -461,9 +448,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- ProSpecificFactor                                      -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Pro Specific Factors</div>
                         @if (!caseDto()!.procedures.filled) {
@@ -485,9 +470,7 @@
                         </div>
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 8. Operative Data                                  -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Operative Data</div>
                         @if (!caseDto()!.operativeData.filled) {
@@ -514,7 +497,7 @@
                                     <div class="cd-key">Primary Surgeon</div>
                                     <div class="cd-val">{{ caseDto()!.operativeData.primarySurgeon }}</div>
                                 </div>
-                                @if (caseDto()!.operativeData.secondarySurgeon !== '—') {
+                                @if (caseDto()!.operativeData.secondarySurgeon !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Secondary Surgeon</div>
                                         <div class="cd-val">{{ caseDto()!.operativeData.secondarySurgeon }}</div>
@@ -528,19 +511,19 @@
                                     <div class="cd-key">Prior CPB Operations</div>
                                     <div class="cd-val">{{ caseDto()!.operativeData.priorCpbOps }}</div>
                                 </div>
-                                @if (caseDto()!.operativeData.cpbTime !== '—') {
+                                @if (caseDto()!.operativeData.cpbTime !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">CPB Time</div>
                                         <div class="cd-val">{{ caseDto()!.operativeData.cpbTime }}</div>
                                     </div>
                                 }
-                                @if (caseDto()!.operativeData.crossClampTime !== '—') {
+                                @if (caseDto()!.operativeData.crossClampTime !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Cross-Clamp Time</div>
                                         <div class="cd-val">{{ caseDto()!.operativeData.crossClampTime }}</div>
                                     </div>
                                 }
-                                @if (caseDto()!.operativeData.circulatoryArrestTime !== '—') {
+                                @if (caseDto()!.operativeData.circulatoryArrestTime !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Circulatory Arrest Time</div>
                                         <div class="cd-val">{{ caseDto()!.operativeData.circulatoryArrestTime }}</div>
@@ -591,9 +574,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 9. Blood Products                                  -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Blood Products</div>
                         @if (!caseDto()!.bloodProducts.filled) {
@@ -604,13 +585,13 @@
                                     <div class="cd-key">Transfusion Usage</div>
                                     <div class="cd-val">{{ caseDto()!.bloodProducts.transfusionUsage }}</div>
                                 </div>
-                                @if (caseDto()!.bloodProducts.hematocritFirst !== '—') {
+                                @if (caseDto()!.bloodProducts.hematocritFirst !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Hematocrit (First)</div>
                                         <div class="cd-val">{{ caseDto()!.bloodProducts.hematocritFirst }}</div>
                                     </div>
                                 }
-                                @if (caseDto()!.bloodProducts.hematocritLast !== '—') {
+                                @if (caseDto()!.bloodProducts.hematocritLast !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Hematocrit (Last)</div>
                                         <div class="cd-val">{{ caseDto()!.bloodProducts.hematocritLast }}</div>
@@ -658,16 +639,14 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 10. Anesthesia                                     -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Anesthesia</div>
                         @if (!caseDto()!.anesthesia.filled) {
                             <div class="cd-empty-note">Anesthesia section not filled</div>
                         } @else {
                             <div class="cd-grid">
-                                @if (caseDto()!.anesthesia.primaryAnesthesiologist !== '—') {
+                                @if (caseDto()!.anesthesia.primaryAnesthesiologist !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Primary Anesthesiologist</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.primaryAnesthesiologist }}</div>
@@ -701,7 +680,7 @@
                                     <div class="cd-key">Central Pressure Line</div>
                                     <div class="cd-val">{{ caseDto()!.anesthesia.centralPressureLine ? 'Yes' : 'No' }}</div>
                                 </div>
-                                @if (caseDto()!.anesthesia.ultrasoundGuidance !== '—') {
+                                @if (caseDto()!.anesthesia.ultrasoundGuidance !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Ultrasound Guidance</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.ultrasoundGuidance }}</div>
@@ -715,7 +694,7 @@
                                     <div class="cd-key">TEE</div>
                                     <div class="cd-val">{{ caseDto()!.anesthesia.tee ? 'Yes' : 'No' }}</div>
                                 </div>
-                                @if (caseDto()!.anesthesia.lowIntraopTemp !== '—') {
+                                @if (caseDto()!.anesthesia.lowIntraopTemp !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Lowest Intraop Temp</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.lowIntraopTemp }}</div>
@@ -746,13 +725,13 @@
                                     <div class="cd-key">Airway Site</div>
                                     <div class="cd-val">{{ caseDto()!.anesthesia.airwaySite }}</div>
                                 </div>
-                                @if (caseDto()!.anesthesia.airwaySizeLma !== '—') {
+                                @if (caseDto()!.anesthesia.airwaySizeLma !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Airway Size (LMA)</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.airwaySizeLma }}</div>
                                     </div>
                                 }
-                                @if (caseDto()!.anesthesia.airwaySizeIntub !== '—') {
+                                @if (caseDto()!.anesthesia.airwaySizeIntub !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">Airway Size (Intub)</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.airwaySizeIntub }}</div>
@@ -772,7 +751,7 @@
                                         <div class="cd-val">{{ caseDto()!.anesthesia.pacuArrivalDateTime | date:'MMM d, y h:mm a' }}</div>
                                     </div>
                                 }
-                                @if (caseDto()!.anesthesia.pacuFiO2 !== '—') {
+                                @if (caseDto()!.anesthesia.pacuFiO2 !== '-') {
                                     <div class="cd-cell">
                                         <div class="cd-key">FiO2</div>
                                         <div class="cd-val">{{ caseDto()!.anesthesia.pacuFiO2 }}</div>
@@ -833,9 +812,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 11. Complications                                  -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Complications</div>
                         @if (!caseDto()!.complications.filled || caseDto()!.complications.noComplications) {
@@ -850,14 +827,14 @@
                             </div>
                             <div class="cd-grid cd-grid--mt">
                                 @for (c of caseDto()!.complications.items; track c.key) {
-                                    @if (c.date || c.notes !== '—') {
+                                    @if (c.date || c.notes !== '-') {
                                         <div class="cd-cell cd-cell--full">
                                             <div class="cd-key">{{ c.label }}</div>
                                             <div class="cd-val">
                                                 @if (c.date) {
                                                     {{ c.date | date:'MMM d, y' }}
                                                 }
-                                                @if (c.notes !== '—') {
+                                                @if (c.notes !== '-') {
                                                     &mdash; {{ c.notes }}
                                                 }
                                             </div>
@@ -868,9 +845,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 12. Discharge Information                          -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     <div class="cd-section">
                         <div class="cd-section-label">Discharge Information</div>
                         @if (!caseDto()!.discharge.filled) {
@@ -900,9 +875,7 @@
                         }
                     </div>
 
-                    <!-- ══════════════════════════════════════════════════ -->
                     <!-- 13. Follow-ups                                     -->
-                    <!-- ══════════════════════════════════════════════════ -->
                     @if (caseDto()!.followups.length) {
                         <div class="cd-section">
                             <div class="cd-section-label">Follow-up Information</div>
@@ -922,7 +895,7 @@
                                                 <div class="cd-val">{{ f.followupDate | date:'MMM d, y' }}</div>
                                             </div>
                                         }
-                                        @if (f.conductedByName !== '—') {
+                                        @if (f.conductedByName !== '-') {
                                             <div class="cd-cell">
                                                 <div class="cd-key">Conducted By</div>
                                                 <div class="cd-val">{{ f.conductedByName }}</div>
@@ -932,13 +905,13 @@
                                             <div class="cd-key">Readmission Requested</div>
                                             <div class="cd-val">{{ f.readmissionRequested ? 'Yes' : 'No' }}</div>
                                         </div>
-                                        @if (f.causeOfDeath !== '—') {
+                                        @if (f.causeOfDeath !== '-') {
                                             <div class="cd-cell cd-cell--full">
                                                 <div class="cd-key">Cause of Death</div>
                                                 <div class="cd-val">{{ f.causeOfDeath }}</div>
                                             </div>
                                         }
-                                        @if (f.notes !== '—') {
+                                        @if (f.notes !== '-') {
                                             <div class="cd-cell cd-cell--full">
                                                 <div class="cd-key">Notes</div>
                                                 <div class="cd-val">{{ f.notes }}</div>
@@ -977,1077 +950,6 @@
         </div>
     </div>
 }
-<!--@if (showViewModal() && selectedCase()) {
-    <div class="new-modals">
-        <div class="modal-overlay open" (click)="showViewModal.set(false)">
-            <div class="modal modal-xl" (click)="$event.stopPropagation()">
-
-                &lt;!&ndash; Header &ndash;&gt;
-                <div class="modal-header">
-                    <div>
-                        <div class="modal-title">Case Detail</div>
-                        <div class="modal-sub">
-                            {{ selectedCase()?.patientId?.name || '—' }}
-                            &mdash; MRN: {{ selectedCase()?.patientMrn || '—' }}
-                        </div>
-                    </div>
-                    <button class="modal-close" (click)="showViewModal.set(false)">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5"
-                             stroke-linecap="round">
-                            <line x1="18" y1="6" x2="6" y2="18"/>
-                            <line x1="6" y1="6" x2="18" y2="18"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <div class="modal-body">
-
-                    &lt;!&ndash; Status Bar &ndash;&gt;
-                    <div class="cd-top">
-                        @if (selectedCase()?.step10OperativeData?.operationStatus) {
-                            <span class="cd-status-badge"
-                                  [ngClass]="getCaseStatusClass(selectedCase()?.step10OperativeData.operationStatus)">
-              <span class="csb-dot"></span>{{ selectedCase()?.step10OperativeData.operationStatus }}
-            </span>
-                        }
-                        <div class="cd-meta">
-                            @if (selectedCase()?.step5HospitalAdmission?.surgeryDate) {
-                                <div class="cd-meta-item">
-                                    <b>Surgery:</b> {{ selectedCase()?.step5HospitalAdmission.surgeryDate | date:'MMM d, y' }}
-                                </div>
-                            }
-                            <div class="cd-meta-item">
-                                <b>Stage:</b> {{ selectedCase()?.stage }}
-                            </div>
-                        </div>
-                    </div>
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 1. Patient Information                                          &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    <div class="cd-section">
-                        <div class="cd-section-label">Patient Information</div>
-                        <div class="cd-grid cd-grid&#45;&#45;3">
-                            <div class="cd-cell">
-                                <div class="cd-key">Citizen Number</div>
-                                <div class="cd-val">{{ selectedCase()?.patientId?.citizenNumber || '—' }}</div>
-                            </div>
-                            <div class="cd-cell">
-                                <div class="cd-key">Full Name</div>
-                                <div class="cd-val">{{ selectedCase()?.patientId?.name || '—' }}</div>
-                            </div>
-                            <div class="cd-cell">
-                                <div class="cd-key">Gender</div>
-                                <div class="cd-val">{{ selectedCase()?.patientId?.gender || '—' }}</div>
-                            </div>
-                            <div class="cd-cell">
-                                <div class="cd-key">Date of Birth</div>
-                                <div class="cd-val">{{ (selectedCase()?.patientId?.dob | date:'MMM d, y') || '—' }}</div>
-                            </div>
-                            @if (selectedCase()?.patientId?.bloodGroup) {
-                                <div class="cd-cell">
-                                    <div class="cd-key">Blood Group</div>
-                                    <div class="cd-val">{{ selectedCase()?.patientId?.bloodGroup }}</div>
-                                </div>
-                            }
-                            @if (selectedCase()?.patientId?.phone) {
-                                <div class="cd-cell">
-                                    <div class="cd-key">Phone</div>
-                                    <div class="cd-val">{{ selectedCase()?.patientId?.phone }}</div>
-                                </div>
-                            }
-                            @if (selectedCase()?.patientId?.primaryPayor) {
-                                <div class="cd-cell">
-                                    <div class="cd-key">Primary Payor</div>
-                                    <div class="cd-val">{{ selectedCase()?.patientId?.primaryPayor }}</div>
-                                </div>
-                            }
-                            @if (selectedCase()?.patientId?.secondaryPayor) {
-                                <div class="cd-cell">
-                                    <div class="cd-key">Secondary Payor</div>
-                                    <div class="cd-val">{{ selectedCase()?.patientId?.secondaryPayor }}</div>
-                                </div>
-                            }
-                            @if (selectedCase()?.patientId?.country || selectedCase()?.patientId?.city) {
-                                <div class="cd-cell">
-                                    <div class="cd-key">Location</div>
-                                    <div class="cd-val">
-                                        &lt;!&ndash;                                        {{ [selectedCase()?.patientId?.city, selectedCase()?.patientId?.province, selectedCase()?.patientId.country].filter(Boolean)?.join(', ') || '—' }}&ndash;&gt;
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    </div>
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 2. Hospital & Admission (step5)                                 &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step5HospitalAdmission) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Hospital & Admission</div>
-                            <div class="cd-hosp-row">
-                                <div class="cd-hosp-icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#92400E"
-                                         stroke-width="2" stroke-linecap="round">
-                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                                        <polyline points="9 22 9 12 15 12 15 22"/>
-                                    </svg>
-                                </div>
-                                <div class="cd-hosp-name">
-                                    {{ selectedCase().step5HospitalAdmission.hospitalName || selectedCase().hospitalId.name || '—' }}
-                                </div>
-                            </div>
-                            <div class="cd-grid">
-                                @if (selectedCase().step5HospitalAdmission.admissionDate) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Admission Date</div>
-                                        <div class="cd-val">{{ selectedCase().step5HospitalAdmission.admissionDate | date:'MMM d, y' }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step5HospitalAdmission.surgeryDate) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Surgery Date</div>
-                                        <div class="cd-val">{{ selectedCase().step5HospitalAdmission.surgeryDate | date:'MMM d, y' }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step5HospitalAdmission.admittedFrom) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Admitted From</div>
-                                        <div class="cd-val">{{ selectedCase().step5HospitalAdmission.admittedFrom }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step5HospitalAdmission.heightCm) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Height</div>
-                                        <div class="cd-val">{{ selectedCase().step5HospitalAdmission.heightCm }}cm
-                                        </div>
-                                    </div>
-                                }
-                                @if (selectedCase().step5HospitalAdmission.weightKg) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Weight</div>
-                                        <div class="cd-val">{{ selectedCase().step5HospitalAdmission.weightKg }}kg
-                                        </div>
-                                    </div>
-                                }
-                                @if (selectedCase().step5HospitalAdmission.primaryPayor) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Primary Payor</div>
-                                        <div class="cd-val">{{ selectedCase().step5HospitalAdmission.primaryPayor }}</div>
-                                    </div>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 3. Congenital Abnormalities (step3)                            &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step3Abnormalities?.selectedAbnormalities?.length) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Congenital Abnormalities</div>
-                            <div class="cd-tags">
-                                @for (a of selectedCase().step3Abnormalities.selectedAbnormalities; track a.abnormality) {
-                                    <span class="cd-tag cd-tag&#45;&#45;abnormality">{{ a.name }}</span>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 4. Chromosomal & Syndromes (step4)                             &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step4ChromosomalSyndromes?.selectedChromosomal?.length
-                    || selectedCase().step4ChromosomalSyndromes?.selectedSyndromes?.length) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Chromosomal Abnormalities & Syndromes</div>
-                            <div class="cd-grid">
-                                @if (selectedCase().step4ChromosomalSyndromes.selectedChromosomal?.length) {
-                                    <div class="cd-cell cd-cell&#45;&#45;full">
-                                        <div class="cd-key">Chromosomal Abnormalities</div>
-                                        <div class="cd-tags cd-tags&#45;&#45;sm">
-                                            @for (c of selectedCase().step4ChromosomalSyndromes.selectedChromosomal; track c) {
-                                                <span class="cd-tag cd-tag&#45;&#45;crom">{{ c }}</span>
-                                            }
-                                        </div>
-                                    </div>
-                                }
-                                @if (selectedCase().step4ChromosomalSyndromes.selectedSyndromes?.length) {
-                                    <div class="cd-cell cd-cell&#45;&#45;full">
-                                        <div class="cd-key">Syndromes</div>
-                                        <div class="cd-tags cd-tags&#45;&#45;sm">
-                                            @for (s of selectedCase().step4ChromosomalSyndromes.selectedSyndromes; track s) {
-                                                <span class="cd-tag cd-tag&#45;&#45;syndromes">{{ s }}</span>
-                                            }
-                                        </div>
-                                    </div>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 5. Pre-operative Factors (step6)                               &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step6PreOpMeds?.selectedPreOpFactors?.length) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Pre-operative Factors</div>
-                            <div class="cd-tags">
-                                @for (f of selectedCase().step6PreOpMeds.selectedPreOpFactors; track f) {
-                                    <span class="cd-tag cd-tag&#45;&#45;preop">{{ f }}</span>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 6. Diagnoses (step7)                                           &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step7Diagnosis?.selectedDiagnoses?.length) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Diagnoses</div>
-                            <div class="cd-tags">
-                                @for (d of selectedCase().step7Diagnosis.selectedDiagnoses; track d.id) {
-                                    <span class="cd-tag cd-tag&#45;&#45;diag">
-                  {{ d.name }}
-                                        <span class="cd-tag-code">{{ d.displayCode }}</span>
-                                        @if (d.isPrimary) {
-                                            <span class="cd-tag-primary">Primary</span>
-                                        }
-                </span>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 7. Procedures (step8)                                          &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step8Procedures?.selectedProcedures?.length) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Procedures</div>
-                            <div class="cd-tags">
-                                @for (p of selectedCase().step8Procedures.selectedProcedures; track p.id) {
-                                    <span class="cd-tag cd-tag&#45;&#45;proc">
-                  {{ p.name }}
-                                        <span class="cd-tag-code">{{ p.displayCode }}</span>
-                </span>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 8. Operative Data (step10)                                     &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step10OperativeData) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Operative Data</div>
-                            <div class="cd-grid">
-                                @if (selectedCase().step10OperativeData.operationStatus) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Operation Status</div>
-                                        <span class="cd-status-badge"
-                                              [ngClass]="getCaseStatusClass(selectedCase().step10OperativeData.operationStatus)">
-                    <span class="csb-dot"></span>{{ selectedCase().step10OperativeData.operationStatus }}
-                  </span>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.operationType) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Operation Type</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.operationType }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.procedureLocation) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Procedure Location</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.procedureLocation }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.primarySurgeon) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Primary Surgeon</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.primarySurgeon }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.secondarySurgeon) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Secondary Surgeon</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.secondarySurgeon }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.priorCtOps) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Prior CT Operations</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.priorCtOps }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.priorCpbOps) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Prior CPB Operations</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.priorCpbOps }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.cpbTime) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">CPB Time</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.cpbTime }} min</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.crossClampTimeCpb) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Cross-Clamp Time</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.crossClampTimeCpb }}
-                                            min
-                                        </div>
-                                    </div>
-                                }
-                                @if (selectedCase().step10OperativeData.circulatoryArrestTime) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Circulatory Arrest Time</div>
-                                        <div class="cd-val">{{ selectedCase().step10OperativeData.circulatoryArrestTime }}
-                                            min
-                                        </div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Cerebral NIRS</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.cerebralNirs ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Somatic NIRS</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.somaticNirs ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">PVR Measured</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.pvrMeasured ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Autologous Transfusion</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.autologousTransfusion ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Extended Through Midnight</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.extendedThroughMidnight ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Endotracheal Intubation</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.endotrachealIntubation ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Extubated in OR</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.extubatedInOP ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Re-Intubated</div>
-                                    <div class="cd-val">{{ selectedCase().step10OperativeData.reIntubated ? 'Yes' : 'No' }}</div>
-                                </div>
-                            </div>
-
-                            &lt;!&ndash; OR Timeline &ndash;&gt;
-                            @if (selectedCase().step10OperativeData.orEntryTime
-                            || selectedCase().step10OperativeData.skinIncisionStart
-                            || selectedCase().step10OperativeData.skinClosure
-                            || selectedCase().step10OperativeData.orExitTime) {
-                                <div class="cd-cell">OR Timeline</div>
-                                <div class="cd-timeline">
-                                    @if (selectedCase().step10OperativeData.orEntryTime) {
-                                        <div class="cd-tl-item">
-                                            <div class="cd-tl-dot"></div>
-                                            <div class="cd-tl-line"></div>
-                                            <div class="cd-tl-time">{{ selectedCase().step10OperativeData.orEntryTime }}</div>
-                                            <div class="cd-tl-lbl">OR Entry</div>
-                                        </div>
-                                    }
-                                    @if (selectedCase().step10OperativeData.skinIncisionStart) {
-                                        <div class="cd-tl-item">
-                                            <div class="cd-tl-dot"></div>
-                                            <div class="cd-tl-line"></div>
-                                            <div class="cd-tl-time">{{ selectedCase().step10OperativeData.skinIncisionStart }}</div>
-                                            <div class="cd-tl-lbl">Skin Incision</div>
-                                        </div>
-                                    }
-                                    @if (selectedCase().step10OperativeData.skinClosure) {
-                                        <div class="cd-tl-item">
-                                            <div class="cd-tl-dot"></div>
-                                            <div class="cd-tl-line"></div>
-                                            <div class="cd-tl-time">{{ selectedCase().step10OperativeData.skinClosure }}</div>
-                                            <div class="cd-tl-lbl">Skin Closure</div>
-                                        </div>
-                                    }
-                                    @if (selectedCase().step10OperativeData.orExitTime) {
-                                        <div class="cd-tl-item">
-                                            <div class="cd-tl-dot cd-tl-dot&#45;&#45;exit"></div>
-                                            <div class="cd-tl-time">{{ selectedCase().step10OperativeData.orExitTime }}</div>
-                                            <div class="cd-tl-lbl">OR Exit</div>
-                                        </div>
-                                    }
-                                </div>
-                            }
-                        </div>
-                    }
-
-                    @if (selectedCase().step11BloodProducts) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Blood Products</div>
-                            <div class="cd-grid">
-                                @if (selectedCase().step11BloodProducts.transfusionUsage) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Transfusion Usage</div>
-                                        <div class="cd-val">{{ selectedCase().step11BloodProducts.transfusionUsage }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step11BloodProducts.hematocritFirst) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Hematocrit (First)</div>
-                                        <div class="cd-val">{{ selectedCase().step11BloodProducts.hematocritFirst }}%
-                                        </div>
-                                    </div>
-                                }
-                                @if (selectedCase().step11BloodProducts.hematocritLast) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Hematocrit (Last)</div>
-                                        <div class="cd-val">{{ selectedCase().step11BloodProducts.hematocritLast }}%
-                                        </div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Transfusion During Procedure</div>
-                                    <div class="cd-val">{{ selectedCase().step11BloodProducts.transfusionDuringProc ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Transfusion Within 24h</div>
-                                    <div class="cd-val">{{ selectedCase().step11BloodProducts.transfusionWithin24h ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Transfusion After 24h</div>
-                                    <div class="cd-val">{{ selectedCase().step11BloodProducts.transfusionAfter24h ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Autologous Transfusion</div>
-                                    <div class="cd-val">{{ selectedCase().step11BloodProducts.autologousTransfusion ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">Cell Saver Reinfused</div>
-                                    <div class="cd-val">{{ selectedCase().step11BloodProducts.cellSaverReinfused ? 'Yes' : 'No' }}</div>
-                                </div>
-                            </div>
-
-                            &lt;!&ndash; Blood Product Volumes — only show rows that have any non-zero values &ndash;&gt;
-                            @if (selectedCase().step11BloodProducts) {
-                                <div class="cd-section">
-                                    <div class="cd-section-label">Blood Product Volumes (units)</div>
-
-                                    <div class="cd-grid">
-
-                                        &lt;!&ndash; Packed RBC &ndash;&gt;
-                                        @if (selectedCase().step11BloodProducts.bpDuringPackedRbc ||
-                                        selectedCase().step11BloodProducts.bpWithinPackedRbc ||
-                                        selectedCase().step11BloodProducts.bpAfterPackedRbc) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Packed RBC (During)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpDuringPackedRbc || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Packed RBC (Within 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpWithinPackedRbc || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Packed RBC (After 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpAfterPackedRbc || 0 }}</div>
-                                            </div>
-                                        }
-
-                                        &lt;!&ndash; FFP &ndash;&gt;
-                                        @if (selectedCase().step11BloodProducts.bpDuringFfp ||
-                                        selectedCase().step11BloodProducts.bpWithinFfp ||
-                                        selectedCase().step11BloodProducts.bpAfterFfp) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">FFP (During)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpDuringFfp || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">FFP (Within 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpWithinFfp || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">FFP (After 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpAfterFfp || 0 }}</div>
-                                            </div>
-                                        }
-
-                                        &lt;!&ndash; SDP &ndash;&gt;
-                                        @if (selectedCase().step11BloodProducts.bpDuringSdp ||
-                                        selectedCase().step11BloodProducts.bpWithinSdp ||
-                                        selectedCase().step11BloodProducts.bpAfterSdp) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">SDP (During)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpDuringSdp || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">SDP (Within 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpWithinSdp || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">SDP (After 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpAfterSdp || 0 }}</div>
-                                            </div>
-                                        }
-
-                                        &lt;!&ndash; Cryo &ndash;&gt;
-                                        @if (selectedCase().step11BloodProducts.bpDuringCryo ||
-                                        selectedCase().step11BloodProducts.bpWithinCryo ||
-                                        selectedCase().step11BloodProducts.bpAfterCryo) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Cryo (During)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpDuringCryo || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Cryo (Within 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpWithinCryo || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Cryo (After 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpAfterCryo || 0 }}</div>
-                                            </div>
-                                        }
-
-                                        &lt;!&ndash; Fresh Whole Blood &ndash;&gt;
-                                        @if (selectedCase().step11BloodProducts.bpDuringFwb ||
-                                        selectedCase().step11BloodProducts.bpWithinFwb ||
-                                        selectedCase().step11BloodProducts.bpAfterFwb) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Fresh Whole Blood (During)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpDuringFwb || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Fresh Whole Blood (Within 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpWithinFwb || 0 }}</div>
-                                            </div>
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Fresh Whole Blood (After 24h)</div>
-                                                <div class="cd-val">{{ selectedCase().step11BloodProducts.bpAfterFwb || 0 }}</div>
-                                            </div>
-                                        }
-
-                                        &lt;!&ndash; Repeat same pattern for remaining types... &ndash;&gt;
-
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 10. Anesthesia (step13)                                        &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step13Anesthesia) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Anesthesia</div>
-
-                            &lt;!&ndash; General &ndash;&gt;
-                            <div class="cd-grid">
-                                @if (selectedCase().step13Anesthesia.primAnesName) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Primary Anesthesiologist</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.primAnesName }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.preopMedCat?.length) {
-                                    <div class="cd-cell cd-cell&#45;&#45;full">
-                                        <div class="cd-key">Pre-op Medication Categories</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.preopMedCat.join(', ') }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Pre-op Sedation</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.preopSed ? 'Yes' : 'No' }}</div>
-                                </div>
-                                @if (selectedCase().step13Anesthesia.preopSed && hasObjectKeys(selectedCase().step13Anesthesia.preopSedRoute)) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Sedation Route</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.preopSedRoute).join(', ') }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.preopSed && hasObjectKeys(selectedCase().step13Anesthesia.preopSedDrugs)) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Sedation Drugs</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.preopSedDrugs).join(', ') }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.inductionDt) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Induction Date / Time</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.inductionDt | date:'MMM d, y h:mm a' }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.pLocTransDt) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Patient Location Transfer</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pLocTransDt | date:'MMM d, y h:mm a' }}</div>
-                                    </div>
-                                }
-                            </div>
-
-                            &lt;!&ndash; Induction Agents &ndash;&gt;
-                            @if (selectedCase().step13Anesthesia.indTypeInh
-                            || selectedCase().step13Anesthesia.indTypeIv
-                            || selectedCase().step13Anesthesia.indTypeIm) {
-                                <div class="cd-cell">Induction Agents</div>
-                                <div class="cd-grid">
-                                    @if (selectedCase().step13Anesthesia.indTypeInh && hasObjectKeys(selectedCase().step13Anesthesia.indTypeInhAgents)) {
-                                        <div class="cd-cell">
-                                            <div class="cd-key">Inhalational</div>
-                                            <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.indTypeInhAgents).join(', ') || '—' }}</div>
-                                        </div>
-                                    }
-                                    @if (selectedCase().step13Anesthesia.indTypeIv && hasObjectKeys(selectedCase().step13Anesthesia.indTypeIvAgents)) {
-                                        <div class="cd-cell">
-                                            <div class="cd-key">Intravenous</div>
-                                            <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.indTypeIvAgents).join(', ') || '—' }}</div>
-                                        </div>
-                                    }
-                                    @if (selectedCase().step13Anesthesia.indTypeIm && hasObjectKeys(selectedCase().step13Anesthesia.indTypeImAgents)) {
-                                        <div class="cd-cell">
-                                            <div class="cd-key">Intramuscular</div>
-                                            <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.indTypeImAgents).join(', ') || '—' }}</div>
-                                        </div>
-                                    }
-                                </div>
-                            }
-
-                            &lt;!&ndash; Regional Anesthesia &ndash;&gt;
-                            @if (hasObjectKeys(selectedCase().step13Anesthesia.regAnesSite)
-                            || hasObjectKeys(selectedCase().step13Anesthesia.regAnesDrug)) {
-                                <div class="cd-cell">Regional Anesthesia</div>
-                                <div class="cd-grid">
-                                    @if (hasObjectKeys(selectedCase().step13Anesthesia.regAnesSite)) {
-                                        <div class="cd-cell">
-                                            <div class="cd-key">Site</div>
-                                            <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.regAnesSite).join(', ') }}</div>
-                                        </div>
-                                    }
-                                    @if (hasObjectKeys(selectedCase().step13Anesthesia.regAnesDrug)) {
-                                        <div class="cd-cell">
-                                            <div class="cd-key">Drug</div>
-                                            <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.regAnesDrug).join(', ') }}</div>
-                                        </div>
-                                    }
-                                </div>
-                            }
-
-                            &lt;!&ndash; Intraop & PACU Medications &ndash;&gt;
-                            @if (hasObjectKeys(selectedCase().step13Anesthesia.intraopPharm)
-                            || hasObjectKeys(selectedCase().step13Anesthesia.pacuPharm)) {
-                                <div class="cd-grid">
-                                    @if (hasObjectKeys(selectedCase().step13Anesthesia.intraopPharm)) {
-                                        <div class="cd-cell cd-cell&#45;&#45;full">
-                                            <div class="cd-key">Intraoperative Pharmaceuticals</div>
-                                            <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.intraopPharm).join(', ') || 'None' }}</div>
-                                        </div>
-                                    }
-                                    @if (hasObjectKeys(selectedCase().step13Anesthesia.pacuPharm)) {
-                                        <div class="cd-cell cd-cell&#45;&#45;full">
-                                            <div class="cd-key">PACU Pharmaceuticals</div>
-                                            <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.pacuPharm).join(', ') || 'None' }}</div>
-                                        </div>
-                                    }
-                                </div>
-                            }
-
-                            &lt;!&ndash; Monitoring & Lines &ndash;&gt;
-                            <div class="cd-cell">Monitoring & Lines</div>
-                            <div class="cd-grid">
-                                <div class="cd-cell">
-                                    <div class="cd-key">Arterial Line</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.artLine ? 'Yes' : 'No' }}</div>
-                                </div>
-                                @if (selectedCase().step13Anesthesia.artLine && hasObjectKeys(selectedCase().step13Anesthesia.artLineType)) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Art Line Type</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.artLineType).join(', ') || '—' }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Central Pressure Line</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.percCentPress ? 'Yes' : 'No' }}</div>
-                                </div>
-                                @if (selectedCase().step13Anesthesia.percCentPress && hasObjectKeys(selectedCase().step13Anesthesia.percCentPressLoc)) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Central Line Location</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.percCentPressLoc).join(', ') }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.ultraGuide && selectedCase().step13Anesthesia.ultraGuide !== 'None') {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Ultrasound Guidance</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.ultraGuide }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Neuro Monitor</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.neuroMonitor ? 'Yes' : 'No' }}</div>
-                                </div>
-                                @if (selectedCase().step13Anesthesia.neuroMonitor && hasObjectKeys(selectedCase().step13Anesthesia.neuroMonitorType)) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Neuro Monitor Type</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.neuroMonitorType).join(', ') }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">TEE</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.tee ? 'Yes' : 'No' }}</div>
-                                </div>
-                                @if (hasObjectKeys(selectedCase().step13Anesthesia.intraopTempSite)) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Intraop Temp Site</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.intraopTempSite).join(', ') }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.lowIntraopTemp) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Lowest Intraop Temp</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.lowIntraopTemp }}°C</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Cutdown</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.cutdown ? 'Yes' : 'No' }}</div>
-                                </div>
-                                @if (selectedCase().step13Anesthesia.cutdown && hasObjectKeys(selectedCase().step13Anesthesia.cutdownType)) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Cutdown Type</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.cutdownType).join(', ') }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">CVP / PICC Placed</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.cvpPlaced ? 'Yes' : 'No' }}</div>
-                                </div>
-                                <div class="cd-cell">
-                                    <div class="cd-key">ICU Type Ventilator</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.icuTypeVent ? 'Yes' : 'No' }}</div>
-                                </div>
-                            </div>
-
-                            &lt;!&ndash; Airway &ndash;&gt;
-                            <div class="cd-cell">Airway</div>
-                            <div class="cd-grid">
-                                @if (selectedCase().step13Anesthesia.airwaySite) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Airway Site</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.airwaySite }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.airwaySizeLma) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Airway Size (LMA)</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.airwaySizeLma }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.airwaySizeIntub) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Airway Size (Intub)</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.airwaySizeIntub }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Cuffed</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.cuffed ? 'Yes' : 'No' }}</div>
-                                </div>
-                            </div>
-
-                            &lt;!&ndash; PACU &ndash;&gt;
-                            <div class="cd-cell">Post-Anesthesia Care Unit (PACU)</div>
-                            <div class="cd-grid">
-                                @if (selectedCase().step13Anesthesia.pacuArrivalDt) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">PACU Arrival</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuArrivalDt | date:'MMM d, y h:mm a' }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.pacuFiO2) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">FiO2</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuFiO2 }}%</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.pacuMechSupport) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Mechanical Support</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuMechSupport }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.pacuPulseOx) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Pulse Ox</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuPulseOx }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step13Anesthesia.pacuTempSite) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Temp Site</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuTempSite }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">Pacemaker</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuPacemaker ? 'Yes' : 'No' }}</div>
-                                </div>
-                                @if (selectedCase().step13Anesthesia.pacuPacemaker) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Pacemaker Site</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuPacemakerSite || '—' }}</div>
-                                    </div>
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Pacemaker Type</div>
-                                        <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuPacemakerType || '—' }}</div>
-                                    </div>
-                                }
-                                @if (hasObjectKeys(selectedCase().step13Anesthesia.pacuDisposition)) {
-                                    <div class="cd-cell cd-cell&#45;&#45;full">
-                                        <div class="cd-key">Disposition</div>
-                                        <div class="cd-val">{{ getObjectKeys(selectedCase().step13Anesthesia.pacuDisposition).join(', ') }}</div>
-                                    </div>
-                                }
-                                <div class="cd-cell">
-                                    <div class="cd-key">PACU Demise</div>
-                                    <div class="cd-val">{{ selectedCase().step13Anesthesia.pacuDemise ? 'Yes' : 'No' }}</div>
-                                </div>
-                            </div>
-
-                            &lt;!&ndash; Adverse Events &ndash;&gt;
-                            @if (hasObjectKeys(selectedCase().step13Anesthesia.anesAdverseEvents)) {
-                                <div class="cd-cell">Anesthesia Adverse Events</div>
-                                <div class="cd-tags">
-                                    @for (ev of getObjectKeys(selectedCase().step13Anesthesia.anesAdverseEvents); track ev) {
-                                        <span class="cd-tag cd-tag&#45;&#45;complication">{{ ev }}</span>
-                                    }
-                                </div>
-                            }
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 11. Complications (step14)                                     &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    <div class="cd-section">
-                        <div class="cd-section-label">Complications</div>
-
-                        @if (!selectedCase().step14Complications
-                        || (
-                            !selectedCase().step14Complications.noComplications &&
-                            !selectedCase().step14Complications.complicationDetails
-                        )
-                        || selectedCase().step14Complications.noComplications === true
-                        || (selectedCase().step14Complications.complicationDetails
-                            && Object.keys(selectedCase().step14Complications.complicationDetails).length === 0)
-                                ) {
-                            <div class="cd-empty-note">No complications reported</div>
-                        } @else {
-
-                            &lt;!&ndash; Tags &ndash;&gt;
-                            <div class="cd-tags">
-                                @for (key of Object.keys(selectedCase().step14Complications.complicationDetails); track key) {
-                                    <span class="cd-tag cd-tag&#45;&#45;complication">
-                    {{ key | titlecase }}
-                </span>
-                                }
-                            </div>
-
-                            &lt;!&ndash; Details &ndash;&gt;
-                            <div class="cd-grid cd-grid&#45;&#45;mt">
-                                @for (key of Object.keys(selectedCase().step14Complications.complicationDetails); track key) {
-                                    @if (
-                                        selectedCase().step14Complications.complicationDetails[key]?.date ||
-                                        selectedCase().step14Complications.complicationDetails[key]?.notes
-                                            ) {
-                                        <div class="cd-cell cd-cell&#45;&#45;full">
-                                            <div class="cd-key">
-                                                {{ key | titlecase }}
-                                            </div>
-                                            <div class="cd-val">
-                                                @if (selectedCase().step14Complications.complicationDetails[key]?.date) {
-                                                    {{ selectedCase().step14Complications.complicationDetails[key].date | date:'MMM d, y' }}
-                                                }
-                                                @if (selectedCase().step14Complications.complicationDetails[key]?.notes) {
-                                                    &mdash; {{ selectedCase().step14Complications.complicationDetails[key].notes }}
-                                                }
-                                            </div>
-                                        </div>
-                                    }
-                                }
-                            </div>
-
-                        }
-                    </div>
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 12. Discharge Information (step15)                             &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().step15Discharge?.dischargeStatus) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Discharge Information</div>
-                            <div class="cd-discharge-row"
-                                 [ngClass]="getDischargeClass(selectedCase().step15Discharge.dischargeStatus)">
-                                <span class="cd-discharge-label">Discharge Status</span>
-                                <span class="cd-discharge-val">{{ selectedCase().step15Discharge.dischargeStatus }}</span>
-                            </div>
-                            <div class="cd-grid cd-grid&#45;&#45;mt">
-                                @if (selectedCase().step15Discharge.dischargeDate) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Discharge Date</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.dischargeDate | date:'MMM d, y' }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.dischargeLocation) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Discharge Location</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.dischargeLocation }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.databaseDischargeStatus) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Database Status</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.databaseDischargeStatus }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.databaseDischargeDate) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Database Discharge Date</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.databaseDischargeDate | date:'MMM d, y' }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.readmission30Day) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">30-Day Readmission</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.readmission30Day }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.readmissionDate) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Readmission Date</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.readmissionDate | date:'MMM d, y' }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.readmissionReason) {
-                                    <div class="cd-cell cd-cell&#45;&#45;full">
-                                        <div class="cd-key">Readmission Reason</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.readmissionReason }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.status30Days) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">30-Day Status</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.status30Days }}</div>
-                                    </div>
-                                }
-                                @if (selectedCase().step15Discharge.verificationMethod) {
-                                    <div class="cd-cell">
-                                        <div class="cd-key">Verification Method</div>
-                                        <div class="cd-val">{{ selectedCase().step15Discharge.verificationMethod }}</div>
-                                    </div>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    &lt;!&ndash; 13. Follow-ups                                                  &ndash;&gt;
-                    &lt;!&ndash; ═══════════════════════════════════════════════════════════════ &ndash;&gt;
-                    @if (selectedCase().followups.length > 0) {
-                        <div class="cd-section">
-                            <div class="cd-section-label">Follow-up Information</div>
-                            @for (f of (selectedCase().followups || []); track f._id; let i = $index) {
-                                <div class="cd-sub-section">
-                                    @if (selectedCase().followups.length > 1) {
-                                        <div class="cd-cell">Follow-up {{ i + 1 }}</div>
-                                    }
-                                    @if (f.patientStatus) {
-                                        <div class="cd-discharge-row" [ngClass]="getDischargeClass(f.patientStatus)">
-                                            <span class="cd-discharge-label">Patient Status</span>
-                                            <span class="cd-discharge-val">{{ f.patientStatus }}</span>
-                                        </div>
-                                    }
-                                    <div class="cd-grid cd-grid&#45;&#45;mt">
-                                        @if (f.followupDate) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Follow-up Date</div>
-                                                <div class="cd-val">{{ f.followupDate | date:'MMM d, y' }}</div>
-                                            </div>
-                                        }
-                                        @if (f.conductedByName) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Conducted By</div>
-                                                <div class="cd-val">{{ f.conductedByName }}</div>
-                                            </div>
-                                        }
-                                        <div class="cd-cell">
-                                            <div class="cd-key">Readmission Requested</div>
-                                            <div class="cd-val">{{ f.readmissionRequested ? 'Yes' : 'No' }}</div>
-                                        </div>
-                                        @if (f.readmissionDate) {
-                                            <div class="cd-cell">
-                                                <div class="cd-key">Readmission Date</div>
-                                                <div class="cd-val">{{ f.readmissionDate | date:'MMM d, y' }}</div>
-                                            </div>
-                                        }
-                                        @if (f.readmissionReason) {
-                                            <div class="cd-cell cd-cell&#45;&#45;full">
-                                                <div class="cd-key">Readmission Reason</div>
-                                                <div class="cd-val">{{ f.readmissionReason }}</div>
-                                            </div>
-                                        }
-                                        @if (f.causeOfDeath) {
-                                            <div class="cd-cell cd-cell&#45;&#45;full">
-                                                <div class="cd-key">Cause of Death</div>
-                                                <div class="cd-val">{{ f.causeOfDeath }}</div>
-                                            </div>
-                                        }
-                                        @if (f.notes) {
-                                            <div class="cd-cell cd-cell&#45;&#45;full">
-                                                <div class="cd-key">Notes</div>
-                                                <div class="cd-val">{{ f.notes }}</div>
-                                            </div>
-                                        }
-                                    </div>
-                                    @if (!$last) {
-                                        <hr class="cd-divider"/>
-                                    }
-                                </div>
-                            }
-                        </div>
-                    }
-
-
-                </div>&lt;!&ndash; /modal-body &ndash;&gt;
-
-                &lt;!&ndash; Footer &ndash;&gt;
-                <div class="modal-footer">
-                    <button class="btn" [disabled]="true">Print</button>
-                    @if (canAddFollowup(selectedCase())) {
-                        <button class="btn btn-primary" (click)="openFollowupModal(selectedCase())"
-                                title="Record Follow-up">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"
-                                      stroke-linejoin="round"/>
-                                <path d="M16 2V6M8 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M3 10H21" stroke="currentColor" stroke-width="2"/>
-                                <path d="M9 15H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                <circle cx="12" cy="17" r="1" fill="currentColor"/>
-                            </svg>
-                            <span>Follow-up</span>
-                        </button>
-                    }
-                    <button class="btn btn-ghost" (click)="showViewModal.set(false)">Close</button>
-                </div>
-
-            </div>
-        </div>
-    </div>
-}-->
 @if (showFollowupModal() && caseDto()) {
     <div class="new-modals">
         <div class="modal-overlay open" (click)="showFollowupModal.set(false)">
@@ -2057,8 +959,8 @@
                     <div>
                         <div class="modal-title">Record Patient Follow-up</div>
                         <div class="modal-sub">
-                            {{ caseDto()!.patient.name || '—' }}
-                            — {{ caseDto()!.patient.mrn || '—' }}
+                            {{ caseDto()!.patient.name || '-' }}
+ - {{ caseDto()!.patient.mrn || '-' }}
                         </div>
                     </div>
                     <button class="modal-close" (click)="showFollowupModal.set(false)">

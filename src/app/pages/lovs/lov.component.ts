@@ -31,10 +31,12 @@ interface BreadcrumbItem {
     index: number;
 }
 
+import {RecordHistoryComponent} from '../../shared/components/record-history/record-history.component';
+
 @Component({
     selector: 'app-lov',
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule, FormsModule, MultiSelectModule, SelectModule, NgxMaskDirective],
+    imports: [RecordHistoryComponent, CommonModule, ReactiveFormsModule, FormsModule, MultiSelectModule, SelectModule, NgxMaskDirective],
     templateUrl: './lov.component.html',
     styleUrl: './lov.component.scss'
 })

@@ -129,26 +129,6 @@ export class SidebarComponent {
         <line x1="16" y1="17" x2="8" y2="17" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
         <polyline points="10 9 9 9 8 9" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
       </svg>`
-    },
-    {
-      label: 'Audit Log',
-      route: '/audit-logs',
-      permission: Permission.AuditLogsView,
-      icon: `<svg fill="none" height="17" viewBox="0 0 24 24" width="17">
-        <path d="M12 8v4l3 2" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M3.05 11a9 9 0 1 1 .5 4" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
-        <polyline points="3 4 3 11 10 11" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`
-    },
-    {
-      label: 'Reports',
-      route: '/reports',
-      permission: Permission.ReportsView,
-      icon: `<svg fill="none" height="17" viewBox="0 0 24 24" width="17">
-        <path d="M18 20V10" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M12 20V4" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M6 20v-6" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
-      </svg>`
     }
   ];
 
@@ -183,7 +163,7 @@ export class SidebarComponent {
     }));
   }
 
-  // Window resize — desktop pe auto open, mobile pe auto close
+  // Window resize - desktop pe auto open, mobile pe auto close
   @HostListener('window:resize')
   onResize(): void {
     if (window.innerWidth >= 769) {

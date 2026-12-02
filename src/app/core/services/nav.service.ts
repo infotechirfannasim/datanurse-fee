@@ -13,7 +13,6 @@ const PAGE_META: Record<string, PageMeta> = {
     cases: {title: 'Cases', breadcrumb: 'Cases'},
     patients: {title: 'Patients', breadcrumb: 'Patients'},
     search: {title: 'Search', breadcrumb: 'Find Records'},
-    reports: {title: 'Reports', breadcrumb: 'Analytics'},
     data: {title: 'Data Management', breadcrumb: 'CRUD Operations'},
     profile: {title: 'My Profile', breadcrumb: 'My Profile'},
     settings: {title: 'Settings', breadcrumb: 'Configuration'},

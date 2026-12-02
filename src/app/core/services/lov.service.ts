@@ -55,16 +55,14 @@ export class LovService {
         this.load(types);
     }
 
-    /** Load ALL LOVs (optional helper 🔥) */
+    /** Load ALL LOVs (optional helper ) */
     loadAll(): void {
         this.load([...AppConstants.LOV_KEYS]);
     }
 }
 
 
-// ─────────────────────────────────────────────────────────────
 // HOW THE KEY MAPPING WORKS
-// ─────────────────────────────────────────────────────────────
 //
 // The API stores values using short codes:
 //
@@ -103,12 +101,9 @@ export class LovService {
 // RULE: the second argument to lovName() is ALWAYS the exact string
 // the API returns as the key in response.body.data.
 //
-// ─────────────────────────────────────────────────────────────
 // MAPPER FIELD → LOV TYPE LOOKUP TABLE
-// ─────────────────────────────────────────────────────────────
 //
 // Raw field                               LOV type key
-// ──────────────────────────────────────  ─────────────────────
 // patientId.country                    →  'country'
 // patientId.province                   →  'province'
 // patientId.city                       →  'city'
@@ -118,10 +113,10 @@ export class LovService {
 // patientId.secondaryPayor             →  'funding'
 // step3.selectedAbnormalities[].abnormalityGroup → 'abnormalityGroup'
 // step3.selectedAbnormalities[].abnormality      → 'abnormality'
-//   (note: .name is already embedded in the object — no LOV needed)
+//   (note: .name is already embedded in the object - no LOV needed)
 // step4.selectedChromosomal[]          →  'chromosomalAbnormality'
 // step4.selectedSyndromes[]            →  'syndrome'
-// step5.admittedFrom                   →  (no standard LOV — kept as-is)
+// step5.admittedFrom                   →  (no standard LOV - kept as-is)
 // step5.primaryPayor                   →  'funding'
 // step6.selectedPreOpFactors[]         →  'preOpFactor'
 // step10.operationStatus               →  'odStatus'
@@ -153,6 +148,6 @@ export class LovService {
 // step13.anesAdverseEvents(Record keys)→  'adverseEvent'
 // step14.selectedComplications[]       →  'complication'
 // step15.dischargeStatus               →  'vadDischargeStatus'
-// step15.dischargeLocation             →  (no standard LOV — kept as-is)
+// step15.dischargeLocation             →  (no standard LOV - kept as-is)
 // step15.verificationMethod            →  'verificationMethod'
 // followup.patientStatus               →  'vadDischargeStatus'

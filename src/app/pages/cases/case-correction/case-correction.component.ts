@@ -6,7 +6,7 @@ import {RequestService} from '../../../core/services/request.service';
 import {ToastService} from '../../../core/services/toast.service';
 import {CASES_API_URL} from '../../../utils/api.url.constants';
 
-/** Patient field groups — the server applies the same rules (constants/patientFields.js). */
+/** Patient field groups - the server applies the same rules (datanurse-be: src/constants/patient-fields.ts). */
 const PATIENT_GROUPS: { key: 'identity' | 'contact' | 'changing'; title: string; confirm: boolean; fields: { key: string; label: string; type?: string }[] }[] = [
   {
     key: 'identity', title: 'Identity and birth', confirm: true, fields: [
@@ -53,8 +53,8 @@ const STEPS: { n: number; key: string; label: string }[] = [
 interface FieldRow { key: string; kind: 'text' | 'bool' | 'json'; value: any; original: any; }
 
 /**
- * Admin correction of a submitted case (permission CASE_EDIT).
- * Any step 3–15 and the patient's details can be corrected, except the CNIC,
+ * Admin correction of a submitted case (permission cases:correct).
+ * Any step 3 to 15 and the patient's details can be corrected, except the CNIC,
  * primary surgeon and hospital. Identity and contact changes need a confirmation;
  * every change is written to the audit log with the old and new value.
  */
@@ -98,9 +98,14 @@ export class CaseCorrectionComponent implements OnChanges {
     for (const s of STEPS) this.stepRows[s.key] = this.toRows(this.rawCase?.[s.key]);
   }
 
+  /** Labels and the hospital name are added by the API for display; they are not stored. */
+  private static isDisplayOnly(key: string): boolean {
+    return key.endsWith('Label') || key.endsWith('Labels') || key === 'hospitalName';
+  }
+
   private toRows(obj: any): FieldRow[] {
     if (!obj || typeof obj !== 'object') return [];
-    return Object.entries(obj).map(([key, value]) => {
+    return Object.entries(obj).filter(([key]) => !CaseCorrectionComponent.isDisplayOnly(key)).map(([key, value]) => {
       const kind: FieldRow['kind'] = typeof value === 'boolean' ? 'bool' : (value !== null && typeof value === 'object') ? 'json' : 'text';
       const shown = kind === 'json' ? JSON.stringify(value, null, 2) : (value ?? '');
       return {key, kind, value: shown, original: shown};

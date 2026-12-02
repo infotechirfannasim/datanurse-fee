@@ -30,7 +30,7 @@ const ENUMS: Partial<Record<keyof PublicFilters, string[]>> = {
     induction: ['iv', 'inh', 'im'],
 };
 const SPLASH_MS = 2000;
-/** Story line: how long the registry has been collecting data ("… in 4 months"). Display only — no date filter is applied. */
+/** Story line: how long the registry has been collecting data ("… in 4 months"). Display only - no date filter is applied. */
 const REGISTRY_MONTHS: number = 4;
 const MOVE_MS = 1100;
 
@@ -96,7 +96,7 @@ export class PublicDashboardComponent implements AfterViewInit {
     openOthers = signal<Record<string, boolean>>({});
     tip = signal<{ x: number; y: number; title: string; lines: string[]; flipX: boolean; flipY: boolean } | null>(null);
 
-    // ── splash: Infotech logo full screen for 2 s, then the screen shrinks into the header slot ──
+    // splash: Infotech logo full screen for 2 s, then the screen shrinks into the header slot
     splash = signal<'show' | 'move' | 'done'>('show');
     private splashPanel = viewChild<ElementRef<HTMLElement>>('splashPanel');
     private splashLogo = viewChild<ElementRef<HTMLElement>>('splashLogo');
@@ -192,7 +192,7 @@ export class PublicDashboardComponent implements AfterViewInit {
         return MOVE_MS;
     }
 
-    // ── URL <-> filter state ─────────────────────────────────────────────────
+    // URL <-> filter state
     private parse(pm: ParamMap): PublicFilters {
         const f: PublicFilters = {scope: pm.get('scope') === 'personal' ? 'personal' : 'national'};
         FILTER_KEYS.forEach((k) => {
@@ -294,7 +294,7 @@ export class PublicDashboardComponent implements AfterViewInit {
         this.labels.set(`payer:${NOT_RECORDED}`, 'Not recorded');
     }
 
-    // ── story line ───────────────────────────────────────────────────────────
+    // story line
     story = computed(() => {
         const d = this.data();
         if (!d) return null;
@@ -328,7 +328,7 @@ export class PublicDashboardComponent implements AfterViewInit {
                 lead: `Congenital heart surgery teams record every operation on DataNurse. Pakistan’s national registry already reaches ${reach}, and it grows every week.`};
     });
 
-    // ── geography explorer: Pakistan › Province › District (separate from filters) ──
+    // geography explorer: Pakistan › Province › District (separate from filters)
     private provinceName = (code?: string | null) => this.data()?.geography.provinces.find((p) => p.code === code)?.name ?? '';
     private districtRow = (code?: string | null) => this.data()?.geography.districts.find((d) => d.code === code);
 
@@ -444,7 +444,7 @@ export class PublicDashboardComponent implements AfterViewInit {
         }
     }
 
-    // ── cards ────────────────────────────────────────────────────────────────
+    // cards
     private asDoughnut = (i: DistItem): DoughnutItem => ({key: i.code, label: i.name, count: i.count, percentage: i.percentage, isOther: i.isOther});
     procedureItems = computed(() => (this.data()?.procedures?.items ?? []).map(this.asDoughnut));
     procedureOthers = computed(() => (this.data()?.procedures?.others ?? []).map(this.asDoughnut));
@@ -565,7 +565,7 @@ export class PublicDashboardComponent implements AfterViewInit {
         this.navigate(f);
     }
 
-    // ── Spotlight: a diagnosis / procedure card opened large in the middle of the screen ──
+    // Spotlight: a diagnosis / procedure card opened large in the middle of the screen
     spot = signal<'dx' | 'proc' | null>(null);
     openSpot(k: 'dx' | 'proc') { this.hideTip(); this.spot.set(k); document.body.style.overflow = 'hidden'; }
     closeSpot() { this.spot.set(null); document.body.style.overflow = ''; }
@@ -590,7 +590,7 @@ export class PublicDashboardComponent implements AfterViewInit {
     });
     private labelFor(key: keyof PublicFilters, code: string) { return this.labels.get(`${key}:${code}`) ?? code; }
 
-    // ── Anaesthesia: expandable parent rows (closed by default) ──
+    // Anaesthesia: expandable parent rows (closed by default)
     anOpen = signal<Set<string>>(new Set());
     anToggle(key: string) { const n = new Set(this.anOpen()); n.has(key) ? n.delete(key) : n.add(key); this.anOpen.set(n); }
     /** induction technique -> agents, in the same shape as the other expandable rows */
@@ -679,12 +679,12 @@ export class PublicDashboardComponent implements AfterViewInit {
         return Math.max(1, ...(list ?? []).map((x) => x.count));
     }
 
-    /** Bar width on the 0–200 min axis; longer values fill the bar and show their real number. */
+    /** Bar width on the 0 to 200 min axis; longer values fill the bar and show their real number. */
     cpbWidth(v: number | null) {
         return v ? Math.min(100, (v / this.CPB_AXIS_MAX) * 100) : 0;
     }
 
-    // ── tooltip (fixed layer above all tabs and sticky bars) ─────────────────
+    // tooltip (fixed layer above all tabs and sticky bars)
     showTip(ev: MouseEvent, title: string, ...lines: string[]) {
         // open towards the side with room so the tooltip never leaves the screen
         this.tip.set({

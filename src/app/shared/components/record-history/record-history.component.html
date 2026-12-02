@@ -1,0 +1,81 @@
+@if (allowed()) {
+    <button type="button" class="action-btn" (click)="show()" title="History" aria-label="History">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 8v4l3 2" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.05 11a9 9 0 1 1 .5 4" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="3 4 3 11 10 11" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+}
+
+@if (open()) {
+    <div class="history-backdrop" (click)="close()"></div>
+    <aside class="history-panel" role="dialog" aria-modal="true" aria-labelledby="history-title">
+        <header class="history-header">
+            <div class="history-heading">
+                <h2 id="history-title">History</h2>
+                @if (label()) {
+                    <p class="history-subject">{{ label() }}</p>
+                }
+            </div>
+            <button type="button" class="history-close" (click)="close()" aria-label="Close history">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </header>
+
+        <div class="history-body">
+            @if (failed()) {
+                <div class="history-empty">
+                    <p>History could not be loaded.</p>
+                    <button type="button" class="history-link" (click)="load()">Try again</button>
+                </div>
+            } @else if (!loading() && !entries().length) {
+                <div class="history-empty"><p>No changes recorded yet.</p></div>
+            }
+
+            <ol class="history-timeline">
+                @for (e of entries(); track e._id) {
+                    <li class="history-entry">
+                        <span class="history-dot" aria-hidden="true"></span>
+                        <div class="history-entry-body">
+                            <div class="history-entry-head">
+                                <span class="history-action">{{ actionLabel(e.action) }}</span>
+                                @if (e.metadata?.steps?.length) {
+                                    <span class="history-chip">Steps {{ e.metadata?.steps?.join(', ') }}</span>
+                                }
+                            </div>
+                            <p class="history-meta">
+                                <span>{{ actorName(e) }}</span>
+                                <span aria-hidden="true">·</span>
+                                <time [attr.datetime]="e.createdAt">{{ e.createdAt | date: 'd MMM y, HH:mm' }}</time>
+                            </p>
+
+                            @if (e.changes?.length) {
+                                <dl class="history-changes">
+                                    @for (c of e.changes; track c.field) {
+                                        <div class="history-change">
+                                            <dt>{{ fieldLabel(c.field) }}</dt>
+                                            <dd>
+                                                <span class="history-from">{{ formatValue(c.from) }}</span>
+                                                <span class="history-arrow" aria-label="changed to">→</span>
+                                                <span class="history-to">{{ formatValue(c.to) }}</span>
+                                            </dd>
+                                        </div>
+                                    }
+                                </dl>
+                            }
+                        </div>
+                    </li>
+                }
+            </ol>
+
+            @if (loading()) {
+                <p class="history-status">Loading…</p>
+            } @else if (entries().length < total()) {
+                <button type="button" class="history-more" (click)="load()">Show older changes</button>
+            }
+        </div>
+    </aside>
+}

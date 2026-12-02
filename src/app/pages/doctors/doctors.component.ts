@@ -45,10 +45,12 @@ interface Team {
     updatedAt: string;
 }
 
+import {RecordHistoryComponent} from '../../shared/components/record-history/record-history.component';
+
 @Component({
     selector: 'app-doctors',
     standalone: true,
-    imports: [FormsModule, NgClass, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule, FindObjByKeyPipe, NgxMaskDirective],
+    imports: [RecordHistoryComponent, FormsModule, NgClass, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule, FindObjByKeyPipe, NgxMaskDirective],
     templateUrl: './doctors.component.html',
     styleUrl: './doctors.component.scss'
 })

@@ -1,5 +1,4 @@
 import {AbstractControl, FormArray, FormGroup, ValidationErrors, ValidatorFn} from "@angular/forms";
-import {Permission} from '../core/constants/permissions';
 
 export function getUserInitials(user: any): string {
 
@@ -29,7 +28,7 @@ export function getUserInitials(user: any): string {
     return 'NA';
 }
 
-export function getControl(
+function getControl(
     form: FormGroup,
     controlName: string,
     index?: number,
@@ -119,13 +118,13 @@ export const passwordMatchValidator = (
         const password = passwordCtrl.value;
         const confirm = confirmCtrl.value;
 
-        // 🧠 Case 1: Edit mode (password optional)
+        // Case 1: Edit mode (password optional)
         if (!options?.requireBoth && !password && !confirm) {
             confirmCtrl.setErrors(null);
             return null;
         }
 
-        // 🧠 Case 2: One filled, other empty
+        // Case 2: One filled, other empty
         if (password && !confirm) {
             confirmCtrl.setErrors({required: true});
             return {required: true};
@@ -136,96 +135,14 @@ export const passwordMatchValidator = (
             return {required: true};
         }
 
-        // 🧠 Case 3: Mismatch
+        // Case 3: Mismatch
         if (password !== confirm) {
             confirmCtrl.setErrors({mismatch: true});
             return {mismatch: true};
         }
 
-        // ✅ Valid
+        // Valid
         confirmCtrl.setErrors(null);
         return null;
     };
 };
-
-export interface MenuItem {
-    id: number;
-    title: string;
-    route?: string;
-    icon: string;
-    permission: string | null;
-    type: 'item' | 'parent';
-    children?: MenuItem[];
-    section?: string;
-}
-
-export const SIDEBAR_MENU: MenuItem[] = [
-    {
-        id: 1,
-        title: 'Dashboard',
-        route: '/dashboard',
-        icon: 'dashboard',
-        permission: Permission.DashboardView,
-        type: 'item'
-    },
-    {
-        id: 2,
-        title: 'User Management',
-        icon: 'users',
-        permission: null,
-        type: 'parent',
-        children: [
-            {id: 3, title: 'Users', route: '/users', icon: 'users', permission: Permission.UsersView, type: 'item'},
-            {id: 4, title: 'Roles', route: '/roles', icon: 'roles', permission: Permission.RolesView, type: 'item'}
-        ]
-    },
-    {
-        id: 5,
-        title: 'Surgeon Registry',
-        route: '/doctors',
-        icon: 'doctors',
-        permission: Permission.SurgeonsView,
-        type: 'item'
-    },
-    {
-        id: 6,
-        title: 'Patients',
-        route: '/patients',
-        icon: 'patients',
-        permission: Permission.PatientsView,
-        type: 'item'
-    },
-    {
-        id: 7,
-        title: 'Cases',
-        route: '/cases',
-        icon: 'cases',
-        permission: Permission.CasesView,
-        type: 'item'
-    },
-    {
-        id: 8,
-        title: 'Reference Data Listing',
-        route: '/lovs',
-        icon: 'lovs',
-        permission: Permission.LovsView,
-        type: 'item'
-    },
-    {
-        id: 9,
-        title: 'Reports',
-        route: '/reports',
-        icon: 'reports',
-        permission: Permission.ReportsView,
-        type: 'item'
-    },
-    {
-        id: 10,
-        title: 'My Profile',
-        route: '/profile',
-        icon: 'profile',
-        permission: Permission.ProfileView,
-        type: 'item',
-        section: 'Account'
-    }
-];

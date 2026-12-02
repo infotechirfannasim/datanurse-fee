@@ -1,4 +1,4 @@
-// DataNurse public analytics dashboard — reuses the internal dashboard's brand tokens
+// DataNurse public analytics dashboard - reuses the internal dashboard's brand tokens
 // (--navy, --blue, --border, --muted, Crimson Pro numerals, 16px cards).
 :host { display: block; width: 100%; min-height: 100vh; background: #F4F6FA; color: var(--text); }
 
@@ -9,7 +9,7 @@ button { font: inherit; }
 button:focus { outline: none; }
 button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45); outline-offset: 2px; border-radius: 8px; }
 
-// ── splash: Infotech logo full screen; the whole screen then shrinks into the header slot ──
+// splash: Infotech logo full screen; the whole screen then shrinks into the header slot
 .splash {
   position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; overflow: hidden;
   background: #0f1535;   // same as the header, so the shrinking panel lands seamlessly
@@ -52,7 +52,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   .splash, .splash *, .pd { transition: none !important; animation: none !important; }
 }
 
-// ── header ───────────────────────────────────────────────────────────────────
+// header
 .pd-header {
   // same dark bar as the public site navbar (public-layout .pub-nav)
   position: sticky; top: 0; z-index: 40; background: #0f1535; color: #fff; padding: 12px $gutter;
@@ -112,13 +112,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   display: flex; align-items: center; gap: 10px; font-size: 13px;
 }
 
-// ── layout (full width) ──────────────────────────────────────────────────────
+// layout (full width)
 .pd-main { padding: 20px $gutter 32px; display: flex; flex-direction: column; gap: $gap; width: 100%; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $gap; }
 .grid-3-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: $gap; }
 @media (max-width: 1100px) { .grid-2, .grid-3-1 { grid-template-columns: minmax(0, 1fr); } }
 
-// ── KPI cards (uniform size) ─────────────────────────────────────────────────
+// KPI cards (uniform size)
 .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 1280px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -133,7 +133,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
 .kpi-val { font-family: 'Crimson Pro', serif; font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1; font-variant-numeric: tabular-nums; }
 .kpi-lbl { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-// ── cards ────────────────────────────────────────────────────────────────────
+// cards
 .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; min-width: 0; }
 .card-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -162,7 +162,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   .fill { display: block; height: 100%; border-radius: 6px; background: #2251CC; transition: width .35s;
     &.teal { background: #0EA5A0; } &.rose { background: #E8344A; } &.purple { background: #5B4FCF; } &.amber { background: #F59E0B; } &.grey { background: #94A3B8; } } }
 
-// ── story line (top of the geography card) ──────────────────────────────────
+// story line (top of the geography card)
 .story { padding: 24px 24px 20px; border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, #F8FAFF 0%, #fff 100%); border-radius: 16px 16px 0 0; }
 .story-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--blue);
@@ -180,7 +180,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
 .story-hint { display: flex; align-items: center; gap: 6px; margin: 16px 0 0; font-size: 12.5px; color: var(--muted); i { color: var(--blue); } }
 .sk-story { width: 60%; height: 120px; }
 
-// ── geography card ───────────────────────────────────────────────────────────
+// geography card
 .geo-summary { font-size: 12.5px; color: var(--muted); white-space: nowrap; strong { color: var(--navy); font-size: 15px; } }
 .geo-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr); }
 @media (max-width: 1100px) { .geo-body { grid-template-columns: minmax(0, 1fr); } }
@@ -226,7 +226,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   &:hover { border-color: var(--blue); color: var(--blue); } i { font-size: 12px; } }
 .geo-foot { font-size: 11.5px; color: var(--muted); margin: 0; }
 
-// ── demographics ─────────────────────────────────────────────────────────────
+// demographics
 .age-list { display: flex; flex-direction: column; gap: 4px; }
 .age-row, .bar-row {
   width: 100%; border: 0; background: transparent; border-radius: 8px; padding: 6px 8px; cursor: pointer; text-align: left; color: var(--text);
@@ -245,7 +245,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
 .gender-seg { border: 0; color: #fff; font-size: 11.5px; font-weight: 600; cursor: pointer; min-width: 6px; white-space: nowrap; overflow: hidden;
   &.active { box-shadow: inset 0 0 0 3px rgba(10, 0, 97, .55); } &:disabled { cursor: default; } }
 
-// ── follow-ups & outcomes ────────────────────────────────────────────────────
+// follow-ups & outcomes
 .stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
   @media (max-width: 640px) { grid-template-columns: minmax(0, 1fr); } }
 .stage { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #FAFBFD; min-width: 0; }
@@ -277,7 +277,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
 .mini-l { font-size: 11.5px; color: var(--muted); small { display: block; font-size: 10.5px; } }
 .medians > div { background: #F7F8FB; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
 
-// ── activity ─────────────────────────────────────────────────────────────────
+// activity
 .activity-card .card-body { overflow: visible; }
 .act-chart { display: grid; grid-template-columns: 40px minmax(0, 1fr); height: 250px; }
 .act-y { position: relative; height: 220px; span { position: absolute; right: 8px; transform: translateY(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; } }
@@ -288,7 +288,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
 .act-hit { fill: transparent; cursor: default; &:hover { fill: rgba(6, 86, 197, .07); } }
 .act-x { position: relative; height: 26px; span { position: absolute; top: 8px; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; } }
 
-// ── surgeons / hospitals ─────────────────────────────────────────────────────
+// surgeons / hospitals
 .ent-list { list-style: none; margin: 0; padding: 10px 12px; overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
 .ent { border-radius: 12px; border: 1px solid transparent;
   &.open { border-color: var(--border); background: #FAFBFD; }
@@ -312,7 +312,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
     &:hover:not(:disabled) { background: rgba(6, 86, 197, .06); } &:disabled { cursor: default; color: var(--muted); }
     i { font-size: 11px; color: var(--muted); } span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } b { color: var(--navy); } } }
 
-// ── theatre / payers ─────────────────────────────────────────────────────────
+// theatre / payers
 .theatre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
   @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); } }
 .bar-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(50px, 1fr) 44px 48px; gap: 10px; align-items: center; font-size: 12.5px;
@@ -325,7 +325,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
 .bar-pct { text-align: right; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
 .medians { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
 
-// ── shared bits for the new cards ────────────────────────────────────────────
+// shared bits for the new cards
 .key-row { display: flex; gap: 14px; font-size: 12px; color: var(--muted);
   span { display: inline-flex; align-items: center; gap: 6px; } }
 .info-btn { border: 0; background: transparent; color: var(--muted); cursor: help; padding: 2px; display: inline-flex;
@@ -430,7 +430,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   span { display: block; width: 100%; background: var(--c); border-radius: 6px 6px 0 0; transition: height .35s; min-height: 2px; } }
 .col-lbl { font-size: 10.5px; color: var(--muted); text-align: center; line-height: 1.2; white-space: nowrap; }
 
-// bypass & cross-clamp by procedure (0–200 min axis)
+// bypass & cross-clamp by procedure (0 to 200 min axis)
 .tp { display: flex; flex-direction: column; gap: 2px; }
 .tp-row, .tp-axis { display: grid; grid-template-columns: minmax(140px, 30%) minmax(0, 1fr); gap: 16px; align-items: center; }
 .tp-row { border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; cursor: pointer; text-align: left; color: var(--text);
@@ -467,14 +467,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   &.cpb { background: #2251CC; } &.xc { background: #0EA5A0; } }
 .glbl { font-size: 10px; color: var(--muted); text-align: center; white-space: nowrap; }
 
-// ── loading skeletons (keep dimensions stable) ───────────────────────────────
+// loading skeletons (keep dimensions stable)
 .sk { display: block; background: linear-gradient(90deg, #EEF1F6 25%, #F6F7FA 50%, #EEF1F6 75%); background-size: 200% 100%;
   animation: sk 1.2s infinite; border-radius: 8px; }
 .sk-val { width: 70px; height: 28px; }
 .sk-map { width: 100%; height: 430px; border-radius: 12px; }
 @keyframes sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-// ── tooltip (fixed layer; always above tabs and the sticky header) ───────────
+// tooltip (fixed layer; always above tabs and the sticky header)
 .pd-tooltip {
   position: fixed; z-index: 1000; pointer-events: none; transform: translate(14px, 14px);
   background: #1E293B; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 260px;
@@ -485,7 +485,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   &.flip-x.flip-y { transform: translate(calc(-100% - 14px), calc(-100% - 14px)); }
 }
 
-// ── expired ──────────────────────────────────────────────────────────────────
+// expired
 .expired { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(160deg, #F4F6FA, #EAF0FB); }
 .expired-card { max-width: 560px; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 40px 32px;
   box-shadow: 0 20px 50px rgba(10, 0, 97, .08);
@@ -516,7 +516,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
   .geo-select { grid-template-columns: minmax(0, 1fr) 52px; .geo-bar { display: none; } }
 }
 
-// ── anaesthesia (follows the mobile form) ────────────────────────────────────
+// anaesthesia (follows the mobile form)
 .an-strip { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px;
   @media (max-width: 1100px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -565,7 +565,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
 .an-mon { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
   background: linear-gradient(180deg, #F8FAFF 0%, #fff 60%); }
 
-// ── spotlight (diagnosis / procedure card opened large in the centre) ────────
+// spotlight (diagnosis / procedure card opened large in the centre)
 .spot-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(6, 86, 197, .25);
   background: linear-gradient(135deg, #F2F6FF 0%, #fff 100%); color: var(--blue); font: 600 12px 'DM Sans', sans-serif;
   border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: all .2s;
@@ -605,7 +605,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(6, 86, 197, .45)
     .hi { padding: 9px 10px; b { font-size: 13px; } small { font-size: 11px; } } }
 }
 
-// ── anaesthesia: expandable parent rows ──────────────────────────────────────
+// anaesthesia: expandable parent rows
 .ex { border-radius: 10px; margin-bottom: 2px; transition: background .2s;
   &.open { background: #F8FAFE; } }
 .ex-row { display: flex; align-items: center; gap: 2px; border-radius: 10px;

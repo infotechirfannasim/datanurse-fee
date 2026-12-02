@@ -12,10 +12,12 @@ import {debounceTime, distinctUntilChanged, Subject, takeUntil} from "rxjs";
 import {getError, markAllTouched} from "../../utils/global.utils";
 import {RegexConstants} from "../../utils/regex-constants";
 
+import {RecordHistoryComponent} from '../../shared/components/record-history/record-history.component';
+
 @Component({
     selector: 'app-roles',
     standalone: true,
-    imports: [FormsModule, NgClass, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule],
+    imports: [RecordHistoryComponent, FormsModule, NgClass, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule],
     templateUrl: './roles.component.html',
     styleUrl: './roles.component.scss'
 })
@@ -214,68 +216,32 @@ export class RolesComponent implements OnInit {
         });
     }
 
+    /** Permission ids of a module and its child modules. */
+    private modulePermissionIds(module: any): string[] {
+        const own = (module?.permissions ?? []).map((p: any) => p?._id);
+        const children = (module?.children ?? []).flatMap((c: any) => (c.permissions ?? []).map((p: any) => p?._id));
+        return [...own, ...children].filter(Boolean);
+    }
+
+    permissionCount(module: any): number {
+        return this.modulePermissionIds(module).length;
+    }
+
+    selectedCount(module: any): number {
+        return this.modulePermissionIds(module).filter((id) => this.selectedPermissions.has(id)).length;
+    }
+
     selectAllModulePermissions(module: any, checked: boolean) {
-        // Main module actions
-        if (module.permissions?.length) {
-            module.permissions.forEach((action: any) => {
-                if (action?._id) {
-                    if (checked) {
-                        this.selectedPermissions.add(action._id);
-                    } else {
-                        this.selectedPermissions.delete(action._id);
-                    }
-                }
-            });
+        for (const id of this.modulePermissionIds(module)) {
+            if (checked) this.selectedPermissions.add(id);
+            else this.selectedPermissions.delete(id);
         }
-
-        // Children modules actions
-        if (module.children?.length) {
-            module.children.forEach((child: any) => {
-                if (child.permissions?.length) {
-                    child.permissions.forEach((action: any) => {
-                        if (action?._id) {
-                            if (checked) {
-                                this.selectedPermissions.add(action._id);
-                            } else {
-                                this.selectedPermissions.delete(action._id);
-                            }
-                        }
-                    });
-                }
-            });
-        }
-
         this.syncFormPermissions();
     }
 
     isModuleFullySelected(module: any): boolean {
-        if (!module) return false;
-
-        const allSlugs: string[] = [];
-
-        // Collect all actions from main module
-        if (module.permissions?.length) {
-            module.permissions.forEach((action: any) => {
-                if (action?._id) allSlugs.push(action._id);
-            });
-        }
-
-        // Collect all actions from children
-        if (module.children?.length) {
-            module.children.forEach((child: any) => {
-                if (child.permissions?.length) {
-                    child.permissions.forEach((action: any) => {
-                        if (action?._id) allSlugs.push(action._id);
-                    });
-                }
-            });
-        }
-
-        // If no permissions at all, return false
-        if (allSlugs.length === 0) return false;
-
-        // Return true only if ALL permissions are selected
-        return allSlugs.every(slug => this.selectedPermissions.has(slug));
+        const ids = this.modulePermissionIds(module);
+        return ids.length > 0 && ids.every((id) => this.selectedPermissions.has(id));
     }
 
     submitRole(): void {

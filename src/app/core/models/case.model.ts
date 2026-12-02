@@ -1,8 +1,7 @@
-// ─────────────────────────────────────────────────────────────
-// CaseDetailDto — display-ready, template-safe DTO.
+// CaseDetailDto - display-ready, template-safe DTO.
 //
 // Rules:
-//   • Every string field is either a resolved value or '—' (never null/undefined)
+//   • Every string field is either a resolved value or '-' (never null/undefined)
 //   • Every boolean flag is a real boolean (never undefined)
 //   • Every array is always an array (never null/undefined)
 //   • LOV codes are resolved to their display names
@@ -10,9 +9,8 @@
 //     undefined dates are null (date pipe handles null gracefully)
 //   • Each major step gets a `filled: boolean` flag so templates can show
 //     "Section not filled" without checking multiple nested fields
-// ─────────────────────────────────────────────────────────────
 
-// ── Shared primitives ─────────────────────────────────────────
+// Shared primitives
 
 export type DisplayDate = string | null; // ISO string or null
 
@@ -22,7 +20,6 @@ export interface DisplayTag {
 }
 
 export interface DisplayDiagnosis {
-  id: number;
   code: string;
   displayCode: string;
   name: string;
@@ -32,17 +29,14 @@ export interface DisplayDiagnosis {
 }
 
 export interface DisplayProcedure {
-  id: number;
   code: string;
   displayCode: string;
   name: string;
-  isCompatible: boolean;
   category: string;
   subsection: string;
 }
 
 export interface DisplayProSpecificFactor {
-  id?: number;
   code: string;
   name: string;
 }
@@ -73,7 +67,7 @@ export interface DisplayFollowup {
   notes: string;
 }
 
-// ── OR Timeline ───────────────────────────────────────────────
+// OR Timeline
 
 export interface OrTimelineItem {
   time: string;
@@ -81,7 +75,7 @@ export interface OrTimelineItem {
   isExit: boolean;
 }
 
-// ── Section DTOs ──────────────────────────────────────────────
+// Section DTOs
 
 export interface PatientInfoDto {
   fatherName: string;
@@ -252,7 +246,7 @@ export interface DischargeDto {
   verificationMethod: string;
 }
 
-// ── Top-level CaseDetailDto ───────────────────────────────────
+// Top-level CaseDetailDto
 
 export interface CaseMetaDto {
   id: string;
@@ -262,7 +256,7 @@ export interface CaseMetaDto {
   hospitalName: string;
   hospitalCode: string;
   primarySurgeon: string;
-  primarySurgeonId: string;   // raw _id — needed for followup payload
+  primarySurgeonId: string;   // raw _id - needed for followup payload
   createdBy: string;
   createdAt: DisplayDate;
 }
@@ -285,8 +279,7 @@ export interface CaseDetailDto {
   followups: DisplayFollowup[];
 }
 
-// ─────────────────────────────────────────────────────────────
-// CaseListItemDto — lean shape for table rows.
+// CaseListItemDto - lean shape for table rows.
 //
 // Matches the actual list API response which only includes:
 // identity, primarySurgeonId, hospitalId, patientId (partial),
@@ -295,20 +288,19 @@ export interface CaseDetailDto {
 // Rule: { code, label } chips for every status so the template
 // binds [ngClass]="chip.code" and renders {{ chip.label }}
 // without any helper calls.
-// ─────────────────────────────────────────────────────────────
 
 export interface StatusChip {
-  code: string;   // raw value  — for [ngClass]
-  label: string;  // resolved   — for display text
+  code: string;   // raw value - for [ngClass]
+  label: string;  // resolved - for display text
 }
 
 export interface OperationStatusChip {
-  code: string;   // raw value  — for [ngClass]
-  label: string;  // resolved   — for display text
+  code: string;   // raw value - for [ngClass]
+  label: string;  // resolved - for display text
 }
 
 export interface ListDiagnosisSummary {
-  primaryName: string;       // name of isPrimary=true diagnosis, else first, else '—'
+  primaryName: string;       // name of isPrimary=true diagnosis, else first, else '-'
   primaryCode: string;       // its displayCode
   additionalCount: number;   // remaining diagnoses beyond the first shown
 }
@@ -320,26 +312,26 @@ export interface ListProcedureSummary {
 }
 
 export interface CaseListItemDto {
-  // ── identity ────────────────────────────────────────────────
+  // identity
   id: string;
   localId: string;
 
-  // ── patient (partial — only what list API returns) ──────────
+  // patient (partial - only what list API returns)
   patientName: string;
   patientMrn: string;
   patientCitizenNumber: string;
   patientGender: string;       // LOV-resolved
-  patientGenderCode: string;   // raw  — for icon/class binding
+  patientGenderCode: string;   // raw - for icon/class binding
   patientDob: DisplayDate;
-  patientAgeLabel: string;     // e.g. "3y 2m" | "5 months" | "0 days" | "—"
+  patientAgeLabel: string;     // e.g. "3y 2m" | "5 months" | "0 days" | "-"
   patientBloodGroup: string;   // LOV-resolved
   operationStatus: OperationStatusChip;
 
-  // ── hospital ─────────────────────────────────────────────────
+  // hospital
   hospitalName: string;
   hospitalCode: string;
 
-  // ── workflow ─────────────────────────────────────────────────
+  // workflow
   stage: string;               // raw stage code
   stageLabel: string;          // capitalised for display
   status: StatusChip;          // case.status
@@ -349,67 +341,65 @@ export interface CaseListItemDto {
   isSoloSubmission: boolean;
   teamId: string | null;       // null = solo; string = team case
 
-  // ── people ───────────────────────────────────────────────────
+  // people
   ownerDoctor: string;         // "Dr. Affan Qaiser"
   updatedByUserId: string;
 
-  // ── clinical summary ─────────────────────────────────────────
+  // clinical summary
   diagnosis: ListDiagnosisSummary;
   procedure: ListProcedureSummary;
 
-  // ── timestamps ───────────────────────────────────────────────
+  // timestamps
   createdAt: DisplayDate;
   lastModifiedAt: DisplayDate;
 
-  // ── pre-built search string ──────────────────────────────────
+  // pre-built search string
   // Concatenation of all text fields lowercased.
   // Use: items.filter(i => i._search.includes(term))
   _search: string;
 }
 
-// ─────────────────────────────────────────────────────────────
 // Patient DTOs
 //
-// PatientListItemDto  — one row in the patients table
-// PatientDetailDto    — patient profile page with cases array
+// PatientListItemDto - one row in the patients table
+// PatientDetailDto - patient profile page with cases array
 //
 // Reuses CaseListItemDto for each embedded case so the patient
 // detail page renders case rows with zero extra mapping logic.
-// ─────────────────────────────────────────────────────────────
 
 export interface PatientListItemDto {
-  // ── identity ─────────────────────────────────────────────
+  // identity
   id: string;
   mrn: string;
   primaryMrn: string;
   citizenNumber: string;
 
-  // ── demographics ─────────────────────────────────────────
+  // demographics
   name: string;
   gender: string;        // LOV-resolved
-  genderCode: string;    // raw — for icon / class binding
+  genderCode: string;    // raw - for icon / class binding
   dob: DisplayDate;
-  ageLabel: string;      // "7 years" | "3m 5d" | "—"
+  ageLabel: string;      // "7 years" | "3m 5d" | "-"
   bloodGroup: string;    // LOV-resolved
 
-  // ── location (LOV-resolved) ───────────────────────────────
+  // location (LOV-resolved)
   country: string;
   province: string;
   city: string;
   location: string;      // "Raiwind, Punjab, Pakistan"
 
-  // ── assigned doctor ───────────────────────────────────────
+  // assigned doctor
   doctorName: string;    // "Zaka Ul Hassan"
   doctorId: string;      // raw _id
 
-  // ── summary ──────────────────────────────────────────────
+  // summary
   casesCount: number;
 
-  // ── timestamps ───────────────────────────────────────────
+  // timestamps
   createdAt: DisplayDate;
   lastModifiedAt: DisplayDate;
 
-  // ── client-side search string ─────────────────────────────
+  // client-side search string
   _search: string;
 }
 
@@ -418,7 +408,7 @@ export interface PatientDetailDto {
   fatherCitizenNumber: string;
   motherName: string;
   motherCitizenNumber: string;
-  // ── all patient fields (same as list item, fully resolved) ─
+  // all patient fields (same as list item, fully resolved)
   id: string;
   mrn: string;
   primaryMrn: string;
@@ -444,16 +434,16 @@ export interface PatientDetailDto {
   apgar1min: string;
   apgar5min: string;
 
-  // ── assigned doctor ───────────────────────────────────────
+  // assigned doctor
   doctorName: string;
   doctorId: string;
 
-  // ── embedded cases — ready to render in a case list table ─
+  // embedded cases - ready to render in a case list table
   // Each item is a full CaseListItemDto so the patient detail
   // page reuses the exact same case-row template/component.
   cases: CaseListItemDto[];
 
-  // ── timestamps ───────────────────────────────────────────
+  // timestamps
   createdAt: DisplayDate;
   lastModifiedAt: DisplayDate;
 }

@@ -2,7 +2,7 @@
 // profile.component.scss
 // ============================================
 
-// ── Hero ──
+// Hero
 .profile-hero {
   background: linear-gradient(135deg, var(--navy) 0%, #1A3A8F 60%, #2251CC 100%);
   border-radius: 18px;
@@ -79,7 +79,7 @@
   z-index: 1;
 }
 
-// ── Hero Buttons ──
+// Hero Buttons
 .wb-btn {
   display: flex;
   align-items: center;
@@ -109,7 +109,7 @@
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
 }
 
-// ── Stats Row ──
+// Stats Row
 .profile-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -140,7 +140,7 @@
   color: var(--muted);
 }
 
-// ── Tab Bar ──
+// Tab Bar
 .tab-bar {
   display: flex;
   gap: 4px;
@@ -175,7 +175,7 @@
   }
 }
 
-// ── Profile Grid ──
+// Profile Grid
 .profile-grid {
   display: grid;
   //grid-template-columns: 1fr 320px;
@@ -191,12 +191,12 @@
   }
 }
 
-// ── Section Card ──
+// Section Card
 .section-body {
   padding: 24px;
 }
 
-// ── Form Actions ──
+// Form Actions
 .form-actions {
   display: flex;
   justify-content: flex-end;
@@ -204,7 +204,7 @@
   margin-top: 8px;
 }
 
-// ── Account Info Card ──
+// Account Info Card
 .account-info-card {
   height: fit-content;
 }
@@ -266,7 +266,7 @@
   }
 }
 
-// ── Security Cards ──
+// Security Cards
 .security-card {
   max-width: 560px;
 
@@ -275,7 +275,7 @@
   }
 }
 
-// ── 2FA Row ──
+// 2FA Row
 .tfa-body {
   padding: 24px;
   display: flex;
@@ -295,7 +295,7 @@
   margin-top: 3px;
 }
 
-// ── Activity ──
+// Activity
 .activity-item {
   display: flex;
   align-items: flex-start;

@@ -8,12 +8,11 @@ import {SelectModule} from 'primeng/select';
 
 import {ToastService} from '../../core/services/toast.service';
 import {RequestService} from '../../core/services/request.service';
-import {DELETE_USER_API_URL, GET_LOV_BULK_API_URL, PATIENTS_API_URL} from '../../utils/api.url.constants';
+import {DELETE_USER_API_URL, PATIENTS_API_URL} from '../../utils/api.url.constants';
 import {FilterParams} from '../../core/models/user.model';
 import {getUserInitials} from '../../utils/global.utils';
 
 import {RawCase, RawPatientListItem, RawPatientWithCases} from '../../core/models/case-raw-type.model';
-import {LovStore} from '../../core/models/lov.types.model';
 import {CaseDetailDto, PatientDetailDto, PatientListItemDto} from '../../core/models/case.model';
 import {mapToCaseDetailDto, mapToPatientDetailDto, mapToPatientList} from '../../core/mapper/case-detail.mapper';
 import {AppConstants, CASE_STAUSES} from "../../utils/app-constants";
@@ -21,10 +20,12 @@ import {AppConstants, CASE_STAUSES} from "../../utils/app-constants";
 // LOV types needed for patient pages
 const PATIENT_LOV_TYPES = ['gender', 'bloodGroup', 'country', 'province', 'city', 'funding'];
 
+import {RecordHistoryComponent} from '../../shared/components/record-history/record-history.component';
+
 @Component({
     selector: 'app-patients',
     standalone: true,
-    imports: [FormsModule, ReactiveFormsModule, CommonModule, NgClass, MultiSelectModule, SelectModule],
+    imports: [RecordHistoryComponent, FormsModule, ReactiveFormsModule, CommonModule, NgClass, MultiSelectModule, SelectModule],
     templateUrl: './patient.component.html',
     styleUrl: './patient.component.scss',
 })
@@ -33,7 +34,7 @@ export class PatientComponent implements OnInit, OnDestroy {
     private readonly toastService = inject(ToastService);
     private readonly requestService = inject(RequestService);
 
-    // ── UI state ────────────────────────────────────────────────
+    // UI state
     searchQuery = signal('');
     pageQuery = signal(1);
     pagination = signal<any>(null);
@@ -41,26 +42,23 @@ export class PatientComponent implements OnInit, OnDestroy {
     activeTab = signal<'overview' | 'cases' | 'case-detail'>('overview');
     loading = signal(false);
 
-    // ── LOV store ───────────────────────────────────────────────
-    private readonly _lovStore = signal<LovStore>({});
-
-    // ── List: PatientListItemDto[] ──────────────────────────────
+    // List: PatientListItemDto[]
     patients = signal<PatientListItemDto[]>([]);
 
-    // ── Detail: raw → mapped ────────────────────────────────────
+    // Detail: raw → mapped
     private readonly _rawDetail = signal<RawPatientWithCases | null>(null);
 
-    // Computed DTO — re-runs when raw data or LOVs change
+    // Computed DTO - re-runs when raw data or LOVs change
     readonly patientDto = signal<PatientDetailDto | null>(null);
 
-    // ── Selected case (raw) inside the detail modal ─────────────
+    // Selected case (raw) inside the detail modal
     // Kept as raw so we can access every field in the template
     // without needing a second detail API call.
     private readonly _rawCase = signal<RawCase | null>(null);
     readonly caseDto = computed<CaseDetailDto | null>(() => {
         const raw = this._rawCase();
         if (!raw) return null;
-        return mapToCaseDetailDto(raw, this._lovStore());
+        return mapToCaseDetailDto(raw);
     });
     selectedIndex: number | null = null;
 
@@ -69,12 +67,9 @@ export class PatientComponent implements OnInit, OnDestroy {
 
     protected readonly getUserInitials = getUserInitials;
 
-    // ────────────────────────────────────────────────────────────
     // Lifecycle
-    // ────────────────────────────────────────────────────────────
 
     ngOnInit(): void {
-        this.loadLovs();
         this.setupSearchDebounce();
         this.loadPatients();
     }
@@ -84,26 +79,7 @@ export class PatientComponent implements OnInit, OnDestroy {
         this.destroy$.complete();
     }
 
-    // ────────────────────────────────────────────────────────────
-    // LOVs
-    // ────────────────────────────────────────────────────────────
-
-    private loadLovs(): void {
-        this.requestService
-            .postRequest(GET_LOV_BULK_API_URL, {types: PATIENT_LOV_TYPES})
-            .subscribe({
-                next: (res: HttpResponse<any>) => {
-                    if (res.status === 200 && res.body?.data) {
-                        this._lovStore.update((s) => ({...s, ...res.body.data}));
-                    }
-                },
-                error: (err: HttpErrorResponse) => console.warn('LOV load failed', err.message),
-            });
-    }
-
-    // ────────────────────────────────────────────────────────────
     // Search
-    // ────────────────────────────────────────────────────────────
 
     private setupSearchDebounce(): void {
         this.searchSubject
@@ -119,9 +95,7 @@ export class PatientComponent implements OnInit, OnDestroy {
         this.searchSubject.next(this.searchQuery());
     }
 
-    // ────────────────────────────────────────────────────────────
     // List
-    // ────────────────────────────────────────────────────────────
 
     loadPatients(): void {
         this.loading.set(true);
@@ -136,7 +110,7 @@ export class PatientComponent implements OnInit, OnDestroy {
                 this.loading.set(false);
                 if (res.status === 200 && res.body?.data) {
                     this.patients.set(
-                        mapToPatientList(res.body.data as RawPatientListItem[], this._lovStore())
+                        mapToPatientList(res.body.data as RawPatientListItem[])
                     );
                     this.pagination.set(res.body.meta?.pagination ?? null);
                 } else {
@@ -152,12 +126,9 @@ export class PatientComponent implements OnInit, OnDestroy {
         });
     }
 
-    // ────────────────────────────────────────────────────────────
     // Detail modal
-    // ────────────────────────────────────────────────────────────
 
     openView(patient: PatientListItemDto): void {
-        this.loadDetailLovs();
         this.requestService
             .getRequest(`${PATIENTS_API_URL}/${patient.id}`)
             .subscribe({
@@ -165,7 +136,7 @@ export class PatientComponent implements OnInit, OnDestroy {
                     if (res.status === 200 && res.body?.data) {
                         const raw = res.body.data as RawPatientWithCases;
                         this._rawDetail.set(raw);
-                        this.patientDto.set(mapToPatientDetailDto(raw, this._lovStore()));
+                        this.patientDto.set(mapToPatientDetailDto(raw));
                         this._rawCase.set(null);
                         this.activeTab.set('overview');
                         this.showViewModal.set(true);
@@ -187,10 +158,8 @@ export class PatientComponent implements OnInit, OnDestroy {
         this.activeTab.set('overview');
     }
 
-    // ────────────────────────────────────────────────────────────
-    // Case tab — uses raw cases from _rawDetail so all fields
+    // Case tab - uses raw cases from _rawDetail so all fields
     // are available in the case-detail tab without a second call
-    // ────────────────────────────────────────────────────────────
 
     selectCaseFromTab(caseId: string, index: number): void {
         const raw = this._rawDetail();
@@ -202,32 +171,7 @@ export class PatientComponent implements OnInit, OnDestroy {
         this.activeTab.set('case-detail');
     }
 
-    private loadDetailLovs(): void {
-        const current = this._lovStore();
-        const missing = AppConstants.LOV_KEYS.filter((t) => !current[t]?.length);
-        if (!missing.length) return; // all already loaded
-
-        this.requestService
-            .postRequest(GET_LOV_BULK_API_URL, {types: missing})
-            .subscribe({
-                next: (response: HttpResponse<any>) => {
-                    if (response.status === 200 && response.body?.data) {
-                        this._lovStore.update((current) => ({
-                            ...current,
-                            ...response.body.data,
-                        }));
-                        // caseDto computed() re-runs automatically because _lovStore changed
-                    }
-                },
-                error: (err: HttpErrorResponse) => {
-                    console.warn('Detail LOV load failed:', err.message);
-                },
-            });
-    }
-
-    // ────────────────────────────────────────────────────────────
     // Delete
-    // ────────────────────────────────────────────────────────────
 
     confirmDelete(): void {
         const dto = this.patientDto();
@@ -245,9 +189,7 @@ export class PatientComponent implements OnInit, OnDestroy {
         });
     }
 
-    // ────────────────────────────────────────────────────────────
     // Pagination
-    // ────────────────────────────────────────────────────────────
 
     goToPage(page: number | string): void {
         if (page === '...') return;
@@ -280,9 +222,7 @@ export class PatientComponent implements OnInit, OnDestroy {
         return pages;
     }
 
-    // ────────────────────────────────────────────────────────────
     // CSS class helpers
-    // ────────────────────────────────────────────────────────────
 
     getCaseStatusClass(status: string | null | undefined): string {
         if (!status) return '';

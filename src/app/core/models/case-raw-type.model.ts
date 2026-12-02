@@ -1,7 +1,7 @@
-// ─────────────────────────────────────────────────────────────
-// Raw API response shapes — exactly what the backend returns.
-// Never use these directly in templates; go through CaseDetailDto.
-// ─────────────────────────────────────────────────────────────
+// API response shapes. Field types follow the backend's case step spec
+// (datanurse-be: src/constants/case-steps.ts). Every coded value comes with its label:
+// one code → `<field>Label`, a code list → `<field>Labels`, a picked item → `name`.
+// Templates use CaseDetailDto (core/mapper/case-detail.mapper.ts), not these.
 
 export interface RawUserRef {
     _id: string;
@@ -17,263 +17,254 @@ export interface RawHospitalRef {
 }
 
 export interface RawPatient {
+    _id: string;
+    mrn: string;
+    primaryMrn?: string;
+    createdByUserId: string;
+    citizenNumber?: string;
+    localId?: string;
+    name: string;
     fatherName?: string;
     fatherCitizenNumber?: string;
     motherName?: string;
     motherCitizenNumber?: string;
-    _id: string;
-    mrn: string;
-    primaryMrn: string;
-    createdByUserId: string;
-    citizenNumber?: string;
-    localId?: string;
-    deviceOrigin?: string;
-    name: string;
     phone?: string;
     dob: string;
-    bloodGroup?: string;
     gender?: string;
-    weight?: string;
+    genderLabel?: string;
+    bloodGroup?: string;
+    bloodGroupLabel?: string;
+    weight?: number;
     weightUnit?: string;
     country?: string;
+    countryLabel?: string;
     province?: string;
+    provinceLabel?: string;
+    district?: string;
+    districtLabel?: string;
     city?: string;
+    cityLabel?: string;
     primaryPayor?: string;
+    primaryPayorLabel?: string;
     secondaryPayor?: string;
-    isPremature: boolean;
-    apgarScoresKnown: boolean;
-    apgar1min: string;
-    apgar5min: string;
+    secondaryPayorLabel?: string;
+    isPremature?: boolean;
+    apgarScoresKnown?: boolean;
+    apgar1min?: number;
+    apgar5min?: number;
     isBirthLocationKnown?: boolean;
+    patientStatus?: string;
     syncVersion?: number;
-    lastModifiedAt?: string;
     isDeleted?: boolean;
     createdAt: string;
     updatedAt: string;
 }
 
-/** Shape returned by the patient LIST endpoint */
+/** Patient list row */
 export interface RawPatientListItem extends RawPatient {
-    doctor?: {
-        _id: string;
-        firstName?: string;
-        lastName?: string;
-        email?: string;
-        fullName?: string;
-    };
     casesCount?: number;
+    lastDoctor?: { _id: string; name: string } | null;
 }
 
-/** Shape returned by the patient DETAIL endpoint (patient + embedded cases) */
+/** Patient detail (patient + its cases) */
 export interface RawPatientWithCases extends RawPatient {
     cases?: RawCase[];
 }
 
 export interface RawAbnormality {
-    abnormalityGroup: string;
     abnormality: string;
+    abnormalityGroup?: string;
+    abnormalityGroupLabel?: string;
     name: string;
 }
 
-export interface RawDiagnosis {
-    id: number;
-    name: string;
+/** A picked diagnosis or procedure; subsection and category are its LOV parents. */
+export interface RawPickedItem {
     code: string;
-    displayCode: string;
-    isPrimary: boolean;
-    category?: string;
+    name: string;
+    isPrimary?: boolean;
     subsection?: string;
+    category?: string;
 }
 
-export interface RawProcedure {
-    id: number;
-    name: string;
-    code: string;
-    displayCode: string;
-    isCompatible: boolean;
-    category?: string;
-    subsection?: string;
-}
-
-export interface RawProSpecificFactor {
-    id: number;
-    name: string;
-    code: string;
-    displayCode: string;
-    isCompatible: boolean;
-    category?: string;
-    subsection?: string;
+export interface RawStep4 {
+    selectedChromosomal?: string[];
+    selectedChromosomalLabels?: string[];
+    noChromosomalAbnormality?: boolean;
+    otherChromosomalSelected?: boolean;
+    otherChromosomalText?: string;
+    selectedSyndromes?: string[];
+    selectedSyndromesLabels?: string[];
+    noSyndromicAbnormality?: boolean;
+    otherSyndromeSelected?: boolean;
+    otherSyndromeText?: string;
 }
 
 export interface RawStep5 {
     hospitalName?: string;
     admissionDate?: string;
     admittedFrom?: string;
+    admittedFromLabel?: string;
     surgeryDate?: string;
-    heightCm?: string;
-    weightKg?: string;
-    calculatedAge?: string;
+    heightCm?: number;
+    weightKg?: number;
     primaryPayor?: string;
-    secondaryPayor?: string | null;
+    primaryPayorLabel?: string;
+    secondaryPayor?: string;
+    secondaryPayorLabel?: string;
+}
+
+export interface RawStep9 {
+    proSpecificFactor?: string[];
+    proSpecificFactorLabels?: string[];
+    proSpecificFactorComments?: string;
 }
 
 export interface RawStep10 {
-    /** moved from step13Anesthesia (Nov 2026); old cases also keep the step13 copy */
-    pLocTransDt?: string;
-    inductionDt?: string;
     procedureLocation?: string;
+    procedureLocationLabel?: string;
     operationStatus?: string;
+    operationStatusLabel?: string;
     operationType?: string;
+    operationTypeLabel?: string;
     primarySurgeon?: string;
     secondarySurgeon?: string;
+    pLocTransDt?: string;
+    inductionDt?: string;
     orEntryTime?: string;
     skinIncisionStart?: string;
     skinClosure?: string;
     orExitTime?: string;
     extendedThroughMidnight?: boolean;
     endotrachealIntubation?: boolean;
+    intubationTime?: string;
     extubatedInOP?: boolean;
     reIntubated?: boolean;
+    reoperationWithinAdmission?: string;
+    reoperationWithinAdmissionLabel?: string;
+    priorCtOps?: number;
+    priorCpbOps?: number;
     pvrMeasured?: boolean;
-    priorCtOps?: string;
-    priorCpbOps?: string;
     cerebralNirs?: boolean;
     somaticNirs?: boolean;
-    autologousTransfusion?: boolean;
-    cpbTime?: string;
-    crossClampTimeCpb?: string;
-    crossClampTimeNoCpb?: string;
-    circulatoryArrestTime?: string;
+    cpbBloodPrime?: boolean;
+    cpbTime?: number;
+    crossClampTimeCpb?: number;
+    crossClampTimeNoCpb?: number;
+    circulatoryArrestTime?: number;
+    scpTime?: number;
+    ultrafiltration?: string;
+    ultrafiltrationLabel?: string;
     [key: string]: unknown;
 }
 
 export interface RawStep11 {
-    hematocritFirst?: string;
-    hematocritLast?: string;
-    transfusionUsage?: string;
+    hematocritFirst?: number;
+    hematocritLast?: number;
+    transfusionUsage?: boolean;
     transfusionDuringProc?: boolean;
     transfusionWithin24h?: boolean;
     transfusionAfter24h?: boolean;
     autologousTransfusion?: boolean;
     cellSaverReinfused?: boolean;
-    bpDuringPackedRbc?: number;
-    bpWithinPackedRbc?: number;
-    bpAfterPackedRbc?: number;
-    bpDuringFfp?: number;
-    bpWithinFfp?: number;
-    bpAfterFfp?: number;
-    bpDuringFreshPlasma?: number;
-    bpWithinFreshPlasma?: number;
-    bpAfterFreshPlasma?: number;
-    bpDuringSdp?: number;
-    bpWithinSdp?: number;
-    bpAfterSdp?: number;
-    bpDuringIndivPlatelets?: number;
-    bpWithinIndivPlatelets?: number;
-    bpAfterIndivPlatelets?: number;
-    bpDuringCryo?: number;
-    bpWithinCryo?: number;
-    bpAfterCryo?: number;
-    bpDuringFwb?: number;
-    bpWithinFwb?: number;
-    bpAfterFwb?: number;
-    bpDuringWholeBlood?: number;
-    bpWithinWholeBlood?: number;
-    bpAfterWholeBlood?: number;
     antifibrinolyticsIntraOp?: boolean;
+    procoagulantsIntraOp?: boolean;
+    pocCoagulationTesting?: boolean;
+    /** bp<During|Within|After><Product>: units given */
     [key: string]: unknown;
 }
 
 export interface RawStep13 {
     anesPresent?: boolean;
     primAnesName?: string;
-    inductionDt?: string;
-    pLocTransDt?: string;
+    secAnes?: boolean;
+    secAnesName?: string;
+    felRes?: boolean;
+    felResName?: string;
+    crna?: boolean;
+    crnaName?: string;
     preopMedCat?: string[];
+    preopMedCatLabels?: string[];
     preopSed?: boolean;
-    preopO2Sat?: string;
-    pacuArrivalDt?: string;
-    pacuFiO2?: string;
-    pacuMechSupport?: string;
-    pacuPulseOx?: string;
-    pacuTempSite?: string;
-    pacuPacemaker?: boolean;
-    pacuPacemakerSite?: string;
-    pacuPacemakerType?: string;
-    pacuDemise?: boolean;
+    preopO2Sat?: number;
     artLine?: boolean;
     percCentPress?: boolean;
     cutdown?: boolean;
     cvpPlaced?: boolean;
     ultraGuide?: string;
+    ultraGuideLabel?: string;
     neuroMonitor?: boolean;
     tee?: boolean;
     icuTypeVent?: boolean;
-    lowIntraopTemp?: string;
+    lowIntraopTemp?: number;
     airwaySite?: string;
+    airwaySiteLabel?: string;
     airwaySizeLma?: string;
+    airwaySizeLmaLabel?: string;
     airwaySizeIntub?: string;
+    airwaySizeIntubLabel?: string;
     cuffed?: boolean;
-    indTypeInh?: boolean;
-    indTypeIv?: boolean;
-    indTypeIm?: boolean;
-    felRes?: boolean;
-    crna?: boolean;
-    felResName?: string;
-    crnaName?: string;
-    intraopPharm?: Record<string, boolean>;
-    pacuPharm?: Record<string, boolean>;
-    anesAdverseEvents?: Record<string, boolean>;
+    intraopPharm?: string[];
+    intraopPharmLabels?: string[];
+    pacuPharm?: string[];
+    pacuPharmLabels?: string[];
+    pacuDisposition?: string[];
+    pacuDispositionLabels?: string[];
+    anesAdverseEvents?: string[];
+    anesAdverseEventsLabels?: string[];
+    pacuDemise?: boolean;
     [key: string]: unknown;
 }
 
-export interface RawComplicationDetail {
+export interface RawComplication {
+    complication: string;
+    name: string;
+    complicationGroup?: string;
+    complicationGroupLabel?: string;
     date?: string;
     notes?: string;
 }
 
-export interface Complication {
-    complicationGroup?: string
-    complication: string;
-    name: string;
-    date: string;
-    notes: string;
-}
-
 export interface RawStep14 {
-    /** moved from step13Anesthesia (Nov 2026); old cases also keep the step13 copy */
     pacuArrivalDt?: string;
-    pacuFiO2?: string;
+    pacuFiO2?: number;
     pacuMechSupport?: string;
-    pacuPulseOx?: string;
-    pacuLabs?: Record<string, string>;
+    pacuMechSupportLabel?: string;
+    pacuPulseOx?: number;
+    pacuLabs?: Partial<Record<'ph' | 'pco2' | 'po2' | 'bicarb' | 'baseExcess' | 'lactate' | 'hematocrit' | 'temperature', number>>;
     pacuTempSite?: string;
+    pacuTempSiteLabel?: string;
     pacuPacemaker?: boolean;
     pacuPacemakerSite?: string;
+    pacuPacemakerSiteLabel?: string;
     pacuPacemakerType?: string;
-    selectedComplications?: Complication[];
+    pacuPacemakerTypeLabel?: string;
+    selectedComplications?: RawComplication[];
     noComplications?: boolean;
-    complicationDetails?: Record<string, RawComplicationDetail>;
 }
 
 export interface RawStep15 {
     dischargeDate?: string;
     dischargeStatus?: string;
+    dischargeStatusLabel?: string;
     dischargeLocation?: string;
-    databaseDischargeDate?: string | null;
+    dischargeLocationLabel?: string;
+    vadDischargeStatus?: string;
+    vadDischargeStatusLabel?: string;
+    databaseDischargeDate?: string;
     databaseDischargeStatus?: string;
-    readmission30Day?: string;
-    readmissionDate?: string | null;
+    readmission30Day?: boolean;
+    readmissionDate?: string;
     readmissionReason?: string;
     status30Days?: string;
     verificationMethod?: string;
+    verificationMethodLabel?: string;
 }
 
 export interface RawFollowup {
     _id: string;
     caseId: string;
     patientId: string;
-    doctorId?: RawUserRef;
     followupDate?: string;
     patientStatus?: string;
     causeOfDeath?: string;
@@ -281,11 +272,22 @@ export interface RawFollowup {
     readmissionDate?: string | null;
     readmissionReason?: string;
     notes?: string;
-    conductedByName?: string;
-    lastModifiedAt?: string;
+    conductedBy?: RawUserRef;
     isDeleted: boolean;
     createdAt: string;
     updatedAt: string;
+}
+
+export interface RawHistoryEntry {
+    _id: string;
+    type: string;
+    step: number;
+    status: string;
+    steps: number[];
+    user: { _id: string; name: string };
+    role: string;
+    roleLabel: string;
+    at: string;
 }
 
 export interface RawCase {
@@ -294,51 +296,34 @@ export interface RawCase {
     createdByUserId?: RawUserRef;
     updatedByUserId?: RawUserRef;
     hospitalId?: RawHospitalRef;
-    hospitalCode?: string;
     status?: string;
-    teamId?: string | null;
+    statusLabel?: string;
+    teamId?: { _id: string; name: string } | string | null;
     patientId?: RawPatient;
     patientLocalId?: string;
     patientCitizenNo?: string;
     patientMrn?: string;
     localId?: string;
     caseId?: string;
-    /** last submitted step (12, 14, 15, 16) — set by the server */
+    /** last submitted step (12, 13, 15, 16) - set by the server */
     submittedStep?: number;
     /** submissions and corrections, names read live */
-    history?: { _id: string; type: string; step: number; status: string; steps: number[]; user: { _id: string; name: string }; role: string; roleLabel: string; at: string }[];
+    history?: RawHistoryEntry[];
     people?: { _id: string; name: string; roles: string[] }[];
-    /** @deprecated removed Dec 2026 */
-    stage?: string;
-    /** @deprecated removed Dec 2026 */
-    isSoloSubmission?: boolean;
-    step3Abnormalities?: {
-        selectedAbnormalities?: RawAbnormality[];
-        noAbnormality?: boolean;
-    };
-    step4ChromosomalSyndromes?: {
-        selectedChromosomal?: string[];
-        selectedSyndromes?: string[];
-        noChromosomalAbnormality?: boolean;
-        noSyndromicAbnormality?: boolean;
-        otherChromosomalSelected?: boolean;
-        otherSyndromeSelected?: boolean;
-        otherChromosomalText?: string;
-    };
+    step3Abnormalities?: { selectedAbnormalities?: RawAbnormality[]; noAbnormality?: boolean };
+    step4ChromosomalSyndromes?: RawStep4;
     step5HospitalAdmission?: RawStep5;
-    step6PreOpMeds?: { selectedPreOpFactors?: string[] };
-    step7Diagnosis?: { selectedDiagnoses?: RawDiagnosis[] };
-    step8Procedures?: { selectedProcedures?: RawProcedure[] };
-    step9ProSpecificFactor?: { proSpecificFactor?: RawProSpecificFactor[], proSpecificFactorComments?: string | null };
+    step6PreOpMeds?: { selectedPreOpFactors?: string[]; selectedPreOpFactorsLabels?: string[] };
+    step7Diagnosis?: { selectedDiagnoses?: RawPickedItem[] };
+    step8Procedures?: { selectedProcedures?: RawPickedItem[] };
+    step9ProSpecificFactor?: RawStep9;
     step10OperativeData?: RawStep10;
     step11BloodProducts?: RawStep11;
     step13Anesthesia?: RawStep13;
     step14Complications?: RawStep14;
     step15Discharge?: RawStep15;
-    stageHistory?: unknown[];
     followups?: RawFollowup[];
     syncVersion?: number;
-    deviceOrigin?: string;
     lastModifiedAt?: string;
     isDeleted?: boolean;
     createdAt?: string;

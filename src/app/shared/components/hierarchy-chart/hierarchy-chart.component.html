@@ -32,7 +32,7 @@
             <g (mouseleave)="leave()">
                 @for (s of segments(); track s.key) {
                     <path [attr.d]="s.hit" class="hc-hit" (mouseenter)="enter(s)" (click)="chooseSeg(s)">
-                        <title>{{ s.name }}: {{ s.count }} {{ unit() }} — click to filter</title>
+                        <title>{{ s.name }}: {{ s.count }} {{ unit() }} - click to filter</title>
                     </path>
                 }
             </g>
@@ -86,7 +86,7 @@
                                             </button>
                                         } @else { <span class="chev"><i class="dot" [style.background]="colorOf().get(g.key)"></i></span> }
                                         <button type="button" class="pick" (click)="choose('sub', g, s)" [attr.aria-pressed]="isSel('sub', s.key)"
-                                                [title]="s.name + ': ' + s.count + ' ' + unit() + ' — ' + s.percentage + '% of ' + g.name + '. Click to filter the dashboard.'">
+                                                [title]="s.name + ': ' + s.count + ' ' + unit() + ' - ' + s.percentage + '% of ' + g.name + '. Click to filter the dashboard.'">
                                             <span class="nm">{{ s.name }}</span>
                                             <span class="bar"><span [style.width.%]="s.percentage" [style.background]="colorOf().get(g.key)"></span></span>
                                             <span class="ct">{{ s.count | number }}</span>
@@ -100,7 +100,7 @@
                                                     <div class="hc-row i" [class.active]="isSel('item', i.code)">
                                                         <span class="chev"><i class="dot" [style.background]="colorOf().get(g.key)"></i></span>
                                                         <button type="button" class="pick" (click)="choose('item', g, s, i)" [attr.aria-pressed]="isSel('item', i.code)"
-                                                                [title]="i.name + ': ' + i.count + ' ' + unit() + ' — ' + i.percentage + '% of ' + s.name + ', ' + i.share + '% of all. Click to filter the dashboard.'">
+                                                                [title]="i.name + ': ' + i.count + ' ' + unit() + ' - ' + i.percentage + '% of ' + s.name + ', ' + i.share + '% of all. Click to filter the dashboard.'">
                                                             <span class="nm">{{ i.name }}</span>
                                                             <span class="bar"><span [style.width.%]="i.percentage" [style.background]="colorOf().get(g.key)"></span></span>
                                                             <span class="ct">{{ i.count | number }}</span>

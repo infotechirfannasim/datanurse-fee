@@ -11,14 +11,14 @@
 
       <div class="modal-body">
         <div class="cc-tabs">
-          <button [class.active]="tab() === 'patient'" (click)="tab.set('patient')">Patient (steps 1–2)</button>
-          <button [class.active]="tab() === 'steps'" (click)="tab.set('steps')">Case steps (3–15)</button>
+          <button [class.active]="tab() === 'patient'" (click)="tab.set('patient')">Patient (steps 1 to 2)</button>
+          <button [class.active]="tab() === 'steps'" (click)="tab.set('steps')">Case steps (3 to 15)</button>
         </div>
 
         @if (tab() === 'patient') {
           <div class="cc-locked">
             <span class="cc-lock">CNIC</span> {{ rawCase?.patientId?.citizenNumber || rawCase?.patientCitizenNo }}
-            <span class="cc-note">— locked</span>
+            <span class="cc-note"> - locked</span>
           </div>
           @for (g of groups; track g.key) {
             <div class="cc-group">

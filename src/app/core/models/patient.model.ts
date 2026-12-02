@@ -23,7 +23,7 @@ export class PatientDTO extends CasePatientDTO {
 
 
     getAge(): string {
-        if (!this.dob) return '—';
+        if (!this.dob) return '-';
         const birthDate = new Date(this.dob);
         const ageDifMs = Date.now() - birthDate.getTime();
         const ageDate = new Date(ageDifMs);
@@ -32,7 +32,7 @@ export class PatientDTO extends CasePatientDTO {
 
     getLocation(): string {
         const parts = [this.city, this.province, this.country].filter(p => p);
-        return parts.join(', ') || '—';
+        return parts.join(', ') || '-';
     }
 }
 

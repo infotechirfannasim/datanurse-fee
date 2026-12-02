@@ -6,7 +6,6 @@ export const Permission = {
   LoginWeb: 'login:web',
   DashboardView: 'dashboard:view',
   ProfileView: 'profile:view',
-  ReportsView: 'reports:view',
   UsersView: 'users:view',
   UsersCreate: 'users:create',
   UsersUpdate: 'users:update',

@@ -57,7 +57,7 @@ export class PakistanMapComponent {
     vb = signal<[number, number, number, number]>([0, 0, 1000, 775]);
     private anim = 0;
 
-    // ── feature ↔ LOV matching ────────────────────────────────────────────────
+    // feature LOV matching
     private provinceFeatureOf = computed(() => {
         const out = new Map<string, MapProvince>();
         const feats = this.asset().provinces;
@@ -231,7 +231,7 @@ export class PakistanMapComponent {
         return `rgb(${c[0]},${c[1]},${c[2]})`;
     }
 
-    // ── interaction ───────────────────────────────────────────────────────────
+    // interaction
     private local(ev: MouseEvent) {
         const r = (this.host.nativeElement as HTMLElement).querySelector('.map-stage')!.getBoundingClientRect();
         return {x: ev.clientX - r.left, y: ev.clientY - r.top, clientX: ev.clientX, clientY: ev.clientY};

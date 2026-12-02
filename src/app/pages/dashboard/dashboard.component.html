@@ -96,13 +96,13 @@
         </div>
         <div class="demo-body">
 
-            <!-- Overall rate — dynamic -->
+            <!-- Overall rate - dynamic -->
             <div class="followup-hero">
                 <span class="followup-pct">{{ followupOverallRate }}%</span>
                 <span class="followup-lbl">Overall follow-up rate</span>
             </div>
 
-            <!-- Breakdown bars — dynamic -->
+            <!-- Breakdown bars - dynamic -->
             @for (fu of followups; track fu.label) {
                 <div class="followup-row">
                     <div class="followup-meta">
@@ -117,7 +117,7 @@
                 </div>
             }
 
-            <!-- Outcome mini cards — dynamic -->
+            <!-- Outcome mini cards - dynamic -->
             <div class="outcome-mini-grid">
                 <div class="outcome-mini-card">
                 <span class="outcome-mini-val" style="color:#2251CC">
@@ -148,7 +148,7 @@
         </div>
     </div>
     <!-- Procedure Distribution Ring -->
-    <!-- Procedure Distribution Ring — fully dynamic -->
+    <!-- Procedure Distribution Ring - fully dynamic -->
     <div class="section-card">
         <div class="section-header">
             <div>
@@ -192,7 +192,7 @@
                                     stroke="var(--color-border-tertiary)"
                                     stroke-width="12"/>
 
-                            <!-- Segments — round linecap + gap = pill shape without bleed -->
+                            <!-- Segments - round linecap + gap = pill shape without bleed -->
                             @for (seg of ringSegments; track seg.label) {
                                 <circle cx="60" cy="60" r="44"
                                         fill="none"
@@ -204,7 +204,7 @@
                             }
                         </svg>
 
-                        <!-- Center — totalCases from API, not summed from procedures -->
+                        <!-- Center - totalCases from API, not summed from procedures -->
                         <div class="ring-label-wrap">
                             <span class="ring-big">{{ totalCases }}</span>
                             <span class="ring-small">Cases</span>
@@ -212,7 +212,7 @@
                     </div>
                 }
 
-                <!-- Legend — iterate ringSegments (has color) not procedures separately -->
+                <!-- Legend - iterate ringSegments (has color) not procedures separately -->
                 <div class="ring-legend">
                     @for (seg of ringSegments; track seg.label) {
                         <div class="ring-legend-item">

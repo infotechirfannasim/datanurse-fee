@@ -2,12 +2,12 @@
 // cases.component.scss
 // ============================================
 
-// ── Filter Row ──
+// Filter Row
 .filter-row {
   margin-bottom: 16px;
 }
 
-// ── Registry Card ──
+// Registry Card
 .registry-card {
   background: var(--card);
   border-radius: 5px;
@@ -15,12 +15,12 @@
   overflow: hidden;
 }
 
-// ── Table Wrap ──
+// Table Wrap
 .registry-table-wrap {
   overflow-x: auto;
 }
 
-// ── Table ──
+// Table
 .registry-table {
   width: 100%;
   border-collapse: collapse;
@@ -67,7 +67,7 @@
   }
 }
 
-// ── Bold td ──
+// Bold td
 .td-bold {
   font-weight: 700;
 }
@@ -81,14 +81,14 @@
   }
 }
 
-// ── Doc Cell ──
+// Doc Cell
 .doc-cell {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-// ── Doc Avatar ──
+// Doc Avatar
 .doc-av {
   width: 38px;
   height: 38px;

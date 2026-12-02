@@ -144,7 +144,7 @@ export interface TimeBand { label: string; min: number; max: number | null; coun
 export interface WeightBand { code: string; label: string; short: string; count: number; percentage: number; mean: number | null; }
 export interface ProcedureTimes { code: string; name: string; cpb: Mean; crossClamp: Mean; }
 
-// ── Official map asset (assets/maps/pakistan-official-map.json) ──────────────
+// Official map asset (assets/maps/pakistan-official-map.json)
 export interface MapProvince {
     id: string; name: string; aliases: string[]; fill: string; path: string;
     label: string; lx: number; ly: number; rot: number; cx: number; cy: number; leader: [number, number] | null; bbox: [number, number, number, number];

@@ -45,7 +45,7 @@ export const routes: Routes = [
     ],
   },
   {
-    // Public analytics dashboard — no auth guard; access window enforced by the API
+    // Public analytics dashboard - no auth guard; access window enforced by the API
     path: 'insights',
     loadComponent: () =>
         import('./pages/public-dashboard/public-dashboard.component').then(m => m.PublicDashboardComponent),
@@ -56,70 +56,66 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
   {
-    path: 'dashboard',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.DashboardView},
-    loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent)
-  },
+    // Signed-in pages share the sidebar + top bar layout.
+    path: '',
+    canActivate: [AuthGuard],
+    loadComponent: () => import('./shared/components/app-shell/app-shell.component').then(m => m.AppShellComponent),
+    children: [
+      {
+        path: 'dashboard',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.DashboardView},
+        loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent)
+      },
 
-  {
-    path: 'users',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.UsersView},
-    loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent)
-  },
-  {
-    path: 'roles',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.RolesView},
-    loadComponent: () => import('./pages/roles/roles.component').then(m => m.RolesComponent)
-  },
+      {
+        path: 'users',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.UsersView},
+        loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent)
+      },
+      {
+        path: 'roles',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.RolesView},
+        loadComponent: () => import('./pages/roles/roles.component').then(m => m.RolesComponent)
+      },
 
-  {
-    path: 'doctors',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.SurgeonsView},
-    loadComponent: () => import('./pages/doctors/doctors.component').then(m => m.DoctorsComponent)
-  },
+      {
+        path: 'doctors',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.SurgeonsView},
+        loadComponent: () => import('./pages/doctors/doctors.component').then(m => m.DoctorsComponent)
+      },
 
-  {
-    path: 'patients',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.PatientsView},
-    loadComponent: () => import('./pages/patient/patient.component').then(m => m.PatientComponent)
-  },
+      {
+        path: 'patients',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.PatientsView},
+        loadComponent: () => import('./pages/patient/patient.component').then(m => m.PatientComponent)
+      },
 
-  {
-    path: 'cases',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.CasesView},
-    loadComponent: () => import('./pages/cases/cases.component').then(m => m.CasesComponent)
-  },
+      {
+        path: 'cases',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.CasesView},
+        loadComponent: () => import('./pages/cases/cases.component').then(m => m.CasesComponent)
+      },
 
-  {
-    path: 'lovs',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.LovsView},
-    loadComponent: () => import('./pages/lovs/lov.component').then(m => m.LovComponent)
-  },
+      {
+        path: 'lovs',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.LovsView},
+        loadComponent: () => import('./pages/lovs/lov.component').then(m => m.LovComponent)
+      },
 
-  {
-    path: 'reports',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.ReportsView},
-    loadComponent: () => import('./pages/reports/reports.component').then(m => m.ReportsComponent)
-  },
-  {
-    path: 'audit-logs',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.AuditLogsView},
-    loadComponent: () => import('./pages/audit-logs/audit-logs.component').then(m => m.AuditLogsComponent)
-  },
-  {
-    path: 'profile',
-    canActivate: [AuthGuard, PermissionGuard],
-    data: {permission: Permission.ProfileView},
-    loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent)
+      {
+        path: 'profile',
+        canActivate: [PermissionGuard],
+        data: {permission: Permission.ProfileView},
+        loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent)
+      },
+    ],
   },
 
   { path: '**', redirectTo: 'dashboard' }

@@ -1,4 +1,4 @@
-// ─── Dashboard Component ─────────────────────────────────────────────────────
+// Dashboard Component
 
 .welcome-banner {
   background: linear-gradient(135deg, var(--navy) 0%, #0A2A7A 50%, var(--blue) 100%); /* Deep Indigo → Royal Blue */
@@ -670,7 +670,7 @@
   color: var(--muted);
 }
 
-// ─── Section card shared wrapper ─────────────────────────────────────────────
+// Section card shared wrapper
 
 .section-card {
   background: var(--card);
@@ -802,7 +802,7 @@
   }
 }
 
-// ─── Surgeon bar ──────────────────────────────────────────────────────────────
+// Surgeon bar
 
 .surgeon-bar-wrap {
   margin-top: 5px;
@@ -825,7 +825,7 @@
   margin-top: 2px;
 }
 
-// ─── Demographics & follow-up grid ───────────────────────────────────────────
+// Demographics & follow-up grid
 
 .demo-followup-grid {
   display: grid;
@@ -908,7 +908,7 @@
   display: flex;
   width: 100%;
   border-radius: 6px;
-  overflow: hidden; // back to hidden — no custom tooltip to overflow now
+  overflow: hidden; // back to hidden - no custom tooltip to overflow now
 
   .gender-segment {
     position: relative;
@@ -950,7 +950,7 @@
   color: #fff;
 }
 
-// ─── Follow-up section ────────────────────────────────────────────────────────
+// Follow-up section
 
 .followup-hero {
   display: flex;
@@ -1025,7 +1025,7 @@
   margin-top: 2px;
 }
 
-// ─── Export button ────────────────────────────────────────────────────────────
+// Export button
 
 .export-row {
   display: flex;

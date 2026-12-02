@@ -1,0 +1,10 @@
+@if (sidebarState.isOpen() && sidebarState.isMobile) {
+    <div class="sidebar-overlay" (click)="sidebarState.close()"></div>
+}
+<app-sidebar [class.sidebar-hidden]="!sidebarState.isOpen()"></app-sidebar>
+<div class="main" [class.main-full]="!sidebarState.isOpen()">
+    <app-topbar></app-topbar>
+    <main class="content">
+        <router-outlet></router-outlet>
+    </main>
+</div>

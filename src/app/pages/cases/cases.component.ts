@@ -20,7 +20,6 @@ import {RegexConstants} from '../../utils/regex-constants';
 import {AppConstants, CASE_STAUSES, PATIENT_STATUS} from '../../utils/app-constants';
 
 import {RawCase} from '../../core/models/case-raw-type.model';
-import {LovStore} from '../../core/models/lov.types.model';
 import {CaseDetailDto, CaseListItemDto} from '../../core/models/case.model';
 import {mapToCaseDetailDto, mapToCaseListItemDto} from '../../core/mapper/case-detail.mapper'; // same file
 import {AuthService} from '../../core/services/auth.service';
@@ -29,21 +28,23 @@ import {Permission} from '../../core/constants/permissions';
 
 const LIST_LOV_TYPES  = ['gender', 'bloodGroup', 'status'];
 
+import {RecordHistoryComponent} from '../../shared/components/record-history/record-history.component';
+
 @Component({
     selector: 'app-cases',
     standalone: true,
-    imports: [FormsModule, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule, CaseCorrectionComponent],
+    imports: [RecordHistoryComponent, FormsModule, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule, CaseCorrectionComponent],
     templateUrl: './cases.component.html',
     styleUrl: './cases.component.scss',
 })
 export class CasesComponent implements OnInit, OnDestroy {
 
-    // ── services ────────────────────────────────────────────────
+    // services
     private readonly toastService   = inject(ToastService);
     private readonly requestService = inject(RequestService);
     private readonly authService    = inject(AuthService);
 
-    // ── admin correction (CASE_EDIT) ────────────────────────────
+    // admin correction (CASE_EDIT)
     showCorrection = signal(false);
     readonly canCorrect = computed(() => this.authService.hasPermission(Permission.CasesCorrect));
     rawCase(): RawCase | null { return this._rawCase(); }
@@ -58,7 +59,7 @@ export class CasesComponent implements OnInit, OnDestroy {
     }
     private readonly fb             = inject(FormBuilder);
 
-    // ── UI state ────────────────────────────────────────────────
+    // UI state
     searchQuery  = signal('');
     pageQuery    = signal(1);
     pagination   = signal<any>(null);
@@ -72,19 +73,16 @@ export class CasesComponent implements OnInit, OnDestroy {
     doctorsLoading = signal(false);
 
 
-    // ── LOV store — loaded once, shared across list + detail ────
-    private readonly _lovStore = signal<LovStore>({});
-
-    // ── list data — mapped to CaseListItemDto[] ─────────────────
+    // list data - mapped to CaseListItemDto[]
     cases = signal<CaseListItemDto[]>([]);
 
-    // ── detail — raw + computed DTO ─────────────────────────────
+    // detail - raw + computed DTO
     private readonly _rawCase = signal<RawCase | null>(null);
 
     readonly caseDto = computed<CaseDetailDto | null>(() => {
         const raw = this._rawCase();
         if (!raw) return null;
-        return mapToCaseDetailDto(raw, this._lovStore());
+        return mapToCaseDetailDto(raw);
     });
 
     private _followupCaseId     = '';
@@ -112,7 +110,6 @@ export class CasesComponent implements OnInit, OnDestroy {
     };
 
     ngOnInit(): void {
-        this.loadLovs();         // load LOVs first so list renders with resolved names
         this.initFollowupForm();
         this.setupSearchDebounce();
         this.loadCases();
@@ -124,60 +121,7 @@ export class CasesComponent implements OnInit, OnDestroy {
         this.destroy$.complete();
     }
 
-    // ────────────────────────────────────────────────────────────
-    // LOV loading
-    // ────────────────────────────────────────────────────────────
-
-    /**
-     * Loads LOV types needed for the list view.
-     * Detail LOVs are loaded lazily when a case is opened.
-     */
-    private loadLovs(): void {
-        this.requestService
-            .postRequest(GET_LOV_BULK_API_URL, { types: LIST_LOV_TYPES })
-            .subscribe({
-                next: (response: HttpResponse<any>) => {
-                    if (response.status === 200 && response.body?.data) {
-                        // Merge into existing store — safe to call multiple times
-                        this._lovStore.update((current) => ({
-                            ...current,
-                            ...response.body.data,
-                        }));
-                    }
-                },
-                error: (err: HttpErrorResponse) => {
-                    // Non-fatal — list still works, just shows raw codes
-                    console.warn('LOV load failed:', err.message);
-                },
-            });
-    }
-
-    private loadDetailLovs(): void {
-        const current = this._lovStore();
-        const missing = AppConstants.LOV_KEYS.filter((t) => !current[t]?.length);
-        if (!missing.length) return;
-
-        this.requestService
-            .postRequest(GET_LOV_BULK_API_URL, { types: missing })
-            .subscribe({
-                next: (response: HttpResponse<any>) => {
-                    if (response.status === 200 && response.body?.data) {
-                        this._lovStore.update((current) => ({
-                            ...current,
-                            ...response.body.data,
-                        }));
-                        // caseDto computed() re-runs automatically because _lovStore changed
-                    }
-                },
-                error: (err: HttpErrorResponse) => {
-                    console.warn('Detail LOV load failed:', err.message);
-                },
-            });
-    }
-
-    // ────────────────────────────────────────────────────────────
     // List
-    // ────────────────────────────────────────────────────────────
 
     loadCases(): void {
         this.loading.set(true);
@@ -196,7 +140,7 @@ export class CasesComponent implements OnInit, OnDestroy {
                 if (response.status === 200 && response.body?.data) {
                     this.cases.set(
                         (response.body.data as RawCase[]).map((raw) =>
-                            mapToCaseListItemDto(raw, this._lovStore())
+                            mapToCaseListItemDto(raw)
                         )
                     );
                     this.pagination.set(response.body.meta?.pagination ?? null);
@@ -233,7 +177,6 @@ export class CasesComponent implements OnInit, OnDestroy {
 
     openView(record: CaseListItemDto): void {
         this.detailLoading.set(true);
-        this.loadDetailLovs();
 
         this.requestService
             .getRequest(`${CASES_API_URL}/${record.id}`)
@@ -261,7 +204,7 @@ export class CasesComponent implements OnInit, OnDestroy {
         const raw = this._rawCase();
         if (!raw) return;
 
-        // Capture raw IDs for the payload — DTO only has display values
+        // Capture raw IDs for the payload - DTO only has display values
         this._followupCaseId    = raw._id;
         this._followupPatientId = raw.patientId?._id ?? '';
         this._followupDoctorId  = raw.primarySurgeonId?._id ?? '';

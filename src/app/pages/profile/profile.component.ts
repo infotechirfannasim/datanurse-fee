@@ -264,7 +264,7 @@ export class ProfileComponent implements OnInit {
     }
 
     formatDate(dateStr: string): string {
-        if (!dateStr) return '—';
+        if (!dateStr) return '-';
         return new Date(dateStr).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long'

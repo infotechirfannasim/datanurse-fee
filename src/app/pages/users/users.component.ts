@@ -20,10 +20,12 @@ import {getError, getUserInitials, markAllTouched, passwordMatchValidator} from 
 import {RegexConstants} from "../../utils/regex-constants";
 import {NgxMaskDirective} from "ngx-mask";
 
+import {RecordHistoryComponent} from '../../shared/components/record-history/record-history.component';
+
 @Component({
     selector: 'app-doctors',
     standalone: true,
-    imports: [FormsModule, NgClass, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule, NgxMaskDirective],
+    imports: [RecordHistoryComponent, FormsModule, NgClass, ReactiveFormsModule, CommonModule, MultiSelectModule, SelectModule, NgxMaskDirective],
     templateUrl: './users.component.html',
     styleUrl: './users.component.scss'
 })

@@ -1,4 +1,4 @@
-<!-- ═════ SPLASH: Infotech logo full screen, then the whole screen shrinks into its place in the header ═════ -->
+<!-- SPLASH: Infotech logo full screen, then the whole screen shrinks into its place in the header -->
 @if (splash() !== 'done') {
     <div #splashPanel class="splash" [class.leaving]="splash() === 'move'" aria-hidden="true">
         <span class="splash-glow g1"></span>
@@ -13,7 +13,7 @@
 }
 
 @if (state() === 'expired') {
-    <!-- ═════ EXPIRED ═════ -->
+    <!-- EXPIRED -->
     <section class="expired">
         <div class="expired-card">
             <img src="./assets/images/newLogo.svg" alt="DataNurse" class="expired-logo"/>
@@ -29,14 +29,14 @@
     </section>
 } @else {
 <div class="pd" [class.revealed]="splash() !== 'show'">
-    <!-- ═════ HEADER / GLOBAL FILTERS ═════ -->
+    <!-- HEADER / GLOBAL FILTERS -->
     <header class="pd-header">
         <div class="pd-header-row">
             <a routerLink="/" class="pd-brand" aria-label="DataNurse home">
                 <img src="./assets/images/newLogo.svg" alt="DataNurse"/>
             </a>
             <div class="pd-title">
-                <h1>Paediatric Cardiac Surgery — Public Analytics</h1>
+                <h1>Paediatric Cardiac Surgery - Public Analytics</h1>
                 <span>Live figures from the DataNurse registry</span>
             </div>
             <div class="pd-controls">
@@ -83,7 +83,7 @@
     @let d = data();
     <main class="pd-main" [class.is-loading]="!d">
 
-        <!-- ═════ KPI CARDS (hidden on client request: show.kpis) ═════ -->
+        <!-- KPI CARDS (hidden on client request: show.kpis) -->
         @if (show.kpis) {
             <section class="kpi-grid" aria-label="Key figures">
                 @for (k of kpiCards; track k.key) {
@@ -98,7 +98,7 @@
             </section>
         }
 
-        <!-- ═════ STORY + MAP + GEOGRAPHY ═════ -->
+        <!-- STORY + MAP + GEOGRAPHY -->
         <section class="card geo-card">
             <div class="story">
                 <span class="story-eyebrow"><i class="pi pi-map"></i> Explore Case Distribution Across Pakistan</span>
@@ -195,7 +195,7 @@
             </div>
         </section>
 
-        <!-- ═════ DEMOGRAPHICS + WEIGHT ═════ -->
+        <!-- DEMOGRAPHICS + WEIGHT -->
         <div class="grid-2">
             <section class="card">
                 <div class="card-head">
@@ -256,7 +256,7 @@
                                 <span class="wt-title">{{ panel.title }}</span>
                                 <span class="wt-mean" (mouseenter)="meanTip($event, 'Average weight ' + panel.title.toLowerCase(), panel.data, 'kg')"
                                       (mouseleave)="hideTip()">
-                                    <b>{{ panel.data?.mean ?? '–' }}</b>@if (panel.data?.mean !== null) {<em> kg</em>}
+                                    <b>{{ panel.data?.mean ?? ' - ' }}</b>@if (panel.data?.mean !== null) {<em> kg</em>}
                                     <small>average</small>
                                 </span>
                             </div>
@@ -279,7 +279,7 @@
             </section>
         </div>
 
-        <!-- ═════ DIAGNOSES + PROCEDURES: group > sub-group > item, every level filters ═════ -->
+        <!-- DIAGNOSES + PROCEDURES: group > sub-group > item, every level filters -->
         <div class="grid-2 hier-row">
             <section class="card hier-card">
                 <div class="card-head">
@@ -325,7 +325,7 @@
             </section>
         </div>
 
-        <!-- ═════ IN THEATRE ═════ -->
+        <!-- IN THEATRE -->
         <section class="card">
             <div class="card-head">
                 <h2 class="card-title"><i class="pi pi-sliders-h"></i> OT Parameters</h2>
@@ -377,7 +377,7 @@
             </div>
         </section>
 
-        <!-- ═════ BYPASS & CROSS-CLAMP BY PROCEDURE (+ comparison card, hidden: show.bypassVsClamp) ═════ -->
+        <!-- BYPASS & CROSS-CLAMP BY PROCEDURE (+ comparison card, hidden: show.bypassVsClamp) -->
         <div [class.grid-3-1]="show.bypassVsClamp">
             <section class="card">
                 <div class="card-head">
@@ -448,12 +448,12 @@
                 <div class="card-body">
                     <div class="cmp-tiles">
                         <div class="cmp-tile cpb" (mouseenter)="meanTip($event, 'Average bypass time', tm?.cpb, 'min')" (mouseleave)="hideTip()">
-                            <b>{{ tm?.cpb?.mean ?? '–' }}<em> min</em></b>
+                            <b>{{ tm?.cpb?.mean ?? ' - ' }}<em> min</em></b>
                             <span>Average bypass</span>
                             <small>{{ tm?.cpb?.n ?? 0 | number }} cases</small>
                         </div>
                         <div class="cmp-tile xc" (mouseenter)="meanTip($event, 'Average cross-clamp time', tm?.crossClamp, 'min')" (mouseleave)="hideTip()">
-                            <b>{{ tm?.crossClamp?.mean ?? '–' }}<em> min</em></b>
+                            <b>{{ tm?.crossClamp?.mean ?? ' - ' }}<em> min</em></b>
                             <span>Average cross-clamp</span>
                             <small>{{ tm?.crossClamp?.n ?? 0 | number }} cases</small>
                         </div>
@@ -482,7 +482,7 @@
             }
         </div>
 
-        <!-- ═════ COMPLICATIONS (full width) ═════ -->
+        <!-- COMPLICATIONS (full width) -->
             <section class="card wide-card">
                 <div class="card-head">
                     <h2 class="card-title"><i class="pi pi-exclamation-circle"></i> Complications</h2>
@@ -588,7 +588,7 @@
             </section>
 
 
-        <!-- ═════ ANAESTHESIA (full width, follows the mobile form) ═════ -->
+        <!-- ANAESTHESIA (full width, follows the mobile form) -->
             <section class="card wide-card">
                 <div class="card-head">
                     <h2 class="card-title"><i class="pi pi-shield"></i> Anaesthesia</h2>
@@ -781,7 +781,7 @@
                 </div>
             </section>
 
-        <!-- ═════ FOLLOW-UPS + FUNDING ═════ -->
+        <!-- FOLLOW-UPS + FUNDING -->
         <div class="grid-3-1">
             <section class="card">
                 <div class="card-head">
@@ -839,7 +839,7 @@
                             <small>{{ o?.followup?.readmitted ?? 0 | number }} of {{ o?.followup?.cases ?? 0 | number }} followed up</small>
                         </div>
                         <div class="kpi-mini" (mouseenter)="meanTip($event, 'Average hospital stay', o?.discharge?.lengthOfStay, 'days')" (mouseleave)="hideTip()">
-                            <b>{{ o?.discharge?.lengthOfStay?.mean ?? '–' }}@if (o?.discharge?.lengthOfStay?.mean !== null) {<em> days</em>}</b>
+                            <b>{{ o?.discharge?.lengthOfStay?.mean ?? ' - ' }}@if (o?.discharge?.lengthOfStay?.mean !== null) {<em> days</em>}</b>
                             <span>Average hospital stay</span>
                             <small>{{ o?.discharge?.lengthOfStay?.n ?? 0 | number }} with admission and discharge dates</small>
                         </div>
@@ -874,7 +874,7 @@
             </section>
         </div>
 
-        <!-- ═════ SURGICAL ACTIVITY OVER TIME (hidden on client request: show.activity) ═════ -->
+        <!-- SURGICAL ACTIVITY OVER TIME (hidden on client request: show.activity) -->
         @if (show.activity) {
             <section class="card activity-card">
                 <div class="card-head">
@@ -911,7 +911,7 @@
             </section>
         }
 
-        <!-- ═════ SURGEONS + HOSPITALS (hidden on client request: show.surgeonsHospitals) ═════ -->
+        <!-- SURGEONS + HOSPITALS (hidden on client request: show.surgeonsHospitals) -->
         @if (show.surgeonsHospitals) {
             <div class="grid-2">
                 <section class="card fit-lg">
@@ -980,7 +980,7 @@
 </div>
 }
 
-<!-- ═════ FULL VIEW: diagnosis / procedure card, large and centred ═════ -->
+<!-- FULL VIEW: diagnosis / procedure card, large and centred -->
 @if (spotData(); as sp) {
     <div class="spot-backdrop" (click)="closeSpot()">
         <div class="spot" role="dialog" aria-modal="true" [attr.aria-label]="sp.title" (click)="$event.stopPropagation()">

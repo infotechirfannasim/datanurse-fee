@@ -1,7 +1,7 @@
 @use 'sass:color';
 @use "global";
 
-// ── Variables ── (updated to match client spec)
+// Variables (updated to match client spec)
 $navy: #0A0061; // --navy  (Deep Indigo)
 $navy-dark: #0656C5; // --navy2 (Royal Blue)
 $blue: #0656C5; // --blue  (Royal Blue)
@@ -64,30 +64,30 @@ $font: 'DM Sans', sans-serif;
 :root {
   --sidebar-w: 240px;
 
-  /* ── Brand (Client Spec) ── */
-  --navy: #0A0061; /* Deep Indigo  — was #0B1E45 */
-  --navy2: #0656C5; /* Royal Blue   — was #122258 */
-  --blue: #0656C5; /* Royal Blue   — was #2251CC */
-  --blue-lt: #2ADCFE; /* Bright Cyan  — was #3B6EE8 */
-  --pink: #C919FE; /* Vivid Purple — was #F0659A */
-  --rose: #EF4444; /* Error Red    — was #E8344A */
-  --indigo: #C919FE; /* Vivid Purple — was #5B4FCF */
-  --teal: #3B82F8; /* Info Blue    — was #0EA5A0 */
+  /* Brand (Client Spec) */
+  --navy: #0A0061; /* Deep Indigo - was #0B1E45 */
+  --navy2: #0656C5; /* Royal Blue - was #122258 */
+  --blue: #0656C5; /* Royal Blue - was #2251CC */
+  --blue-lt: #2ADCFE; /* Bright Cyan - was #3B6EE8 */
+  --pink: #C919FE; /* Vivid Purple - was #F0659A */
+  --rose: #EF4444; /* Error Red - was #E8344A */
+  --indigo: #C919FE; /* Vivid Purple - was #5B4FCF */
+  --teal: #3B82F8; /* Info Blue - was #0EA5A0 */
 
-  /* ── Functional (unchanged names, updated values) ── */
-  --amber: #F59E0B; /* Warning — same ✓ */
-  --green: #10B981; /* Success — was #22C55E */
+  /* Functional (unchanged names, updated values) */
+  --amber: #F59E0B; /* Warning - same ✓ */
+  --green: #10B981; /* Success - was #22C55E */
 
-  /* ── Neutrals (client spec) ── */
-  --bg: #FFFFFF; /* Background — was #F0F3FA */
-  --card: #F9FAFB; /* Surface    — was #FFFFFF */
-  --border: #E5E7EB; /* Border     — was #E2E8F4 */
-  --text: #111827; /* Text       — was #0B1E45 */
+  /* Neutrals (client spec) */
+  --bg: #FFFFFF; /* Background - was #F0F3FA */
+  --card: #F9FAFB; /* Surface - was #FFFFFF */
+  --border: #E5E7EB; /* Border - was #E2E8F4 */
+  --text: #111827; /* Text - was #0B1E45 */
   --muted: #6B7280; /* subtle muted */
   --label: #9CA3AF; /* Caption/label */
-  --tableheader: rgba(10, 0, 97, 0.08); /* Deep Indigo tint — was navy tint */
+  --tableheader: rgba(10, 0, 97, 0.08); /* Deep Indigo tint - was navy tint */
 
-  /* ── Gradients (optional, client gradient library) ── */
+  /* Gradients (optional, client gradient library) */
   --grad-primary: linear-gradient(135deg, #0CC4EA, #5145E5); /* Arctic Aurora */
   --grad-cta: linear-gradient(135deg, #FE2495, #FF785B); /* Neon Sunset */
   --grad-feature: linear-gradient(135deg, #422FFA, #FFD416); /* Prism Spectrum */
@@ -102,7 +102,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ═══ SCROLLBAR ═══ */
+/* SCROLLBAR */
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -124,7 +124,7 @@ body {
   border-radius: 10px;
 }
 
-/* ═══ BADGE ═══ */
+/* BADGE */
 .badge {
   font-size: 11px;
   font-weight: 600;
@@ -177,7 +177,7 @@ table tr td {
   color: var(--muted);
 }
 
-/* ═══ BUTTONS ═══ */
+/* BUTTONS */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -239,7 +239,7 @@ table tr td {
   font-size: 12px;
 }
 
-/* ═══ PILL BUTTONS ═══ */
+/* PILL BUTTONS */
 .pill-btn {
   font-size: 12px;
   font-weight: 600;
@@ -267,7 +267,7 @@ table tr td {
   color: var(--navy);
 }
 
-/* ═══ ACTION BUTTONS ═══ */
+/* ACTION BUTTONS */
 .action-btn {
   width: 28px;
   height: 28px;
@@ -286,7 +286,7 @@ table tr td {
   background: rgba(6, 86, 197, 0.06); /* --blue tint */
 }
 
-/* ═══ SECTION CARDS ═══ */
+/* SECTION CARDS */
 .section-card {
   background: var(--card);
   border-radius: 16px;
@@ -320,7 +320,7 @@ table tr td {
   gap: 8px;
 }
 
-/* ═══ DROPDOWN ═══ */
+/* DROPDOWN */
 .dropdown-wrap {
   position: relative;
 }
@@ -419,7 +419,7 @@ table tr td {
   margin: 4px 0;
 }
 
-/* ═══ STATUS BADGE ═══ */
+/* STATUS BADGE */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -432,7 +432,7 @@ table tr td {
   border-radius: 50%;
 }
 
-/* ═══ EMPTY STATE ═══ */
+/* EMPTY STATE */
 .empty-state {
   text-align: center;
   padding: 60px 20px;
@@ -456,7 +456,7 @@ table tr td {
   color: var(--muted);
 }
 
-/* ═══ SPEC TAG ═══ */
+/* SPEC TAG */
 .spec-tag {
   display: inline-block;
   background: rgba(6, 86, 197, 0.06); /* --blue tint */
@@ -468,13 +468,31 @@ table tr td {
   margin: 2px;
 }
 
-/* ═══ TABLE PAGINATION ═══ */
+/* TABLE PAGINATION */
 .table-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 14px 24px;
   border-top: 1px solid var(--border);
+
+  // Phones: count on its own line, page buttons below.
+  @media (max-width: 576px) {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+
+    .table-footer-info {
+      text-align: center;
+    }
+
+    .pagination {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
 }
 
 .table-footer-info {
@@ -515,7 +533,7 @@ table tr td {
   border-color: var(--navy);
 }
 
-/* ═══ FORM ELEMENTS ═══ */
+/* FORM ELEMENTS */
 .form-group {
   margin-bottom: 18px;
 }
@@ -594,7 +612,7 @@ select.form-input {
   }
 }
 
-/* ═══ TOAST CONTAINER ═══ */
+/* TOAST CONTAINER */
 .toast-container {
   position: fixed;
   bottom: 28px;
@@ -606,7 +624,7 @@ select.form-input {
   pointer-events: none;
 }
 
-/* ═══ MODAL OVERLAY ═══ */
+/* MODAL OVERLAY */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -720,7 +738,7 @@ select.form-input {
   border-radius: 0 0 18px 18px;
 }
 
-/* ═══ CONFIRM MODAL ═══ */
+/* CONFIRM MODAL */
 .confirm-icon {
   width: 56px;
   height: 56px;
@@ -748,7 +766,7 @@ select.form-input {
   line-height: 1.6;
 }
 
-/* ═══ TAG INPUT ═══ */
+/* TAG INPUT */
 .tag-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -813,7 +831,7 @@ select.form-input {
   color: var(--muted);
 }
 
-/* ═══ HOSPITAL ROWS ═══ */
+/* HOSPITAL ROWS */
 .hospital-list-modal {
   display: flex;
   flex-direction: column;
@@ -886,7 +904,7 @@ select.form-input {
   background: rgba(6, 86, 197, 0.06); /* --blue tint */
 }
 
-/* ═══ AVATAR UPLOAD ═══ */
+/* AVATAR UPLOAD */
 .avatar-upload-wrap {
   display: flex;
   align-items: center;
@@ -945,7 +963,7 @@ select.form-input {
   font-size: 13px;
 }
 
-/* ═══ PAGE HEADER ═══ */
+/* PAGE HEADER */
 .page-header-row {
   display: flex;
   align-items: center;
@@ -978,7 +996,7 @@ select.form-input {
   margin-top: 3px;
 }
 
-/* ═══ FILTER BAR ═══ */
+/* FILTER BAR */
 .filter-bar {
   display: flex;
   align-items: center;
@@ -1021,10 +1039,10 @@ select.form-input {
 
 
 // ============================================
-// MODALS — SCSS
+// MODALS - SCSS
 // ============================================
 
-// ── Mixins ──
+// Mixins
 @mixin flex-center {
   display: flex;
   align-items: center;
@@ -1071,7 +1089,7 @@ $font: 'DM Sans', sans-serif;
   letter-spacing: 0.08em;
 }
 
-// ── Overlay ──
+// Overlay
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1095,7 +1113,7 @@ $font: 'DM Sans', sans-serif;
   z-index: 1300;
 }
 
-// ── Modal Box ──
+// Modal Box
 .modal {
   background: $white;
   border-radius: 5px;
@@ -1137,7 +1155,7 @@ $font: 'DM Sans', sans-serif;
   }
 }
 
-// ── Modal Header ──
+// Modal Header
 .modal-header {
   display: flex;
   align-items: center;
@@ -1189,14 +1207,14 @@ $font: 'DM Sans', sans-serif;
   }
 }
 
-// ── Modal Body ──
+// Modal Body
 .modal-body {
   padding: 22px 24px;
   overflow: auto;
   max-height: 60vh;
 }
 
-// ── Modal Footer ──
+// Modal Footer
 .modal-footer {
   display: flex;
   justify-content: flex-end;
@@ -1207,7 +1225,7 @@ $font: 'DM Sans', sans-serif;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
 }
 
-// ── Buttons ──
+// Buttons
 .btn {
   padding: 9px 20px;
   border-radius: 9px;
@@ -1246,7 +1264,7 @@ $font: 'DM Sans', sans-serif;
   }
 }
 
-// ── Register / Edit User Modal ──
+// Register / Edit User Modal
 .avatar-upload-wrap {
   display: flex;
   align-items: center;
@@ -1367,7 +1385,7 @@ small.required {
   color: $danger;
 }
 
-// ── View Doctor Modal ──
+// View Doctor Modal
 .doc-av {
   width: 44px;
   height: 44px;
@@ -1484,7 +1502,7 @@ small.required {
   margin: 3px 4px 3px 0;
 }
 
-// ── Delete Confirm Modal ──
+// Delete Confirm Modal
 .confirm-icon {
   width: 64px;
   height: 64px;
@@ -1516,7 +1534,7 @@ small.required {
 }
 
 
-// ── PrimeNG p-select + p-multiselect Override ──
+// PrimeNG p-select + p-multiselect Override
 
 .p-chip {
   background: var(--navy);
@@ -1548,7 +1566,7 @@ p-multiselect {
   }
 }
 
-// ── p-select internals ──
+// p-select internals
 p-select.form-input {
   .p-select-label {
     font-family: $font !important;
@@ -1576,7 +1594,7 @@ p-select.form-input {
 }
 
 
-// ── p-multiselect internals ──
+// p-multiselect internals
 p-multiselect.form-input {
   height: auto !important;
   min-height: 38px !important;
@@ -1641,7 +1659,7 @@ p-multiselect.form-input {
   }
 }
 
-// ── p-select header filter fix ──
+// p-select header filter fix
 p-select {
   .p-select-label::before {
     display: none !important;
@@ -1658,7 +1676,7 @@ p-select {
   }
 }
 
-// ── Dropdown panels (appendTo="body") ──
+// Dropdown panels (appendTo="body")
 .p-select-overlay,
 .p-multiselect-overlay {
   border-radius: 10px !important;
@@ -1772,7 +1790,7 @@ input.has-icon {
 }
 
 
-// ── Case Detail Components ──
+// Case Detail Components
 
 .cd-top {
   display: flex;
@@ -1875,7 +1893,7 @@ input.has-icon {
   }
 }
 
-// ── Info Grid ──
+// Info Grid
 .cd-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1930,7 +1948,7 @@ input.has-icon {
   }
 }
 
-// ── OR Timeline ──
+// OR Timeline
 .cd-timeline {
   display: flex;
   align-items: flex-start;
@@ -2060,7 +2078,7 @@ input.has-icon {
   }
 }
 
-// ── Hospital ──
+// Hospital
 .cd-hosp-row {
   display: flex;
   align-items: center;
@@ -2094,7 +2112,7 @@ input.has-icon {
   margin-top: 1px;
 }
 
-// ── Tags ──
+// Tags
 .cd-tags {
   display: flex;
   flex-wrap: wrap;
@@ -2167,7 +2185,7 @@ input.has-icon {
   opacity: 0.5;
 }
 
-// ── Discharge ──
+// Discharge
 .cd-discharge-row {
   display: flex;
   align-items: center;

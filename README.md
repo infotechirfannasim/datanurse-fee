@@ -1,4 +1,4 @@
-# DataNurse – Angular 20 Admin Dashboard
+# DataNurse - Angular 20 Admin Dashboard
 
 Complete Angular 20 project converted from single-file HTML dashboard.
 
@@ -44,9 +44,9 @@ src/app/
 
 ## Key Angular 20 Features Used
 
-- **Standalone Components** — No NgModule, all components are standalone
-- **Angular Signals** — `signal()`, `computed()` for reactive state
-- **New Control Flow** — `@if`, `@for`, `@empty` syntax (no *ngIf/*ngFor)
-- **Lazy Loading** — All 8 pages lazy-loaded via `loadComponent`
-- **inject()** — Function-based dependency injection
-- **RouterLink / RouterLinkActive** — Client-side navigation
+- **Standalone Components** - No NgModule, all components are standalone
+- **Angular Signals** - `signal()`, `computed()` for reactive state
+- **New Control Flow** - `@if`, `@for`, `@empty` syntax (no *ngIf/*ngFor)
+- **Lazy Loading** - All 8 pages lazy-loaded via `loadComponent`
+- **inject()** - Function-based dependency injection
+- **RouterLink / RouterLinkActive** - Client-side navigation
